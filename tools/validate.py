@@ -10,6 +10,7 @@ load = lambda n: json.loads((ROOT / n).read_text(encoding="utf-8"))
 
 world, voices, catalog = load("world.json"), load("voices.json"), load("catalog.json")
 wounds, amb = load("core_wounds.json"), load("storylets.json")
+psy = load("psyche.json")
 
 errors, warns = [], []
 TONES = {t["id"] for t in world["tones"]}
@@ -19,6 +20,18 @@ TIME = {t["id"] for t in world["time"]}
 LOCS = {l["id"] for l in world["locations"]}
 HOBBIES = {h["id"] for h in catalog["hobbies"]}
 ITEMS = {i["id"] for i in catalog["items"]}
+ids_of = lambda k: {o["id"] for o in psy[k]["options"]}
+ATT, DEF, NEED, VAL, LOVE = ids_of("attachment"), ids_of("defenses"), ids_of("needs"), ids_of("values"), ids_of("love_languages")
+DIMS = {d["id"] for d in psy["big_five"]["dims"]}
+for grp in ("attachment", "defenses", "needs", "love_languages", "chronotypes", "rewards"):
+    for o in psy[grp]["options"]:
+        for t in o.get("tags", []):
+            if t not in TRAITS: errors.append(f"psyche {o['id']}: tag lạ {t}")
+        for t in o.get("tone", {}):
+            if t not in TONES: errors.append(f"psyche {o['id']}: tone lạ {t}")
+for e in psy["big_five"]["effects"]:
+    for t in e.get("tags", []):
+        if t not in TRAITS: errors.append(f"big5 effect: tag lạ {t}")
 PH = set(world["placeholders"]) | {"{date_scene}"}
 ph_re = re.compile(r"\{[A-Za-z_]+\}")
 
@@ -60,7 +73,9 @@ def check_storylet(s, ids):
     ids.add(s["id"])
     r = s.get("requires", {})
     for key, pool in (("weather", WEATHER), ("time", TIME), ("location", LOCS),
-                      ("traits_any", TRAITS), ("traits_all", TRAITS), ("hobby_any", HOBBIES)):
+                      ("traits_any", TRAITS), ("traits_all", TRAITS), ("hobby_any", HOBBIES),
+                      ("attachment_any", ATT), ("defense_any", DEF), ("need_any", NEED),
+                      ("values_any", VAL), ("love_any", LOVE), ("big5_min", DIMS), ("big5_max", DIMS)):
         for x in r.get(key, []):
             if x not in pool: errors.append(f"{s['id']}: {key} lạ {x}")
     for t in s["text"]: check_text(s["id"], t)
@@ -70,6 +85,8 @@ def check_storylet(s, ids):
 
 ids = set()
 for w in wounds["core_wounds"]:
+    for d in w.get("suggested_defenses", []):
+        if d not in DEF: errors.append(f"{w['id']}: phòng vệ lạ {d}")
     stages = sorted({s["stage"] for s in w["storylets"]})
     if stages != [1, 2, 3, 4]: errors.append(f"{w['id']}: stage {stages}")
     for s in w["storylets"]: check_storylet(s, ids)

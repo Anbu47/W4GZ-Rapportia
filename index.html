@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rapportia · Bàn thử Storylet</title>
-<meta name="claude:search" content="Bàn thử nội dung cho một trò chơi hẹn hò kể chuyện: tạo nhân vật bằng khẩu khí, tag tính cách, sở thích và vết xước tâm lý, rồi trò chuyện theo 4 tone, tặng quà và mở khóa các mảnh truyện (storylet) theo điều kiện. Giao diện ba cột: nhân vật và bối cảnh, khung chat, kho storylet với từng ổ khóa xanh hoặc đỏ. Giống một công cụ biên kịch cho visual novel hoặc dating sim.">
+<meta name="claude:search" content="Bàn thử nội dung cho một trò chơi hẹn hò kể chuyện: tạo nhân vật theo tâm lý học (Big Five, kiểu gắn bó, vết xước, cơ chế phòng vệ, nhu cầu, giá trị sống, ngôn ngữ yêu thương), rồi trò chuyện theo 4 tone, tặng quà và mở khóa các mảnh truyện (storylet) theo điều kiện. Giao diện ba cột: nhân vật và bối cảnh, khung chat, kho storylet với từng ổ khóa xanh hoặc đỏ. Giống một công cụ biên kịch cho visual novel hoặc dating sim.">
 <style>
   :root {
     --bg: #f6f3ee; --card: #fffdf9; --ink: #2b2622; --muted: #8a8076; --line: #e6dfd5;
@@ -16,7 +16,7 @@
   header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; background: var(--card); }
   header h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
   header span { color: var(--muted); font-size: 13px; }
-  main { display: grid; grid-template-columns: 300px minmax(0, 1fr) 330px; gap: 14px; padding: 14px; height: calc(100vh - 54px); }
+  main { display: grid; grid-template-columns: 350px minmax(0, 1fr) 340px; gap: 14px; padding: 14px; height: calc(100vh - 54px); }
   .col { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
@@ -32,6 +32,40 @@
   .meter input { flex: 1; accent-color: var(--accent); }
   .meter b { min-width: 28px; text-align: right; }
   #tier { font-size: 12px; color: var(--accent); }
+  /* Bảng tạo nhân vật */
+  .steps { display: flex; flex-wrap: wrap; gap: 4px; margin: -2px 0 10px; }
+  .steps button { font-size: 12px; padding: 4px 9px; border-radius: 999px; }
+  .steps button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .panel { display: none; } .panel.on { display: block; }
+  .panel > p.lead { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+  .opts { display: flex; flex-direction: column; gap: 6px; }
+  .opt { text-align: left; padding: 8px 10px; border-radius: 10px; }
+  .opt b { display: block; font-size: 13px; }
+  .opt span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.sug:not(.on) b::after { content: " · hay đi kèm"; font-weight: 400; font-size: 11px; color: var(--wound); }
+  .b5 { margin-bottom: 10px; }
+  .b5 .top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+  .b5 .top output { color: var(--accent); }
+  .b5 input { width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+  .b5 .ends { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--muted); }
+  .b5 .ends span:last-child { text-align: right; }
+  .wbox { background: var(--wound-soft); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12.5px; }
+  .wbox div + div { margin-top: 4px; }
+  .wbox em { font-style: normal; color: var(--wound); font-weight: 600; }
+  .src { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .navrow { display: flex; justify-content: space-between; gap: 6px; margin-top: 12px; }
+  /* Hồ sơ tâm lý */
+  .portrait p { margin: 0 0 6px; font-size: 13px; }
+  .portrait p:first-child { font-size: 13.5px; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+  .tagrow span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--wound-soft); color: var(--wound); }
+  table.tones { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+  table.tones th, table.tones td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  table.tones th:first-child, table.tones td:first-child { text-align: left; }
+  .pos { color: var(--ok); } .neg { color: var(--no); }
+  .bonus { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .why { font-size: 11px; opacity: .7; margin-left: 4px; }
   /* Chat */
   #chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px; }
   .msg { max-width: 82%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
@@ -79,20 +113,67 @@
   <!-- Cột 1: nhân vật + bối cảnh -->
   <section class="col">
     <div class="card">
-      <h2>Nhân vật do người chơi tạo</h2>
-      <div class="row">
-        <div><label>Tên nhân vật</label><input type="text" id="cName" value="Minh"></div>
-        <div><label>Tên người chơi</label><input type="text" id="pName" value="An"></div>
+      <h2>Tạo một con người</h2>
+      <div class="steps" id="steps"></div>
+
+      <div class="panel" data-p="0">
+        <p class="lead">Ai đây, và họ nói chuyện ra sao?</p>
+        <div class="row">
+          <div><label>Tên nhân vật</label><input type="text" id="cName" value="Minh"></div>
+          <div><label>Tên người chơi</label><input type="text" id="pName" value="An"></div>
+        </div>
+        <label>Khẩu khí <span id="voiceSug"></span></label><select id="cVoice"></select>
+        <div class="hint" id="voiceDesc"></div>
+        <div style="margin-top:12px"><button id="randomize" class="primary">🎲 Tạo ngẫu nhiên một người hợp lý</button></div>
+        <div class="hint">Các lựa chọn được bốc sao cho ăn khớp với nhau: vết xước kéo theo kiểu gắn bó, cơ chế phòng vệ và tính cách phù hợp.</div>
       </div>
-      <label>Khẩu khí (Voice_ID)</label><select id="cVoice"></select>
-      <div class="hint" id="voiceDesc"></div>
-      <label>Tag tính cách (tối đa 3)</label><div class="chips" id="cTraits"></div>
-      <label>Sở thích (tối đa 3)</label><div class="chips" id="cHobbies"></div>
-      <label>Sở thích ghét (tối đa 1)</label><div class="chips" id="cDisHobby"></div>
-      <label>Vật phẩm thích nhất (tối đa 2)</label><div class="chips" id="cLoved"></div>
-      <label>Vật phẩm ghét (tối đa 1)</label><div class="chips" id="cHated"></div>
-      <label>Vết xước (Core_Wound_ID)</label><select id="cWound"></select>
-      <div class="hint" id="woundDesc"></div>
+
+      <div class="panel" data-p="1">
+        <p class="lead">Tính cách nền, theo mô hình Big Five. 3 là trung bình.</p>
+        <div id="cBig5"></div>
+        <div class="src">Tính cách quyết định tag (Hướng nội, Mộng mơ, Hậu đậu…) và cách nhân vật phản ứng với từng Tone.</div>
+      </div>
+
+      <div class="panel" data-p="2">
+        <p class="lead">Khi thân thiết với ai đó, họ thường cảm thấy thế nào?</p>
+        <div class="opts" id="cAttach"></div>
+        <div class="src" id="srcAttach"></div>
+      </div>
+
+      <div class="panel" data-p="3">
+        <p class="lead">Vết xước tuổi thơ hay quá khứ mà họ vẫn mang theo.</p>
+        <select id="cWound"></select>
+        <div class="wbox" id="woundBox"></div>
+        <label style="margin-top:12px">Khi vết xước bị chạm vào, họ tự vệ bằng cách…</label>
+        <div class="opts" id="cDefense"></div>
+        <div class="src">Cơ chế phòng vệ quyết định họ gặp biến thể nào của cảnh cao trào.</div>
+      </div>
+
+      <div class="panel" data-p="4">
+        <p class="lead">Điều gì thật sự thúc đẩy họ từ bên trong?</p>
+        <label>Nhu cầu đang thiếu nhất</label>
+        <div class="opts" id="cNeed"></div>
+        <label style="margin-top:12px">Giá trị sống đặt lên hàng đầu (chọn 2)</label>
+        <div class="chips" id="cValues"></div>
+        <div class="src" id="srcNeed"></div>
+      </div>
+
+      <div class="panel" data-p="5">
+        <p class="lead">Họ cảm nhận yêu thương ra sao, và điều gì làm họ dễ chịu?</p>
+        <label>Ngôn ngữ yêu thương</label>
+        <div class="opts" id="cLove"></div>
+        <div class="row">
+          <div><label>Nhịp sinh học</label><select id="cChrono"></select></div>
+          <div><label>Nơi thấy bình yên</label><select id="cPlace"></select></div>
+        </div>
+        <label>Cách tự thưởng cho bản thân</label><select id="cReward"></select>
+        <label>Sở thích (tối đa 3)</label><div class="chips" id="cHobbies"></div>
+        <label>Thứ họ chán ghét (tối đa 1)</label><div class="chips" id="cDisHobby"></div>
+        <label>Món đồ làm họ vui nhất (tối đa 2)</label><div class="chips" id="cLoved"></div>
+        <label>Món đồ họ không chịu nổi (tối đa 1)</label><div class="chips" id="cHated"></div>
+      </div>
+
+      <div class="navrow"><button id="prevStep">← Trước</button><button id="nextStep">Tiếp →</button></div>
     </div>
     <div class="card">
       <h2>Bối cảnh</h2>
@@ -124,8 +205,15 @@
   <!-- Cột 3: kho storylet và ổ khóa -->
   <section class="col">
     <div class="card">
+      <h2>Hồ sơ tâm lý</h2>
+      <div class="portrait" id="portrait"></div>
+      <div class="tagrow" id="tagrow"></div>
+      <table class="tones" id="toneTable"></table>
+      <div class="bonus" id="bonus"></div>
+    </div>
+    <div class="card">
       <h2>Kho Storylet &amp; ổ khóa</h2>
-      <div class="hint" style="margin:-4px 0 10px">Xanh là đã mở khóa. Đổi bối cảnh hoặc tag để xem mảnh nào bung ra.</div>
+      <div class="hint" style="margin:-4px 0 10px">Xanh là đã mở khóa. Đổi bối cảnh hoặc hồ sơ tâm lý để xem mảnh nào bung ra.</div>
       <div id="locks"></div>
     </div>
   </section>
@@ -134,7 +222,7 @@
 <script src="engine.js"></script>
 <script>
 (async function () {
-  const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json" };
+  const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json", psyche: "psyche.json" };
   let data = window.RAPPORTIA_DATA;
   if (!data) {
     data = {};
@@ -145,8 +233,15 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
-  const ch = { name: "Minh", voice: "V_PRICKLY", traits: ["TAG_WORKAHOLIC", "TAG_NIGHT_OWL"], hobbies: ["H_COOKING", "H_READING"],
-    disliked_hobbies: ["H_GAMING"], loved_items: ["I_SPICE_JAR"], hated_items: ["I_ENERGY_DRINK"], wound: "CW_PERFECTION" };
+  const PS = data.psyche;
+  const ch = {
+    name: "Minh", voice: "V_PRICKLY",
+    big5: { O: 2, C: 5, E: 2, A: 2, N: 4 },
+    attachment: "ATT_ANXIOUS", wound: "CW_PERFECTION", defense: "D_OVERWORK",
+    need: "NEED_COMPETENCE", values: ["VAL_ACHIEVE", "VAL_FAMILY"],
+    love: "LL_ACTS", chronotype: "CHR_NIGHT_OWL", reward: "RW_FOOD", comfort_place: "library",
+    hobbies: ["H_COOKING", "H_READING"], disliked_hobbies: ["H_GAMING"], loved_items: ["I_SPICE_JAR"], hated_items: ["I_ENERGY_DRINK"],
+  };
   const freshState = () => ({ player: $("pName").value || "An", intimacy: 20, weather: $("sWeather").value, time: $("sTime").value, location: $("sLoc").value, done: {}, chain: {}, seen: {}, log: [] });
   let st;
   let activeScene = null;
@@ -155,10 +250,54 @@
   const opt = (sel, list, cur, lab = (x) => x.label || x.name) => {
     sel.innerHTML = list.map((x) => `<option value="${x.id}" ${x.id === cur ? "selected" : ""}>${esc(lab(x))}</option>`).join("");
   };
-  opt($("cVoice"), data.voices.voices, ch.voice, (v) => `${v.name} (${v.id})`);
+  opt($("cVoice"), data.voices.voices, ch.voice, (v) => v.name);
   opt($("cWound"), data.wounds.core_wounds, ch.wound, (w) => w.label);
+  opt($("cChrono"), PS.chronotypes.options, ch.chronotype);
+  opt($("cReward"), PS.rewards.options, ch.reward);
+  opt($("cPlace"), W.locations, ch.comfort_place);
   opt($("sWeather"), W.weather, "rain"); opt($("sTime"), W.time, "night"); opt($("sLoc"), W.locations, "bus_stop");
   opt($("giftSel"), C.items, null, (i) => i.name);
+
+  // Các bước
+  const STEPS = ["Cơ bản", "Tính cách", "Gắn bó", "Vết xước", "Động lực", "Yêu thương & sở thích"];
+  let step = 0;
+  function showStep(i) {
+    step = Math.max(0, Math.min(STEPS.length - 1, i));
+    $("steps").innerHTML = STEPS.map((t, k) => `<button data-s="${k}" class="${k === step ? "on" : ""}">${k + 1}. ${esc(t)}</button>`).join("");
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", +p.dataset.p === step));
+    $("prevStep").disabled = step === 0; $("nextStep").disabled = step === STEPS.length - 1;
+  }
+  $("steps").onclick = (e) => { if (e.target.dataset.s) showStep(+e.target.dataset.s); };
+  $("prevStep").onclick = () => showStep(step - 1);
+  $("nextStep").onclick = () => showStep(step + 1);
+
+  // Big Five
+  function drawBig5() {
+    $("cBig5").innerHTML = PS.big_five.dims.map((d) => `<div class="b5">
+      <div class="top"><span>${esc(d.label)}</span><output id="b5v_${d.id}">${ch.big5[d.id]}</output></div>
+      <input type="range" min="1" max="5" step="1" value="${ch.big5[d.id]}" data-d="${d.id}" aria-label="${esc(d.label)}">
+      <div class="ends"><span>${esc(d.low)}</span><span>${esc(d.high)}</span></div></div>`).join("");
+  }
+  $("cBig5").addEventListener("input", (e) => {
+    const d = e.target.dataset.d; if (!d) return;
+    ch.big5[d] = +e.target.value; $("b5v_" + d).textContent = e.target.value; refresh();
+  });
+
+  // Danh sách lựa chọn dạng thẻ (chọn một)
+  function cards(el, list, key, extra = () => "") {
+    el.innerHTML = list.map((o) => `<button class="opt ${ch[key] === o.id ? "on" : ""} ${extra(o)}" data-id="${o.id}">
+      <b>${esc(o.label)}</b>${o.desc ? `<span>${esc(o.desc)}</span>` : ""}${o.effect ? `<span>Trong game: ${esc(o.effect)}</span>` : ""}</button>`).join("");
+    el.onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ch[key] = b.dataset.id; drawCards(); refresh(); };
+  }
+  function drawCards() {
+    const sug = E.WOUNDS[ch.wound].suggested_defenses || [];
+    cards($("cAttach"), PS.attachment.options, "attachment");
+    cards($("cDefense"), PS.defenses.options, "defense", (o) => (sug.includes(o.id) ? "sug" : ""));
+    cards($("cNeed"), PS.needs.options, "need");
+    cards($("cLove"), PS.love_languages.options, "love");
+  }
+  $("srcAttach").textContent = PS.attachment._source;
+  $("srcNeed").textContent = PS.needs._source.split(":")[0] + ". " + PS.values._source.split(".")[0] + ".";
 
   function chips(el, list, key, max, cls = "") {
     const draw = () => {
@@ -172,12 +311,91 @@
       draw(); refresh();
     };
     draw();
+    return draw;
   }
-  chips($("cTraits"), W.traits, "traits", 3);
-  chips($("cHobbies"), C.hobbies, "hobbies", 3);
-  chips($("cDisHobby"), C.hobbies, "disliked_hobbies", 1, "hate");
-  chips($("cLoved"), C.items, "loved_items", 2);
-  chips($("cHated"), C.items, "hated_items", 1, "hate");
+  const chipDraws = [];
+  function drawChips() {
+    chipDraws.length = 0;
+    chipDraws.push(chips($("cValues"), PS.values.options, "values", PS.values.max));
+    chipDraws.push(chips($("cHobbies"), C.hobbies, "hobbies", 3));
+    chipDraws.push(chips($("cDisHobby"), C.hobbies, "disliked_hobbies", 1, "hate"));
+    chipDraws.push(chips($("cLoved"), C.items, "loved_items", 2));
+    chipDraws.push(chips($("cHated"), C.items, "hated_items", 1, "hate"));
+  }
+
+  // Gợi ý khẩu khí từ tính cách
+  function suggestVoice(b) {
+    if (b.A <= 2) return "V_PRICKLY";
+    if (b.E >= 4) return "V_SUNNY";
+    if (b.E <= 2 && b.O >= 4) return "V_DREAMY";
+    if (b.E <= 2) return "V_QUIET";
+    if (b.C >= 4) return "V_LOGIC";
+    if (b.A >= 4) return "V_TENDER";
+    return "V_DREAMY";
+  }
+
+  // Ngẫu nhiên nhưng ăn khớp
+  const R = (a) => a[Math.floor(Math.random() * a.length)];
+  const ri = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const ATT_BY_WOUND = {
+    CW_PERFECTION: ["ATT_ANXIOUS", "ATT_AVOIDANT", "ATT_SECURE"], CW_ABANDONMENT: ["ATT_ANXIOUS", "ATT_FEARFUL"],
+    CW_INVISIBLE: ["ATT_ANXIOUS", "ATT_SECURE"], CW_GRIEF: ["ATT_AVOIDANT", "ATT_SECURE"], CW_BROKEN_TRUST: ["ATT_AVOIDANT", "ATT_FEARFUL"],
+  };
+  const NEED_BY_WOUND = {
+    CW_PERFECTION: ["NEED_COMPETENCE"], CW_ABANDONMENT: ["NEED_RELATEDNESS"], CW_INVISIBLE: ["NEED_RELATEDNESS", "NEED_COMPETENCE"],
+    CW_GRIEF: ["NEED_RELATEDNESS", "NEED_AUTONOMY"], CW_BROKEN_TRUST: ["NEED_AUTONOMY", "NEED_RELATEDNESS"],
+  };
+  const NAMES = ["Minh", "Linh", "Khoa", "Vy", "Nam", "Thư", "Quân", "Hà", "Tú", "Ngân", "Phong", "My"];
+  function randomize() {
+    const w = R(data.wounds.core_wounds);
+    ch.wound = w.id; ch.defense = R(w.suggested_defenses);
+    ch.attachment = R(ATT_BY_WOUND[w.id]); ch.need = R(NEED_BY_WOUND[w.id]);
+    const b = { O: ri(1, 5), C: ri(1, 5), E: ri(1, 5), A: ri(1, 5), N: ri(2, 4) };
+    if (ch.defense === "D_OVERWORK") b.C = ri(4, 5);
+    if (ch.defense === "D_PEOPLE_PLEASE") b.A = ri(4, 5);
+    if (ch.defense === "D_SHARP") b.A = ri(1, 2);
+    if (ch.defense === "D_WITHDRAW") b.E = ri(1, 2);
+    if (ch.defense === "D_HUMOR") b.E = ri(3, 5);
+    if (ch.defense === "D_PUSH_AWAY") b.A = ri(2, 3);
+    if (ch.attachment === "ATT_ANXIOUS" || ch.attachment === "ATT_FEARFUL") b.N = ri(4, 5);
+    if (ch.attachment === "ATT_SECURE") b.N = ri(1, 3);
+    ch.big5 = b;
+    const vals = PS.values.options.map((v) => v.id); ch.values = shuffle(vals).slice(0, 2);
+    ch.love = R(PS.love_languages.options).id;
+    ch.chronotype = R(PS.chronotypes.options).id;
+    ch.reward = R(PS.rewards.options).id;
+    ch.comfort_place = R(W.locations).id;
+    const hob = shuffle(C.hobbies.map((h) => h.id));
+    ch.hobbies = hob.slice(0, ri(2, 3)); ch.disliked_hobbies = [hob[hob.length - 1]];
+    const fits = C.items.filter((i) => i.hobbies.some((h) => ch.hobbies.includes(h)));
+    const bad = C.items.filter((i) => !i.hobbies.some((h) => ch.hobbies.includes(h)));
+    ch.loved_items = [R(fits).id]; ch.hated_items = [R(bad).id];
+    ch.name = R(NAMES); $("cName").value = ch.name;
+    ch.voice = suggestVoice(b); $("cVoice").value = ch.voice;
+    $("cWound").value = ch.wound; $("cChrono").value = ch.chronotype; $("cReward").value = ch.reward; $("cPlace").value = ch.comfort_place;
+    drawBig5(); drawCards(); drawChips(); refresh();
+  }
+  $("randomize").onclick = randomize;
+
+  // Hồ sơ tâm lý
+  function drawProfile() {
+    $("portrait").innerHTML = E.portrait(ch).map((p) => `<p>${esc(p)}</p>`).join("");
+    const pf = E.profile(ch);
+    const TR = Object.fromEntries(W.traits.map((t) => [t.id, t.label]));
+    $("tagrow").innerHTML = pf.tags.map((t) => `<span>${esc(TR[t] || t)}</span>`).join("") || `<span>Chưa có tag nào</span>`;
+    const sign = (n) => `<span class="${n > 0 ? "pos" : n < 0 ? "neg" : ""}">${n > 0 ? "+" : ""}${n}</span>`;
+    $("toneTable").innerHTML = `<tr><th>Người chơi nói kiểu…</th><th>Mới quen</th><th>Đã thân</th></tr>` +
+      W.tones.map((t) => `<tr><td>${esc(t.label)}</td><td>${sign(pf.tone[t.id].early)}</td><td>${sign(pf.tone[t.id].close)}</td></tr>`).join("");
+    const b = [];
+    if (pf.hobby_bonus) b.push(`nói về sở thích +${pf.hobby_bonus}`);
+    if (pf.gift_multiplier > 1) b.push(`quà tặng ×${pf.gift_multiplier}`);
+    if (pf.storylet_bonus) b.push(`mỗi lựa chọn tốt trong Storylet +${pf.storylet_bonus}`);
+    if (pf.action_bonus) b.push(`lựa chọn hành động +${pf.action_bonus}`);
+    const place = W.locations.find((l) => l.id === ch.comfort_place);
+    b.push(`gặp ở ${place.label.toLowerCase()} +1`);
+    if (pf.peak_times.length) b.push(`gặp lúc ${pf.peak_times.map((t) => W.time.find((x) => x.id === t).label.toLowerCase()).join("/")} +1`);
+    $("bonus").textContent = "Thưởng thêm: " + b.join(" · ");
+  }
 
   // Trò chuyện tự do: mỗi Tone rút 1 câu thoại của người chơi, xáo thứ tự, không hiện tên/icon Tone.
   function drawTalk() {
@@ -188,7 +406,9 @@
 
   function syncForm() {
     ch.name = $("cName").value || "Nhân vật";
-    ch.voice = $("cVoice").value; ch.wound = $("cWound").value;
+    ch.voice = $("cVoice").value;
+    if (ch.wound !== $("cWound").value) { ch.wound = $("cWound").value; drawCards(); }
+    ch.chronotype = $("cChrono").value; ch.reward = $("cReward").value; ch.comfort_place = $("cPlace").value;
     st.player = $("pName").value || "Cậu";
     st.weather = $("sWeather").value; st.time = $("sTime").value; st.location = $("sLoc").value;
   }
@@ -198,20 +418,25 @@
     const tier = W.intimacy_tiers.find((t) => t.id === E.tierOf(st.intimacy));
     $("tier").textContent = "· " + tier.label;
     $("voiceDesc").textContent = E.VOICES[ch.voice].description;
-    const w = E.WOUNDS[ch.wound]; $("woundDesc").textContent = w.summary;
+    const sv = suggestVoice(ch.big5);
+    $("voiceSug").textContent = sv !== ch.voice ? `· hợp tính cách: ${E.VOICES[sv].name}` : "";
+    const w = E.WOUNDS[ch.wound];
+    $("woundBox").innerHTML = `<div>${esc(w.summary)}</div><div><em>Niềm tin sai lệch:</em> “${esc(w.lie)}”</div>
+      <div><em>Nỗi sợ:</em> ${esc(w.fear)}</div><div><em>Điều chữa lành:</em> ${esc(w.heal)}</div>`;
+    drawProfile();
   }
   ["cName", "pName"].forEach((id) => $(id).addEventListener("input", refresh));
-  ["cVoice", "cWound", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
+  ["cVoice", "cWound", "cChrono", "cReward", "cPlace", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
   $("reset").onclick = () => { st = freshState(); syncForm(); $("chat").innerHTML = ""; activeScene = null; drawTalk(); say("sys", "Bắt đầu lại. Thử bấm 👋 Chào nhé."); refresh(); };
 
   // ---------- chat ----------
-  function say(kind, text, delta) {
+  function say(kind, text, delta, why) {
     const d = document.createElement("div");
     if (kind === "sys") { d.className = "sys"; d.textContent = text; }
     else {
       d.className = "msg " + kind;
       const who = kind === "npc" ? ch.name : st.player;
-      const dl = delta ? `<span class="delta">${delta > 0 ? "+" : ""}${delta} thân mật</span>` : "";
+      const dl = delta ? `<span class="delta">${delta > 0 ? "+" : ""}${delta} thân mật</span>${why && why.length ? `<span class="why">(${esc(why.join(", "))})</span>` : ""}` : "";
       d.innerHTML = `<span class="who">${esc(who)}${dl}</span>${esc(text)}`;
     }
     $("chat").appendChild(d); $("chat").scrollTop = 1e9;
@@ -233,7 +458,7 @@
     } else if (b.dataset.act) {
       r = E.act(b.dataset.act, ch, st);
     } else return;
-    say("npc", r.line, r.delta);
+    say("npc", r.line, r.delta, r.why);
     drawTalk(); refresh();
   };
 
@@ -256,7 +481,7 @@
       const b = e.target.closest("button"); if (!b) return;
       const res = E.choose(ch, st, s, +b.dataset.i);
       d.querySelector(".choices").outerHTML = `<div class="msg me" style="margin:8px 0 8px auto">${esc(r.choices[+b.dataset.i].label)}</div><p>${esc(res.reply)}</p>` +
-        `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>`;
+        `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.why.length ? ` (${esc(res.why.join(", "))})` : ""}${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>`;
       activeScene = null; drawTalk(); refresh();
     };
     $("chat").appendChild(d); $("chat").scrollTop = 1e9;
@@ -292,8 +517,9 @@
   }
   $("sInt").addEventListener("input", () => { st.intimacy = +$("sInt").value; drawTalk(); refresh(); });
 
+  drawBig5(); drawCards(); drawChips(); showStep(0);
   st = freshState(); drawTalk();
-  say("sys", "Tạo nhân vật ở cột trái, rồi trò chuyện. Khi đủ điều kiện, Storylet sẽ bung ra ở cột phải.");
+  say("sys", "Tạo nhân vật qua 6 bước ở cột trái, rồi trò chuyện. Khi đủ điều kiện, Storylet sẽ bung ra ở cột phải.");
   refresh();
 })();
 </script>

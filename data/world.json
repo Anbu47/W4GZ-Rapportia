@@ -1,5 +1,5 @@
 {
-  "_note": "Từ điển chung: 4 Tone của người chơi, tag tính cách, thời tiết, thời điểm, địa điểm, mốc thân mật. Mọi ID ở các file khác phải khớp với file này.",
+  "_note": "Từ điển chung: 4 Tone, tag tính cách, thời tiết, thời điểm, địa điểm, mốc thân mật, câu thoại người chơi, placeholder. Tag tính cách không còn chọn tay: engine suy ra từ hồ sơ tâm lý (xem psyche.json).",
   "tones": [
     {
       "id": "TONE_WARM",
@@ -93,6 +93,14 @@
     {
       "id": "TAG_BLUNT",
       "label": "#Thẳng_Như_Ruột_Ngựa"
+    },
+    {
+      "id": "TAG_JOKER",
+      "label": "#Đùa_Để_Che"
+    },
+    {
+      "id": "TAG_WITHDRAW",
+      "label": "#Thu_Mình"
     }
   ],
   "weather": [

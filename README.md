@@ -14,7 +14,8 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 | `data/voices.json` | 6 khẩu khí (`Voice_ID`) | 77 câu mỗi khẩu khí: chào 15 · nhận quà 13 · phản ứng 4 Tone 40 · sở thích 3 · tạm biệt 6 |
 | `data/catalog.json` | Sở thích (`Hobby_ID`) + Vật phẩm (`Item_ID`) | 12 + 18 = 30 |
 | `data/core_wounds.json` | 5 Vết xước (`Core_Wound_ID`) | mỗi vết 4 cảnh + 1 biến thể cảnh cao trào theo tag |
-| `data/storylets.json` | Kho Storylet thường | 14 mảnh |
+| `data/storylets.json` | Kho Storylet thường | 29 mảnh (15 mảnh mở theo hồ sơ tâm lý) |
+| `data/psyche.json` | Các lớp tâm lý của nhân vật và hiệu ứng trong game | |
 | `data/world.json` | Từ điển chung: 4 Tone, 10 tag tính cách, thời tiết, thời điểm, địa điểm, mốc thân mật, placeholder | |
 
 ### 6 khẩu khí
@@ -39,6 +40,21 @@ Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗ
 ## Chống lặp câu
 Engine rút câu kiểu xào bài: mỗi nhóm câu (ví dụ phản ứng Ân cần của khẩu khí Gai mềm ở mức thân mật thấp) chỉ lặp lại khi cả nhóm đã được dùng hết, và không bao giờ ra cùng một câu hai lần liên tiếp.
 
+## Bảng tạo nhân vật theo tâm lý học
+
+Người chơi tạo nhân vật qua 6 bước. Mỗi lớp dựa trên một mô hình tâm lý quen thuộc và đều có tác động trong game:
+
+| Bước | Mô hình | Tác động trong game |
+|---|---|---|
+| Tính cách | Big Five (cởi mở, tận tâm, hướng ngoại, dễ chịu, nhạy cảm cảm xúc), thang 1–5 | Suy ra tag (Hướng nội, Mộng mơ, Hậu đậu, Thẳng như ruột ngựa…), cộng/trừ điểm Tone |
+| Gắn bó | Thuyết gắn bó: an toàn, lo âu, né tránh, vừa muốn vừa sợ | Đổi hẳn phản ứng với Ân cần và Lạnh nhạt; mở Storylet riêng |
+| Vết xước | 5 vết xước, mỗi vết có niềm tin sai lệch, nỗi sợ, điều chữa lành | Mở chuỗi Core Wound |
+| Cơ chế phòng vệ | 6 cách tự vệ (lao vào công việc, đùa cợt, thu mình…) | Quyết định biến thể cảnh cao trào |
+| Động lực | Nhu cầu đang thiếu nhất (Thuyết Tự quyết) + 2 giá trị sống (Schwartz) | Cộng/trừ điểm Tone; mỗi giá trị mở một Storylet riêng |
+| Yêu thương & sở thích | Ngôn ngữ yêu thương, nhịp sinh học, nơi bình yên, cách tự thưởng, sở thích, đồ thích/ghét | Thưởng điểm cho đúng kiểu quan tâm, đúng giờ, đúng nơi |
+
+Tag tính cách không còn chọn tay mà được suy ra từ hồ sơ. Khẩu khí vẫn chọn riêng, nhưng giao diện gợi ý khẩu khí hợp với tính cách. Nút **Tạo ngẫu nhiên một người hợp lý** bốc các lớp sao cho ăn khớp (ví dụ vết xước *Sợ bị bỏ rơi* thường đi với gắn bó lo âu và nhạy cảm cảm xúc cao). Cột phải hiện **Chân dung tâm lý** viết thành đoạn văn và bảng điểm Tone thực tế của nhân vật.
+
 ## Ổ khóa điều kiện (`requires`)
 
 ```json
@@ -49,7 +65,7 @@ Engine rút câu kiểu xào bài: mỗi nhóm câu (ví dụ phản ứng Ân c
 }
 ```
 
-Các khóa hỗ trợ: `intimacy_min`, `intimacy_max`, `weather`, `time`, `location`, `traits_any`, `traits_all`, `hobby_any`. Với cảnh thuộc chuỗi Core Wound, engine tự thêm hai khóa: nhân vật phải mang đúng vết xước đó, và cảnh trước trong chuỗi đã xong. Khi một cảnh có nhiều biến thể cùng mở, biến thể có `priority` cao hơn được chọn, nên hai nhân vật cùng vết xước nhưng khác tag sẽ trải qua hai cao trào khác nhau.
+Các khóa hỗ trợ: `intimacy_min`, `intimacy_max`, `weather`, `time`, `location`, `traits_any`, `traits_all`, `hobby_any`, và các khóa đọc hồ sơ tâm lý: `big5_min`, `big5_max` (ví dụ `{"N": 4}`), `attachment_any`, `defense_any`, `need_any`, `values_any`, `love_any`. Với cảnh thuộc chuỗi Core Wound, engine tự thêm hai khóa: nhân vật phải mang đúng vết xước đó, và cảnh trước trong chuỗi đã xong. Khi một cảnh có nhiều biến thể cùng mở, biến thể có `priority` cao hơn được chọn, nên hai nhân vật cùng vết xước nhưng khác tag sẽ trải qua hai cao trào khác nhau.
 
 Storylet thường mặc định chỉ xảy ra một lần. Đặt `"once": false` và `"cooldown": N` để mảnh lặp lại sau khi đã có N mảnh khác xảy ra.
 

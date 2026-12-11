@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 files = {"world": "world.json", "voices": "voices.json", "catalog": "catalog.json",
-         "wounds": "core_wounds.json", "storylets": "storylets.json"}
+         "wounds": "core_wounds.json", "storylets": "storylets.json", "psyche": "psyche.json"}
 data = {k: json.loads((ROOT / "data" / f).read_text(encoding="utf-8")) for k, f in files.items()}
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 engine = (ROOT / "engine.js").read_text(encoding="utf-8")
