@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
-"""Gộp index.html + engine.js + data/*.json thành một file HTML duy nhất (mở trực tiếp không cần server).
-Chạy: python3 tools/build_standalone.py  ->  dist/rapportia-playtest.html
+"""Đóng gói thành file HTML độc lập (mở trực tiếp, không cần server):
+  dist/rapportia-playtest.html  <- index.html (bàn thiết kế)
+  dist/rapportia-play.html      <- play.html (trang chơi)
+Chạy: python3 tools/build_standalone.py
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 files = {"world": "world.json", "voices": "voices.json", "catalog": "catalog.json",
-         "wounds": "core_wounds.json", "storylets": "storylets.json", "psyche": "psyche.json"}
+         "wounds": "core_wounds.json", "storylets": "storylets.json", "psyche": "psyche.json",
+         "characters": "characters.json"}
 data = {k: json.loads((ROOT / "data" / f).read_text(encoding="utf-8")) for k, f in files.items()}
-html = (ROOT / "index.html").read_text(encoding="utf-8")
-engine = (ROOT / "engine.js").read_text(encoding="utf-8")
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-html = html.replace('<script src="engine.js"></script>',
-                    f"<script>window.RAPPORTIA_DATA = {blob};</script>\n<script>\n{engine}\n</script>")
-out = ROOT / "dist" / "rapportia-playtest.html"
-out.parent.mkdir(exist_ok=True)
-out.write_text(html, encoding="utf-8")
-print(f"Đã tạo {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+
+def inline(src, out):
+    html = (ROOT / src).read_text(encoding="utf-8")
+    html = html.replace('<script src="engine.js"></script>',
+                        f"<script>window.RAPPORTIA_DATA = {blob};</script>\n<script>\n{(ROOT / 'engine.js').read_text(encoding='utf-8')}\n</script>")
+    html = html.replace('<script src="art.js"></script>', f"<script>\n{(ROOT / 'art.js').read_text(encoding='utf-8')}\n</script>")
+    html = html.replace('href="play.html"', 'href="rapportia-play.html"')
+    o = ROOT / "dist" / out
+    o.parent.mkdir(exist_ok=True)
+    o.write_text(html, encoding="utf-8")
+    print(f"Đã tạo {o.relative_to(ROOT)} ({o.stat().st_size // 1024} KB)")
+
+inline("index.html", "rapportia-playtest.html")
+inline("play.html", "rapportia-play.html")

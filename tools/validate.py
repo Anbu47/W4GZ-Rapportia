@@ -11,6 +11,7 @@ load = lambda n: json.loads((ROOT / n).read_text(encoding="utf-8"))
 world, voices, catalog = load("world.json"), load("voices.json"), load("catalog.json")
 wounds, amb = load("core_wounds.json"), load("storylets.json")
 psy = load("psyche.json")
+chars = load("characters.json")
 
 errors, warns = [], []
 TONES = {t["id"] for t in world["tones"]}
@@ -59,6 +60,20 @@ for v in voices["voices"]:
 PL = world.get("player_lines", {})
 for t in TONES:
     if not (PL.get(t, {}).get("early") and PL.get(t, {}).get("close")): errors.append(f"player_lines thiếu {t}")
+
+# Nhân vật mẫu
+VOICE_IDS = {v["id"] for v in voices["voices"]}
+WOUND_IDS = {w["id"] for w in wounds["core_wounds"]}
+for c in chars["characters"]:
+    chk = [("voice", VOICE_IDS), ("wound", WOUND_IDS), ("attachment", ATT), ("defense", DEF), ("need", NEED), ("love", LOVE)]
+    for k, pool in chk:
+        if c[k] not in pool: errors.append(f"{c['id']}: {k} lạ {c[k]}")
+    for v in c["values"]:
+        if v not in VAL: errors.append(f"{c['id']}: giá trị lạ {v}")
+    for h in c["hobbies"] + c["disliked_hobbies"]:
+        if h not in HOBBIES: errors.append(f"{c['id']}: sở thích lạ {h}")
+    for i in c["loved_items"] + c["hated_items"]:
+        if i not in ITEMS: errors.append(f"{c['id']}: vật phẩm lạ {i}")
 
 # Catalog
 for h in catalog["hobbies"]:

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapportia · Những lần gặp</title>
+<meta name="claude:search" content="Trò chơi hẹn hò kể chuyện dạng visual novel bằng tiếng Việt: chọn một trong bốn nhân vật, gặp họ ở trạm xe buýt, quán cà phê, thư viện, sân thượng, chợ đêm, bờ sông, hiệu sách, trò chuyện bằng lời thoại, tặng quà và dần biết những điều họ chưa kể. Tranh cảnh minh họa đổi theo giờ và thời tiết, chân dung nhân vật đổi biểu cảm.">
+<style>
+  /* VOICE: ấm, tĩnh, như một cuốn truyện tranh nhẹ nhàng lúc đêm muộn
+     IDEA: sân khấu visual novel: tranh cảnh, nhân vật đứng trong cảnh, hộp thoại giấy
+     PICTURE: cảnh minh họa SVG theo địa điểm/giờ/thời tiết + chân dung đổi biểu cảm
+     COLOUR/TYPE: giấy kem, hồng đất, xanh rêu, đêm xanh than; Georgia cho lời thoại, sans cho giao diện
+     LAYOUT: sân khấu lớn bên trái, lựa chọn bên dưới; cột phải là hồ sơ, độ thân, sổ tay */
+  :root { color-scheme: light; --ink:#302b2a; --muted:#817875; --paper:#f7f3ed; --card:#fffdfa; --line:#e8dfd6; --rose:#b66d5a; --rose-pale:#f4e4dd; --olive:#73816a; --night:#30343d; --shadow:0 18px 55px rgba(61,45,37,.10); }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<style>
+  .top { padding: 16px max(5vw, 16px); border-bottom: 1px solid var(--line); background: rgba(255,253,250,.85); display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: .04em; }
+  .mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-pale); color: var(--rose); }
+  .brand small { font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .top .back { margin-left: auto; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+</style>
+<header class="top"><div class="brand"><span class="mark">✦</span><span>RAPPORTIA <small>· những lần gặp</small></span></div><button class="back" id="toSelect" hidden>Đổi nhân vật</button></header>
+
+<!-- ===== Màn chọn nhân vật ===== -->
+<style>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(24px, 4vw, 44px) max(4vw, 16px) 56px; }
+  .eyebrow { color: var(--rose); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+  .h1 { margin: 8px 0 6px; font: 500 clamp(32px, 5vw, 52px)/1.05 Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 26px; max-width: 60ch; }
+  .namebox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; }
+  .namebox label { font-size: 13px; color: var(--muted); }
+  .namebox input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 220px; }
+  .roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .pick { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 20px; overflow: hidden; cursor: pointer; padding: 0; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
+  .pick:hover, .pick:focus-visible { transform: translateY(-3px); border-color: var(--rose); outline: none; }
+  .pick .bg { position: relative; height: 230px; overflow: hidden; }
+  .pick .bg > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pick .por { position: absolute; left: 50%; bottom: -6px; width: 170px; transform: translateX(-50%); }
+  .pick .info { padding: 14px 16px 18px; }
+  .pick .nm { font: 500 24px Georgia, serif; }
+  .pick .tg { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; min-height: 42px; }
+  .pick .go { display: inline-block; font-size: 13px; color: var(--rose); font-weight: 700; }
+  @media (max-width: 960px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .roster { grid-template-columns: 1fr; } .pick .bg { height: 200px; } }
+</style>
+<main id="select" class="wrap">
+  <div class="eyebrow">Một câu chuyện hẹn hò ngắn</div>
+  <h1 class="h1">Hôm nay bạn muốn gặp ai?</h1>
+  <p class="sub">Mỗi người mang theo một điều chưa kể. Hãy trò chuyện, để ý những điều nhỏ, và tôn trọng nhịp độ của họ.</p>
+  <div class="namebox"><label for="pname">Tên của bạn</label><input id="pname" value="Bạn" maxlength="20" autocomplete="off"></div>
+  <div class="roster" id="roster"></div>
+</main>
+
+<!-- ===== Màn chơi ===== -->
+<style>
+  .game { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, .75fr); gap: 22px; align-items: start; }
+  .stage { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #d9d2c8; }
+  .stage .bgart, .stage .bgart > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage .bgart { transition: opacity .5s; }
+  .fx-rain { animation: rain .55s linear infinite; }
+  @keyframes rain { from { transform: translate(0, -300px); } to { transform: translate(-60px, 300px); } }
+  .fx-wind { animation: wind 3s ease-in-out infinite alternate; }
+  @keyframes wind { from { transform: translateX(-20px); } to { transform: translateX(30px); } }
+  .actor { position: absolute; right: 9%; bottom: 0; height: 88%; aspect-ratio: 300 / 420; transition: transform .35s ease, opacity .35s; filter: drop-shadow(0 10px 18px rgba(30,20,15,.25)); }
+  .actor svg { width: 100%; height: 100%; display: block; }
+  .actor.dim { filter: brightness(.92) saturate(.8) drop-shadow(0 10px 18px rgba(30,20,15,.25)); transform: translateX(10px) scale(.97); }
+  .actor.bounce { animation: bounce .45s ease; }
+  @keyframes bounce { 40% { transform: translateY(-10px); } }
+  .hud { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+  .pill { background: rgba(255,250,242,.88); backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: #5d544f; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .pill .clock { color: var(--rose); margin-left: 6px; }
+  .hearts { display: flex; gap: 3px; }
+  .hearts svg { width: 18px; height: 18px; }
+  .hearts .pulse { animation: pulse .6s ease; }
+  @keyframes pulse { 50% { transform: scale(1.35); } }
+  .box { position: absolute; left: 14px; right: 14px; bottom: 14px; background: rgba(255,252,246,.94); backdrop-filter: blur(8px); border-radius: 16px; padding: 16px 20px 18px; box-shadow: 0 10px 30px rgba(40,28,20,.18); max-width: 66%; }
+  .box .tag { position: absolute; top: -14px; left: 18px; background: var(--rose); color: #fff; font: 700 12px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+  .box .tag.narr { background: var(--night); }
+  .box .said { color: var(--muted); font-size: 13px; font-style: italic; margin: 2px 0 6px; }
+  .box .line { font: 18px/1.6 Georgia, serif; }
+  #boxMobile { position: relative; left: auto; right: auto; bottom: auto; max-width: none; margin: 22px 0 0; border: 1px solid var(--line); background: var(--card); box-shadow: none; padding-top: 22px; }
+  #boxMobile .tag { left: 18px; }
+  .box .line p { margin: 0 0 8px; } .box .line p:last-child { margin: 0; }
+  .chapter { margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .chapter b { font: 500 20px Georgia, serif; }
+  .chapter span { color: var(--muted); font-size: 12px; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .choice { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 14px 16px; cursor: pointer; min-height: 56px; transition: .18s; font-size: 15px; }
+  .choice:hover, .choice:focus-visible { border-color: var(--rose); background: #fff9f5; transform: translateY(-1px); outline: none; }
+  .choices.one { grid-template-columns: 1fr; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tool { display: inline-flex; align-items: center; gap: 8px; border: 1px dashed #d8ccc0; background: transparent; color: #6d6460; border-radius: 12px; padding: 9px 13px; cursor: pointer; font-size: 13.5px; min-height: 44px; }
+  .tool:hover { border-color: var(--rose); color: var(--rose); }
+  .tool svg { width: 22px; height: 22px; }
+  .primary { background: var(--rose); color: #fff; border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer; min-height: 44px; font-weight: 600; }
+  .bag { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .bag h3, .map h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .itm { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 6px; cursor: pointer; display: grid; justify-items: center; gap: 4px; font-size: 11.5px; line-height: 1.3; text-align: center; }
+  .itm:hover { border-color: var(--rose); }
+  .itm svg { width: 44px; height: 44px; }
+  .map { margin-top: 4px; }
+  .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .place { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; padding: 0; text-align: left; }
+  .place:hover, .place:focus-visible { border-color: var(--rose); outline: none; }
+  .place .th { height: 78px; position: relative; }
+  .place .th svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .place span { display: block; padding: 7px 10px; font-size: 13px; }
+  .place.fav span::after { content: " ♥"; color: var(--rose); }
+  .side { display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .who { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ava { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: linear-gradient(140deg, #e6c3ad, #ad6c5d); flex: none; }
+  .ava svg { width: 100%; height: 100%; transform: scale(1.9) translateY(14%); }
+  .who h2 { margin: 0; font: 500 26px Georgia, serif; }
+  .who div div { color: var(--muted); font-size: 12px; }
+  .bio { font-size: 13.5px; color: #5f5753; margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font-size: 11.5px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 20px; color: #655d58; background: #fff; }
+  .likes { display: flex; gap: 14px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .likes div { display: flex; align-items: center; gap: 6px; }
+  .likes svg { width: 30px; height: 30px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); font-weight: 800; margin: 0 0 10px; }
+  .row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 7px; }
+  .meter { height: 8px; border-radius: 8px; background: #eee8e2; overflow: hidden; }
+  .fill { height: 100%; background: linear-gradient(90deg, #c88a74, #a95e4e); border-radius: 8px; transition: width .5s; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .secret { background: var(--night); color: #f7f0e7; border: 0; }
+  .secret .label { color: #d5b8a7; }
+  .pages { display: grid; gap: 8px; }
+  .pg { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #e0d8d1; }
+  .pg i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.12); color: #d5b8a7; margin-top: 1px; }
+  .pg.locked { color: #8f8882; font-style: italic; }
+  .pg.on i { background: #d5b8a7; color: var(--night); }
+  .pg strong { color: #fff; }
+  .tip { margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: rgba(255,255,255,.08); font: italic 14.5px/1.5 Georgia, serif; }
+  @media (max-width: 960px) { .game { grid-template-columns: 1fr; } .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .stage { aspect-ratio: 4 / 3.4; }
+    .actor { right: 50%; transform: translateX(50%); height: 82%; }
+    .actor.dim { transform: translateX(50%) scale(.97); }
+    #boxMobile { margin: 0; border-radius: 0 0 16px 16px; border-top: 0; padding-top: 16px; }
+    #boxMobile .tag { position: static; display: inline-block; margin-bottom: 6px; }
+    .choices { grid-template-columns: 1fr; }
+  }
+</style>
+<main id="game" class="wrap" hidden>
+  <div class="game">
+    <section>
+      <div class="stage" aria-live="polite">
+        <div class="bgart" id="bg"></div>
+        <div class="actor" id="actor"></div>
+        <div class="hud"><span class="pill" id="where"></span><span class="pill"><span class="hearts" id="hearts" aria-label="Độ thân thiết"></span></span></div>
+        <div class="box" id="boxDesk"></div>
+      </div>
+      <div class="box" id="boxMobile" hidden></div>
+      <div class="chapter"><b id="chapter"></b><span id="when"></span></div>
+      <div id="controls"></div>
+    </section>
+    <aside class="side">
+      <section class="card">
+        <div class="who"><div class="ava" id="ava"></div><div><h2 id="cname"></h2><div id="role"></div></div></div>
+        <p class="bio" id="bio"></p>
+        <div class="chips" id="chips"></div>
+        <div class="likes" id="likes"></div>
+      </section>
+      <section class="card">
+        <p class="label">Mức độ thân thiết</p>
+        <div class="row"><span id="bondLabel"></span><span id="bondNum"></span></div>
+        <div class="meter"><div class="fill" id="bondFill"></div></div>
+        <div class="note" id="bondNote"></div>
+      </section>
+      <section class="card secret">
+        <p class="label" id="secretLabel"></p>
+        <div class="pages" id="pages"></div>
+        <p class="tip" id="tip"></p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script>
+{
+(async () => {
+  const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json", psyche: "psyche.json", characters: "characters.json" };
+  let data = window.RAPPORTIA_DATA;
+  if (!data) { data = {}; for (const [k, f] of Object.entries(FILES)) data[k] = await (await fetch("data/" + f)).json(); }
+  const E = Rapportia.create(data), A = RapportiaArt;
+  const W = data.world, C = data.catalog;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const R = (a) => a[Math.floor(Math.random() * a.length)];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const LOC = Object.fromEntries(W.locations.map((l) => [l.id, l.label]));
+  const TIMES = W.time.map((t) => t.id);
+  const CLOCK = { morning: "07:40", afternoon: "15:20", evening: "18:05", night: "21:18" };
+  const WEEK = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
+  const WTXT = { sunny: "Trời nắng nhẹ", cloudy: "Trời âm u", rain: "Trời đang mưa", cold: "Gió lạnh tràn về" };
+  const BOND = [
+    { min: 0, label: "Mới gặp", note: "{n} đang dò xem bạn có thoải mái khi ở cạnh nhau không." },
+    { min: 20, label: "Bắt đầu quen", note: "{n} bắt đầu nhớ những điều nhỏ về bạn." },
+    { min: 40, label: "Có chuyện để kể", note: "Hai người đã có những câu chuyện riêng." },
+    { min: 60, label: "Tin cậy", note: "{n} tin bạn đủ để kể những điều khó nói." },
+    { min: 80, label: "Thân thiết", note: "Bạn đã là một phần trong những ngày bình thường của {n}." },
+  ];
+  const ICON = {
+    gift: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>`,
+    talk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>`,
+    bye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>`,
+    heart: (on) => `<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11.2C4 6.5 6.4 4.5 9 4.5c1.4 0 2.4.7 3 1.6.6-.9 1.6-1.6 3-1.6 2.6 0 5 2 5 5.3C20 15.5 12 21 12 21z" fill="${on ? "#b66d5a" : "none"}" stroke="#b66d5a" stroke-width="1.8"/></svg>`,
+  };
+
+  let pc = null, ps = null, scene = null, lastBond = 0;
+  const nm = (t) => t.replace(/\{n\}/g, pc.name);
+  const bondOf = (n) => BOND.reduce((k, b, i) => (n >= b.min ? i : k), 0);
+
+  // ---------- Màn chọn nhân vật ----------
+  $("roster").innerHTML = data.characters.characters.map((c) => `
+    <button class="pick" data-id="${c.id}">
+      <div class="bg">${A.scene(c.comfort_place, c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon", "sunny")}<div class="por">${A.portrait(c.look, "soft")}</div></div>
+      <div class="info"><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div><span class="go">Gặp ${esc(c.name)} →</span></div>
+    </button>`).join("");
+  $("roster").onclick = (e) => { const b = e.target.closest(".pick"); if (b) start(b.dataset.id); };
+  $("toSelect").onclick = () => { $("game").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
+
+  // ---------- Vẽ sân khấu ----------
+  function paintStage(expr = "soft", { dim = false, bounce = false } = {}) {
+    $("bg").innerHTML = A.scene(ps.location, ps.time, ps.weather);
+    setActor(expr, { dim, bounce });
+    $("where").innerHTML = `${esc(LOC[ps.location])}<span class="clock">${CLOCK[ps.time]}</span>`;
+    $("when").textContent = `${WEEK[(ps.day + 4) % 7]} · ${WTXT[ps.weather]}`;
+  }
+  function setActor(expr, { dim = false, bounce = false } = {}) {
+    const a = $("actor");
+    a.innerHTML = A.portrait(pc.look, expr);
+    a.classList.toggle("dim", dim);
+    a.classList.remove("bounce"); if (bounce) { void a.offsetWidth; a.classList.add("bounce"); }
+  }
+  const mobile = () => matchMedia("(max-width: 640px)").matches;
+  function say({ said = "", who = pc.name, paras = [] }) {
+    const html = `${who ? `<span class="tag">${esc(who)}</span>` : `<span class="tag narr">Kể chuyện</span>`}
+      ${said ? `<div class="said">Bạn: ${esc(said)}</div>` : ""}<div class="line">${paras.map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
+    // Lời ngắn nằm trong tranh; đoạn kể dài nằm ngay dưới tranh để không che nhân vật.
+    longText = (said + paras.join(" ")).length > 170;
+    $("boxDesk").innerHTML = html; $("boxMobile").innerHTML = html;
+    placeBox();
+  }
+  let longText = false;
+  function placeBox() { const below = mobile() || longText; $("boxDesk").hidden = below; $("boxMobile").hidden = !below; }
+  addEventListener("resize", placeBox);
+  const exprFor = (d) => (d >= 6 ? "happy" : d >= 1 ? "soft" : d === 0 ? "neutral" : "sad");
+
+  // ---------- Cột phải ----------
+  function side(note) {
+    $("ava").innerHTML = A.portrait(pc.look, "soft");
+    $("cname").textContent = pc.name;
+    $("role").textContent = `Người bạn hay gặp ở ${LOC[pc.comfort_place].toLowerCase()}`;
+    $("bio").textContent = E.bio(pc);
+    const chr = E.P.chronotype[pc.chronotype], love = E.P.love[pc.love];
+    $("chips").innerHTML = [...pc.hobbies.map((h) => cap(E.HOBBIES[h].name)), chr && chr.label, love && "Thích " + love.label.toLowerCase()]
+      .filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("");
+    $("likes").innerHTML = `<div>${pc.loved_items.map((i) => A.item(i)).join("")}<span>thích</span></div><div>${pc.hated_items.map((i) => A.item(i)).join("")}<span>không thích</span></div>`;
+    const k = bondOf(ps.intimacy);
+    $("bondLabel").textContent = BOND[k].label; $("bondNum").textContent = `${k + 1} / 5`;
+    $("bondFill").style.width = `${Math.max(5, ps.intimacy)}%`;
+    $("bondNote").textContent = note || nm(BOND[k].note);
+    $("hearts").innerHTML = [0, 1, 2, 3, 4].map((i) => ICON.heart(i <= k)).join("");
+    if (k > lastBond) { const h = $("hearts").children[k]; if (h) h.classList.add("pulse"); }
+    lastBond = k;
+    // Sổ tay: 4 trang hé dần
+    const w = E.WOUNDS[pc.wound], st = ps.chain[pc.wound] || 0;
+    $("secretLabel").textContent = `Điều ${pc.name} chưa kể`;
+    const pages = [
+      w.summary,
+      `Sâu bên trong, ${pc.name} tin rằng <strong>${esc(w.lie.replace(/\.$/, "").toLowerCase())}</strong>.`,
+      `${pc.name} đang học cách ${esc(w.heal.charAt(0).toLowerCase() + w.heal.slice(1).replace(/\.$/, ""))}.`,
+      `<strong>${esc(w.resolution)}</strong>`,
+    ];
+    $("pages").innerHTML = pages.map((p, i) => i < st
+      ? `<div class="pg on"><i>${i + 1}</i><span>${i === 0 ? esc(p) : p}</span></div>`
+      : `<div class="pg locked"><i>${i + 1}</i><span>${i === st ? `Có điều gì đó ${esc(pc.name)} chưa sẵn sàng kể.` : "…"}</span></div>`).join("");
+    $("tip").textContent = st === 0
+      ? `Tuyến truyện mở ra khi bạn tôn trọng nhịp độ của ${pc.name}. Tình cảm có thể đồng hành với quá trình trưởng thành, nhưng không thay ${pc.name} làm điều đó.`
+      : w.route_tip.replace(/\{name\}/g, pc.name);
+  }
+
+  // ---------- Điều khiển ----------
+  function talkControls() {
+    const tier = ps.intimacy >= 50 ? "close" : "early";
+    const opts = shuffle(W.tones.map((t) => t.id)).map((id) => ({ id, text: E.draw(`player/${id}/${tier}`, W.player_lines[id][tier]) }));
+    $("controls").innerHTML = `<div class="choices">${opts.map((o) => `<button class="choice" data-tone="${o.id}">${esc(o.text)}</button>`).join("")}</div>
+      <div class="tools"><button class="tool" data-t="bag">${ICON.gift}Tặng quà</button><button class="tool" data-t="hobby">${ICON.talk}Hỏi về sở thích</button><button class="tool" data-t="bye">${ICON.bye}Chào tạm biệt</button></div>
+      <div class="bag" id="bag" hidden><h3>Túi quà của bạn</h3><div class="items">${C.items.map((i) => `<button class="itm" data-gift="${i.id}">${A.item(i.id)}<span>${esc(cap(i.name))}</span></button>`).join("")}</div></div>`;
+  }
+  function after(r, said, expr) {
+    ps.acts++;
+    say({ said, paras: [r.line] });
+    setActor(expr || exprFor(r.delta), { bounce: r.delta >= 6 });
+    const n = r.delta >= 6 ? `${pc.name} có vẻ rất vui.` : r.delta >= 1 ? `${pc.name} thấy thoải mái hơn một chút.` : r.delta === 0 ? `${pc.name} lặng lẽ lắng nghe.` : `${pc.name} hơi chùng xuống.`;
+    side(n);
+    if (!maybeStory()) talkControls();
+  }
+  const GIFT_EXPR = { love: "happy", like: "soft", neutral: "neutral", dislike: "thinking", hate: "sad" };
+  $("controls").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tone) return after(E.act("talk", pc, ps, b.dataset.tone), b.textContent);
+    if (b.dataset.t === "bag") { $("bag").hidden = !$("bag").hidden; return; }
+    if (b.dataset.gift) { const r = E.act("gift", pc, ps, b.dataset.gift); return after(r, `(tặng ${E.ITEMS[b.dataset.gift].name})`, GIFT_EXPR[r.reaction]); }
+    if (b.dataset.t === "hobby") return after(E.act("hobby", pc, ps), "Dạo này cậu hay làm gì cho vui?", "happy");
+    if (b.dataset.t === "bye") return farewell();
+    if (b.dataset.sc != null) return choose(+b.dataset.sc);
+    if (b.dataset.cont) { $("chapter").textContent = "Trò chuyện"; say({ paras: [E.act("greet", pc, ps).line] }); setActor("soft", {}); side(); talkControls(); return; }
+    if (b.dataset.go) return travel(b.dataset.go);
+  });
+
+  // ---------- Storylet ----------
+  function maybeStory() {
+    if (ps.storyDone) return false;
+    const el = E.eligible(pc, ps).filter((s) => s.chain || s.once !== false || ps.acts === 0);
+    if (!el.length) return false;
+    playStory(el[0]); return true;
+  }
+  function playStory(s) {
+    ps.storyDone = true; scene = s;
+    const r = E.render(s, pc, ps);
+    $("chapter").textContent = r.title;
+    say({ who: "", paras: r.text });
+    setActor(s.chain && s.stage === 3 ? "sad" : s.chain ? "thinking" : "soft", { dim: true });
+    $("controls").innerHTML = `<div class="choices one">${shuffle(r.choices.map((_, i) => i)).map((i) => `<button class="choice" data-sc="${i}">${esc(r.choices[i].label)}</button>`).join("")}</div>`;
+  }
+  function choose(i) {
+    const s = scene, label = E.render(s, pc, ps).choices[i].label;
+    const res = E.choose(pc, ps, s, i);
+    say({ who: "", said: label, paras: [res.reply] });
+    const expr = !res.complete ? "thinking" : s.chain && s.stage === 4 ? "happy" : exprFor(res.delta);
+    setActor(expr, { bounce: res.delta >= 8 });
+    side(res.complete ? (res.delta >= 6 ? `Khoảnh khắc này sẽ ở lại với ${pc.name} rất lâu.` : `${pc.name} ghi nhớ điều bạn vừa làm.`) : `${pc.name} chưa sẵn sàng, nhưng ghi nhận bạn đã tôn trọng điều đó.`);
+    scene = null;
+    $("controls").innerHTML = `<div class="tools"><button class="primary" data-cont="1">Tiếp tục trò chuyện</button></div>`;
+  }
+
+  // ---------- Tạm biệt & bản đồ ----------
+  function farewell() {
+    say({ paras: [E.act("farewell", pc, ps).line] });
+    setActor("soft");
+    side();
+    const nextTime = TIMES[(TIMES.indexOf(ps.time) + 1) % TIMES.length];
+    $("controls").innerHTML = `<div class="map"><h3>Hẹn ${esc(pc.name)} lần sau ở đâu?</h3><div class="places">${W.locations.map((l) => `
+      <button class="place ${l.id === pc.comfort_place ? "fav" : ""}" data-go="${l.id}"><div class="th">${A.scene(l.id, nextTime, "sunny")}</div><span>${esc(l.label)}</span></button>`).join("")}</div></div>`;
+  }
+  function travel(loc) {
+    ps.location = loc;
+    let k = TIMES.indexOf(ps.time) + 1 + (Math.random() < .35 ? 1 : 0);
+    if (k >= TIMES.length) { ps.day += 1; k %= TIMES.length; ps.weather = R(["sunny", "sunny", "cloudy", "rain", "cold"]); }
+    ps.time = TIMES[k];
+    meet(`Ngày thứ ${ps.day + 1}`);
+  }
+  function meet(chapter) {
+    ps.acts = 0; ps.storyDone = false; scene = null;
+    $("chapter").textContent = chapter;
+    paintStage("soft"); side();
+    if (ps.day + TIMES.indexOf(ps.time) > 3 && maybeStory()) return;
+    say({ paras: [E.act("greet", pc, ps).line] });
+    setActor(ps.intimacy >= 60 ? "happy" : "soft", { bounce: ps.intimacy >= 60 });
+    side(); talkControls();
+  }
+  function start(cid) {
+    const c = data.characters.characters.find((x) => x.id === cid);
+    pc = JSON.parse(JSON.stringify(c));
+    ps = { player: ($("pname").value || "Bạn").trim(), intimacy: 10, weather: "rain", time: "night", location: pc.comfort_place, day: 0, done: {}, chain: {}, seen: {}, log: [], acts: 0 };
+    lastBond = 0;
+    $("select").hidden = true; $("game").hidden = false; $("toSelect").hidden = false;
+    window.scrollTo(0, 0);
+    meet("Lần gặp đầu");
+  }
+})();
+}
+</script>
+</body>
+</html>

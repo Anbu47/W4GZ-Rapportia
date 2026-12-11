@@ -4,13 +4,15 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 
 ## Chơi thử
 
-- **Không cần cài gì:** mở `dist/rapportia-playtest.html` bằng trình duyệt.
-- **Bản đọc dữ liệu trực tiếp:** chạy `python3 -m http.server` ở thư mục gốc rồi mở `http://localhost:8000`. Sửa file JSON, tải lại trang là thấy ngay.
+- **Không cần cài gì:** mở `dist/rapportia-play.html` (trang chơi) hoặc `dist/rapportia-playtest.html` (bàn thiết kế) bằng trình duyệt.
+- **Bản đọc dữ liệu trực tiếp:** chạy `python3 -m http.server` ở thư mục gốc rồi mở `http://localhost:8000` (bàn thiết kế) hoặc `http://localhost:8000/play.html` (trang chơi). Sửa file JSON, tải lại trang là thấy ngay.
 
-## Hai chế độ
+## Hai trang
 
-- **Bàn thiết kế:** tạo nhân vật, chỉnh bối cảnh, xem điểm số và từng ổ khóa Storylet.
-- **Chơi như người chơi:** giao diện theo prototype *Chuyến xe về nhà*. Người chơi không thấy điểm số hay Tone, chỉ thấy tranh cảnh (đổi theo địa điểm, giờ, thời tiết), lời thoại, thanh thân thiết 5 mức và thẻ *Điều … chưa kể* hé dần theo chuỗi vết xước. Sau mỗi lần tạm biệt, người chơi chọn nơi hẹn lần sau; thời gian trôi và thời tiết đổi theo ngày. Mỗi lần gặp có tối đa một Storylet.
+- **`index.html` · Bàn thiết kế:** tạo một con người theo tâm lý học, chỉnh bối cảnh, xem điểm số và từng ổ khóa Storylet.
+- **`play.html` · Trang chơi:** trải nghiệm của người chơi, tách riêng khỏi bảng tạo nhân vật. Chọn một trong 4 nhân vật mẫu (`data/characters.json`), rồi gặp họ ở 8 địa điểm. Người chơi không thấy điểm số hay Tone, chỉ thấy tranh cảnh, nhân vật đổi biểu cảm, lời thoại, túi quà, 5 trái tim thân thiết và sổ tay *Điều … chưa kể* hé dần theo chuỗi vết xước. Sau mỗi lần tạm biệt, người chơi chọn nơi hẹn lần sau trên bản đồ; thời gian trôi và thời tiết đổi theo ngày.
+
+Toàn bộ hình ảnh nằm trong **`art.js`**, vẽ bằng SVG nên không cần tải ảnh ngoài: 8 bối cảnh đổi theo giờ (sáng, chiều, chạng vạng, đêm) và thời tiết (nắng, âm u, mưa có hạt rơi, gió lạnh), chân dung nhân vật với 5 kiểu tóc, phụ kiện và 6 biểu cảm (bình thường, mỉm cười, vui, buồn, ngạc nhiên, suy tư), và 18 biểu tượng vật phẩm. Khi có họa sĩ, có thể thay từng hàm vẽ bằng ảnh thật mà không phải sửa phần game.
 
 ## Nội dung MVP
 
@@ -82,7 +84,7 @@ Vật phẩm ghét → *ghét* (−5) · vật phẩm thích nhất → *rất t
 
 ## Công cụ
 - `python3 tools/validate.py` kiểm tra ID có khớp nhau không, đếm số câu, bắt placeholder sai. Nên chạy sau mỗi lần sửa nội dung.
-- `python3 tools/build_standalone.py` đóng gói lại `dist/rapportia-playtest.html`.
+- `python3 tools/build_standalone.py` đóng gói lại `dist/rapportia-playtest.html` (bàn thiết kế) và `dist/rapportia-play.html` (trang chơi), mở trực tiếp không cần server.
 
 ## Thêm nội dung
 - **Khẩu khí mới:** chép một khối trong `voices.json`, đổi `id`, `pronouns`, `tone_affinity` và viết lại câu.

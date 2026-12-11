@@ -1,0 +1,49 @@
+{
+  "_note": "Nhân vật mẫu cho trang chơi (play.html). Cùng cấu trúc với nhân vật tạo ở bàn thiết kế, thêm look (ngoại hình để vẽ chân dung) và tagline (một dòng giới thiệu ở màn chọn nhân vật). look.hairStyle: short | bob | long | ponytail | curly; look.accent: headphones | scarf | lanyard.",
+  "characters": [
+    {
+      "id": "C_AN", "name": "An", "tagline": "Người hay vẽ nguệch ngoạc lên vé xe buýt cũ.",
+      "voice": "V_SUNNY",
+      "big5": { "O": 3, "C": 2, "E": 5, "A": 4, "N": 3 },
+      "attachment": "ATT_ANXIOUS", "wound": "CW_GRIEF", "defense": "D_HUMOR",
+      "need": "NEED_RELATEDNESS", "values": ["VAL_FAMILY", "VAL_CREATIVITY"],
+      "love": "LL_ACTS", "chronotype": "CHR_LARK", "reward": "RW_HOBBY", "comfort_place": "bus_stop",
+      "hobbies": ["H_DRAWING", "H_GAMING", "H_STARGAZING"], "disliked_hobbies": ["H_RUNNING"],
+      "loved_items": ["I_SPICE_JAR"], "hated_items": ["I_ENERGY_DRINK"],
+      "look": { "skin": "#f0c9a8", "hair": "#3b2d29", "hairStyle": "short", "outfit": "#b66d5a", "outfit2": "#f4e4dd" }
+    },
+    {
+      "id": "C_MINH", "name": "Minh", "tagline": "Lúc nào cũng là người tắt đèn thư viện cuối cùng.",
+      "voice": "V_PRICKLY",
+      "big5": { "O": 2, "C": 5, "E": 2, "A": 2, "N": 4 },
+      "attachment": "ATT_AVOIDANT", "wound": "CW_PERFECTION", "defense": "D_OVERWORK",
+      "need": "NEED_COMPETENCE", "values": ["VAL_ACHIEVE", "VAL_FAMILY"],
+      "love": "LL_ACTS", "chronotype": "CHR_NIGHT_OWL", "reward": "RW_FOOD", "comfort_place": "library",
+      "hobbies": ["H_COOKING", "H_READING"], "disliked_hobbies": ["H_GAMING"],
+      "loved_items": ["I_SPICE_JAR", "I_FOUNTAIN_PEN"], "hated_items": ["I_ENERGY_DRINK"],
+      "look": { "skin": "#eec3a0", "hair": "#2a211e", "hairStyle": "bob", "outfit": "#4f6b62", "outfit2": "#e9e4d6", "glasses": true, "accent": "lanyard" }
+    },
+    {
+      "id": "C_VY", "name": "Vy", "tagline": "Nhớ sinh nhật của tất cả mọi người, trừ của mình.",
+      "voice": "V_TENDER",
+      "big5": { "O": 4, "C": 3, "E": 3, "A": 5, "N": 4 },
+      "attachment": "ATT_ANXIOUS", "wound": "CW_INVISIBLE", "defense": "D_PEOPLE_PLEASE",
+      "need": "NEED_RELATEDNESS", "values": ["VAL_KINDNESS", "VAL_CREATIVITY"],
+      "love": "LL_WORDS", "chronotype": "CHR_FLEX", "reward": "RW_WALK", "comfort_place": "cafe",
+      "hobbies": ["H_PHOTO", "H_CATS", "H_PLANTS"], "disliked_hobbies": ["H_GAMING"],
+      "loved_items": ["I_FILM_CAMERA", "I_LETTER"], "hated_items": ["I_HEADBAND"],
+      "look": { "skin": "#e8b894", "hair": "#2a2020", "hairStyle": "long", "outfit": "#c9a46e", "outfit2": "#fbf3e6", "accent": "scarf" }
+    },
+    {
+      "id": "C_KHOA", "name": "Khoa", "tagline": "Đêm nào cũng lên sân thượng, ôm đàn và đếm sao.",
+      "voice": "V_DREAMY",
+      "big5": { "O": 5, "C": 2, "E": 4, "A": 2, "N": 2 },
+      "attachment": "ATT_FEARFUL", "wound": "CW_BROKEN_TRUST", "defense": "D_HUMOR",
+      "need": "NEED_AUTONOMY", "values": ["VAL_FREEDOM", "VAL_ADVENTURE"],
+      "love": "LL_TIME", "chronotype": "CHR_NIGHT_OWL", "reward": "RW_FRIEND", "comfort_place": "rooftop",
+      "hobbies": ["H_MUSIC", "H_STARGAZING", "H_PHOTO"], "disliked_hobbies": ["H_RUNNING"],
+      "loved_items": ["I_VINYL", "I_STAR_MAP"], "hated_items": ["I_APRON"],
+      "look": { "skin": "#c99272", "hair": "#1f1a1a", "hairStyle": "curly", "outfit": "#3d3430", "outfit2": "#e9e4d6", "accent": "headphones" }
+    }
+  ]
+}
