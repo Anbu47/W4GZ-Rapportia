@@ -1,5 +1,5 @@
 {
-  "_note": "5 Vết xước (Core Wound), mỗi vết 4 cảnh: 1 Vết nứt → 2 Hé lộ → 3 Cao trào → 4 Hàn gắn. Engine tự khóa thứ tự: cảnh N chỉ mở khi cảnh N-1 đã xong. Cùng một stage có thể có nhiều biến thể (variant); engine chọn biến thể có priority cao nhất mà nhân vật thỏa điều kiện, nên nhân vật có tag khác nhau sẽ gặp cảnh khác nhau. Triết lý lựa chọn: không có đáp án sai ở cảnh cao trào. Lựa chọn lùi lại, cho nhân vật không gian, vẫn được cộng điểm nhưng có complete: false, tức là tiến trình chậm lại và cảnh sẽ quay lại lần sau khi nhân vật sẵn sàng hơn. Chỉ những lựa chọn thật sự gạt đi cảm xúc (ở cảnh 1–2) mới bị trừ điểm. route_tip là gợi ý quan tâm lành mạnh hiện cho người chơi. Mỗi vết xước có thêm: lie (niềm tin sai lệch nhân vật tin vào), fear (nỗi sợ sâu nhất), heal (điều chữa lành), suggested_defenses (cơ chế phòng vệ hay đi kèm, dùng cho nút ngẫu nhiên).",
+  "_note": "5 Vết xước (Core Wound), mỗi vết 4 cảnh: 1 Vết nứt → 2 Hé lộ → 3 Cao trào → 4 Hàn gắn. Engine tự khóa thứ tự: cảnh N chỉ mở khi cảnh N-1 đã xong. Cùng một stage có thể có nhiều biến thể (variant); engine chọn biến thể có priority cao nhất mà nhân vật thỏa điều kiện. Mỗi cảnh có đúng một câu trả lời đúng (correct: true) dựa trên một lý thuyết tâm lý về quan hệ (theory, xem world.json > theories) kèm lời giải thích (why). Chỉ câu đúng mới hoàn thành cảnh và mở trang tiếp theo của sổ tay; các câu khác có complete: false, cảnh sẽ quay lại lần sau. Mỗi vết xước có lie (niềm tin sai lệch), fear, heal, suggested_defenses và route_tip.",
   "core_wounds": [
     {
       "id": "CW_PERFECTION",
@@ -32,27 +32,33 @@
               "tone": "TONE_WARM",
               "label": "Cậu nghỉ tay một chút đi, uống nước đã.",
               "reply": "\"À... {you} đến lúc nào vậy? Ừ, {self} nghỉ năm phút. Chỉ năm phút thôi.\"",
-              "intimacy": 5
+              "intimacy": 3,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Tờ giấy kia có tội tình gì đâu mà cậu hành hạ nó vậy?",
               "reply": "\"Ha... nó có tội là chưa đủ tốt.\" {name} cười, nhưng nụ cười không lên tới mắt.",
-              "intimacy": 3
+              "intimacy": 3,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Bản thứ ba lúc nãy tớ thấy ổn mà. Sao cậu xóa?",
               "reply": "\"Ổn thì chưa đủ.\" {name} trả lời nhanh như một phản xạ, rồi khựng lại như vừa lỡ lời.",
-              "intimacy": 4
+              "intimacy": 5,
+              "correct": true
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Lặng lẽ đi qua, không làm phiền.)",
               "reply": "{name} không ngẩng lên. Tiếng tẩy xóa vẫn đều đều phía sau lưng {player}.",
-              "intimacy": 0
+              "intimacy": 0,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Câu hỏi cho {name} thấy bạn đã thật sự để ý, nên {name} nói ra được điều đang giấu: \"ổn thì chưa đủ\"."
         },
         {
           "id": "SL_PERF_2",
@@ -72,27 +78,33 @@
               "tone": "TONE_WARM",
               "label": "Tớ nhớ chín điểm kia. Và tớ nhớ cậu đã thức mấy đêm vì nó.",
               "reply": "{name} im lặng khá lâu. \"...Có thật là {you} nhớ không?\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ừ, ngớ ngẩn thật. Cả thế giới sẽ khắc nó lên bia đá luôn.",
               "reply": "\"Đừng chọc {self}...\" {name} bật cười, lần này là cười thật. \"Ừ thì... nghe {you} nói thì đúng là hơi quá.\"",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Ai dạy cậu là chín điểm thì vẫn chưa đủ?",
               "reply": "{name} mở miệng định cãi, rồi thôi. \"Câu đó... {self} chưa nghĩ tới bao giờ.\"",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Chín điểm là được rồi còn gì.",
               "reply": "\"Ừ. Được rồi.\" {name} gấp tờ giấy lại, cẩn thận đến mức các mép khớp nhau từng li.",
-              "intimacy": -1
+              "intimacy": -1,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "ROGERS",
+          "why": "Ghi nhận nỗ lực và con người, chứ không chỉ điểm số, chạm đúng vào niềm tin sai lệch của {name}."
         },
         {
           "id": "SL_PERF_3A",
@@ -120,19 +132,22 @@
               "tone": "TONE_WARM",
               "label": "Cậu là người tớ chạy dưới mưa ra tìm. Giỏi hay không thì vẫn vậy.",
               "reply": "{name} cúi đầu thật lâu. Tập tài liệu trượt xuống ghế, lần đầu tiên không ai giữ nó. \"...Cho {self} ngồi đây thêm chút nữa. Với {you}.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu đang tự đổi cả bản thân lấy một tập giấy. Không đáng đâu.",
               "reply": "\"Nói thì dễ...\" {name} định gắt, nhưng giọng vỡ ra giữa chừng. \"...Nhưng {you} nói đúng. {Self} mệt lắm rồi.\"",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Cậu ôm tập tài liệu còn chặt hơn ôm gấu bông đấy.",
               "reply": "{name} cười khẽ, rồi cười to hơn, rồi tiếng cười biến thành tiếng nấc. {player} ngồi xuống bên cạnh, không nói gì thêm.",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -141,7 +156,9 @@
               "intimacy": 3,
               "complete": false
             }
-          ]
+          ],
+          "theory": "ROGERS",
+          "why": "Giữa lúc {name} hỏi \"không giỏi thì mình là gì\", câu trả lời chữa lành là: cậu vẫn quan trọng, dù giỏi hay không."
         },
         {
           "id": "SL_PERF_3B",
@@ -166,19 +183,22 @@
               "tone": "TONE_WARM",
               "label": "(Mở ô che cho cả hai) Cậu là người tớ muốn đứng chung ô. Thế đủ chưa?",
               "reply": "{name} quay lại. Mắt đỏ hoe, nhưng lần đầu tiên không cố giấu. \"...Chưa đủ. Nhưng {self} sẽ tập tin là đủ.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Không ai trong phòng nhớ ba giây đó đâu. Chỉ có cậu thôi.",
               "reply": "\"Sao {you} biết?\" \"Vì tớ cũng ngồi trong phòng.\" {name} khựng lại, rồi bật ra một tiếng cười ướt nhẹp.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ba giây đó là khoảnh khắc kịch tính nhất buổi đấy, cậu nên tính tiền vé.",
               "reply": "\"Đồ khó ưa.\" Nhưng {name} vẫn bước lại gần, nép vào dưới ô của {player}.",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -187,7 +207,9 @@
               "intimacy": 3,
               "complete": false
             }
-          ]
+          ],
+          "theory": "ROGERS",
+          "why": "Che ô và ở lại nói rằng giá trị của {name} không nằm ở ba giây thất bại."
         },
         {
           "id": "SL_PERF_4",
@@ -208,27 +230,33 @@
               "tone": "TONE_WARM",
               "label": "Tuần sau mình vẽ tiếp nhé. Dở hơn nữa.",
               "reply": "\"Hứa đấy. {Self} sẽ luyện để vẽ dở hơn.\" {name} nói, và lần đầu tiên câu đó nghe như một điều đáng mong chờ.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Con mèo của cậu đẹp quá, cậu thua rồi.",
               "reply": "\"Cái gì? Nó có năm chân mà!\" {name} giành lại tờ giấy, cãi nhau om sòm vì một con mèo củ khoai.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Tớ thích cậu lúc này hơn bất kỳ lúc nào cậu hoàn hảo.",
               "reply": "{name} đỏ mặt, quay đi. \"...{Self} cũng thích {self} lúc này.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "correct": true
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Mỉm cười, không nói gì.)",
               "reply": "{name} không cần câu trả lời. Chỉ ngồi gần lại một chút.",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "ROGERS",
+          "why": "Nói rõ rằng bạn quý {name} nhất lúc {name} không hoàn hảo là sự chấp nhận vô điều kiện thành lời."
         }
       ],
       "route_tip": "{name} không cần bạn khen cho đến khi hết sợ. Điều {name} cần là thấy mình vẫn được quý cả khi làm dở."
@@ -264,27 +292,33 @@
               "tone": "TONE_WARM",
               "label": "Không phiền đâu. Lần sau tớ sẽ báo trước nếu muộn.",
               "reply": "\"...Thật hả?\" {name} nắm chặt điện thoại, như vừa được hứa một điều gì đó lớn lao hơn thế.",
-              "intimacy": 6
+              "intimacy": 6,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Bảy tin! Cậu định gửi bồ câu đưa thư tiếp theo à?",
               "reply": "\"Nếu {you} không tới thêm năm phút nữa thì có khi thật đấy.\" {name} cười, vai thả lỏng hẳn.",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu lo là tớ sẽ không tới à?",
               "reply": "{name} khựng lại. \"...Ừ. Hơi hơi. Thói quen thôi, đừng để ý.\"",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Ừ, hơi phiền thật.",
               "reply": "\"À... ừ. {Self} sẽ không thế nữa.\" Cả buổi hôm đó, {name} không chạm vào điện thoại lần nào.",
-              "intimacy": -3
+              "intimacy": -3,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "ATT",
+          "why": "Với người sợ bị bỏ rơi, một lời hứa nhỏ về sự nhất quán (báo trước khi muộn) giúp hệ gắn bó dịu lại."
         },
         {
           "id": "SL_ABAN_2",
@@ -308,27 +342,33 @@
               "tone": "TONE_WARM",
               "label": "Ba mùa hè... chắc cậu đã buồn lắm.",
               "reply": "\"Không ai nói với {self} câu đó cả.\" {name} nhìn xuống tay mình. \"Hồi đó ai cũng bảo: trẻ con mau quên.\"",
-              "intimacy": 7
+              "intimacy": 7,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Chuẩn bị sẵn để bị bỏ đi thì đâu có dễ hơn, chỉ là đau sớm hơn thôi.",
               "reply": "{name} quay sang nhìn {player} như thể bị bắt quả tang. \"...Ừ. Có lẽ vậy.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Người đó mất một người bạn xịn đấy. Lỗ to.",
               "reply": "\"{You} nói như thể {self} xịn lắm.\" \"Thì xịn thật.\" {name} lắc đầu, nhưng khóe miệng đã cong lên.",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Chuyện lâu rồi mà.",
               "reply": "\"Ừ, lâu rồi.\" {name} đứng dậy trước, phủi quần. \"Về thôi.\"",
-              "intimacy": -2
+              "intimacy": -2,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Gọi tên nỗi buồn mà chưa ai từng công nhận giúp {name} thấy được hiểu, thay vì bị phân tích."
         },
         {
           "id": "SL_ABAN_3A",
@@ -356,19 +396,22 @@
               "tone": "TONE_HONEST",
               "label": "Tớ sẽ không đuổi theo. Nhưng tớ đứng đây, khi nào cậu muốn quay lại.",
               "reply": "{name} dừng lại. Rất lâu sau mới quay về, mắt đỏ hoe. \"...Sao {you} không đuổi theo?\" \"Vì tớ không đi đâu cả. Cậu không cần thử tớ.\" {name} úp mặt vào hai bàn tay. \"{Self} ghét chính mình vì đã làm vậy.\" \"Tớ thì không.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_WARM",
               "label": "Tớ xin lỗi vì lỡ hẹn. Tớ không định đi đâu cả.",
               "reply": "{name} dừng bước nhưng không quay lại. \"Ai cũng nói vậy.\" \"Vậy thì tớ sẽ chứng minh vào thứ Năm tuần sau. Và tuần sau nữa.\" Lần này {name} quay lại.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Cậu đi chậm thế này là muốn tớ gọi lại đúng không?",
               "reply": "{name} quay phắt lại, mặt đỏ vì lạnh hay vì ngượng thì không rõ. \"Im đi.\" Nhưng {name} đã bước về phía {player}.",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -377,7 +420,9 @@
               "intimacy": 3,
               "complete": false
             }
-          ]
+          ],
+          "theory": "EFT",
+          "why": "Không đuổi theo nhưng vẫn ở lại: phá vòng đuổi theo – rút lui, và cho {name} thấy không cần thử lòng nữa."
         },
         {
           "id": "SL_ABAN_3B",
@@ -400,27 +445,33 @@
               "tone": "TONE_WARM",
               "label": "Gọi điện ngay: Tớ đây. Tớ không biến mất đâu.",
               "reply": "Đầu dây bên kia im lặng rất lâu, chỉ có tiếng thở run run. \"...{Self} xin lỗi. Cảm ơn {you}. Cứ để máy thế này một lúc nhé.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Tớ hứa: nếu có chuyện gì, tớ sẽ nói thẳng. Không bao giờ biến mất.",
               "reply": "\"Hứa rồi đấy.\" Một lúc sau: \"{Self} chụp màn hình lại rồi. Đừng cười.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Chán cậu á? Cậu nhắn 7 tin một lúc thì làm sao chán nổi.",
               "reply": "\"Đồ đáng ghét.\" Rồi một sticker con mèo trùm chăn. \"...Cảm ơn nha.\"",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Nhắn: \"Tớ đọc rồi. Câu trả lời là có. Giờ tớ buồn ngủ quá, mai mình nói tiếp nhé.\"",
               "reply": "\"Ừ. Ngủ ngon.\" Sáng hôm sau, {name} gửi một tấm ảnh bữa sáng, như chưa có gì. Nhưng lần này không có tin nào bị thu hồi.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "ATT",
+          "why": "Lúc nỗi sợ bị bỏ rơi dâng cao nhất, sự hiện diện ngay lập tức trấn an hơn mọi lời hứa."
         },
         {
           "id": "SL_ABAN_4",
@@ -440,27 +491,33 @@
               "tone": "TONE_WARM",
               "label": "Cậu không nhắn tin cho tớ luôn à? Tớ hơi tủi đấy.",
               "reply": "{name} bật cười. \"Giờ tới lượt {you} sợ bị bỏ rơi à? Yên tâm, {self} không đi đâu.\"",
-              "intimacy": 9
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Hôm nay không có bảy tin nhắn, tớ suýt tưởng cậu bị bắt cóc.",
               "reply": "\"Tiến bộ đấy chứ!\" {name} giơ ngón cái. \"Nhưng mà... {self} có soạn sẵn ba tin. Chưa gửi thôi.\"",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu khác trước nhiều lắm. Tớ thấy tự hào về cậu.",
               "reply": "\"Không phải chỉ {self} đâu.\" {name} nói khẽ. \"Là vì {you} cứ tới. Tuần nào cũng tới.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "correct": true
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Ngồi xuống, mở sách của mình ra đọc.)",
               "reply": "Hai người đọc sách trong im lặng. Với {name}, đó là kiểu im lặng an toàn nhất trên đời.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Ghi nhận sự thay đổi của {name} một cách cụ thể giúp {name} thấy nỗ lực của mình được nhìn thấy."
         }
       ],
       "route_tip": "Sự đều đặn nói nhiều hơn lời hứa. Bạn không cần đuổi theo để chứng minh mình sẽ ở lại."
@@ -496,27 +553,33 @@
               "tone": "TONE_WARM",
               "label": "Chuyện bình thường tớ cũng muốn nghe mà.",
               "reply": "\"Thật à?\" {name} ngập ngừng, rồi kể về {hobby}. Kể được ba câu thì dừng lại xin lỗi vì nói nhiều.",
-              "intimacy": 6
+              "intimacy": 6,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Không được, đến lượt cậu rồi. Luật là luật.",
               "reply": "\"Có luật đó à?\" \"Vừa đặt ra.\" {name} cười, lần đầu tiên tự kể chuyện của mình mà không đợi ai hỏi thêm.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu nghe tớ nhiều vậy mà tớ chẳng biết gì về cậu.",
               "reply": "{name} cúi xuống ly nước. \"...Ít ai để ý điều đó lắm.\"",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Ừ, vậy thôi mình về.",
               "reply": "\"Ừ.\" {name} đứng dậy, dọn ly của cả hai mang trả quầy, như mọi lần.",
-              "intimacy": -1
+              "intimacy": -1,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "SELFDISC",
+          "why": "Mời {name} đến lượt kể mà không gây áp lực: sự gần gũi cần cả hai cùng chia sẻ."
         },
         {
           "id": "SL_INVIS_2",
@@ -536,27 +599,33 @@
               "tone": "TONE_WARM",
               "label": "(Nói to) Ơ, nãy {name} đang kể dở chuyện gì ấy nhỉ? Tớ muốn nghe.",
               "reply": "Cả bàn quay sang. {name} đỏ mặt, lúng túng... rồi kể. Lúc về, {name} nói nhỏ: \"Lúc nãy... cảm ơn {you}.\"",
-              "intimacy": 8
+              "intimacy": 8,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "(Nháy mắt với {name}, rồi giả vờ gõ ly đòi trật tự.)",
               "reply": "{name} bật cười giữa đám đông. Không ai hiểu chuyện gì, nhưng hai người hiểu.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "(Sau buổi) Lúc nãy cậu bị cắt lời ba lần. Sao cậu không nói tiếp?",
               "reply": "\"{You} đếm à?\" {name} nhìn {player} lạ lẫm. \"...Vì {self} quen rồi. Chuyện của {self} không quan trọng bằng.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Cũng mải nói chuyện với người khác.)",
               "reply": "Cuối buổi, {name} là người ở lại dọn bàn. Một mình.",
-              "intimacy": -2
+              "intimacy": -2,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "BIDS",
+          "why": "{name} đã ba lần mời kết nối mà không ai đáp. Hướng về lời mời ấy, ngay trước mọi người, là điều {name} cần."
         },
         {
           "id": "SL_INVIS_3A",
@@ -584,19 +653,22 @@
               "tone": "TONE_WARM",
               "label": "(Thắp nến) Ước đi. Việc để tớ làm cùng.",
               "reply": "{name} nhìn ngọn nến rất lâu. Rồi khóc, lặng lẽ, như người đã nhịn quá nhiều năm. \"...{Self} ước là năm sau cũng có {you}.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu có nhớ sinh nhật của tất cả mọi người. Cậu xứng đáng được nhớ lại.",
               "reply": "\"Xứng đáng...\" {name} lặp lại chữ đó như chữ của một ngôn ngữ lạ. \"Cho {self} tập nói câu đó nhé. Từ từ thôi.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Bánh một mình là phạm luật. Chia tớ nửa đi.",
               "reply": "{name} phì cười, bẻ đôi chiếc bánh. Kem dính đầy tay. \"Sinh nhật tệ nhất mà {self} vui nhất.\"",
-              "intimacy": 7
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -605,7 +677,9 @@
               "intimacy": 4,
               "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Hành động cụ thể cho thấy ngày của {name} đáng được trân trọng, chứ không chỉ một lời chúc."
         },
         {
           "id": "SL_INVIS_3B",
@@ -626,19 +700,22 @@
               "tone": "TONE_WARM",
               "label": "(Giơ điện thoại lên) Đứng yên. Lần này cậu là nhân vật chính.",
               "reply": "{name} lúng túng không biết để tay ở đâu, cười méo xệch. Tấm ảnh nhòe, lệch, nhưng {name} xin gửi ngay. \"...Lần đầu {self} có ảnh đẹp vậy.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Tớ sẽ nhận ra. Ngay ngày đầu tiên.",
               "reply": "{name} nhìn {player} thật lâu, như để kiểm tra xem câu đó có thật không. Rồi gật đầu, rất khẽ.",
-              "intimacy": 9
+              "intimacy": 9,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Vậy từ giờ tớ cầm máy, cậu tạo dáng. Đổi vai.",
               "reply": "\"{Self} tạo dáng dở lắm.\" \"Càng tốt, ảnh dìm là để dành.\" {name} cười, và {player} bấm máy đúng lúc đó.",
-              "intimacy": 7
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -647,7 +724,9 @@
               "intimacy": 4,
               "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Đặt {name} vào giữa khung hình là đáp lại đúng nỗi sợ bị vô hình."
         },
         {
           "id": "SL_INVIS_4",
@@ -667,27 +746,33 @@
               "tone": "TONE_WARM",
               "label": "Tuần sau cậu kể tiếp phần giấc mơ đó nhé.",
               "reply": "\"Ừ.\" {name} cười, rất rõ ràng, rất có mặt. \"Lần này {self} không quên đâu. Vì có người chờ nghe.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ba tiếng thôi à? Tớ tưởng cậu còn kể được ba ngày.",
               "reply": "\"Đừng thách {self}!\" {name} chống nạnh, và {player} biết người ngồi trước mặt mình không còn vô hình nữa.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu kể chuyện hay lắm. Tớ không nói cho vui đâu.",
               "reply": "{name} đỏ mặt, nhưng lần này không gạt đi. \"...Cảm ơn. {Self} nhận lời khen đó.\"",
-              "intimacy": 9
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Lặng lẽ rót thêm trà cho {name}.)",
               "reply": "Một hành động nhỏ, như những điều {name} vẫn làm cho người khác. Lần này có người làm lại cho {name}.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "CAPIT",
+          "why": "Hào hứng hỏi tiếp về điều {name} vừa kể là cách gắn kết mạnh nhất khi ai đó mở lòng."
         }
       ],
       "route_tip": "Một câu hỏi lại \"còn cậu thì sao?\", rồi thật sự lắng nghe, có thể là món quà lớn nhất với {name}."
@@ -723,27 +808,33 @@
               "tone": "TONE_WARM",
               "label": "(Quay lại mua hai cái bánh, đưa {name} một cái.)",
               "reply": "{name} cầm cái bánh, không ăn, chỉ ôm trong tay cho ấm. \"...Bà {self} nướng ngon hơn cái này nhiều.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Một người quan trọng lắm hả?",
               "reply": "\"Ừ.\" Chỉ một chữ. {name} bước tiếp, nhưng đi chậm lại, ngang hàng với {player}.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Mùi gì mà cậu bỏ chạy như thấy ma vậy?",
               "reply": "{name} cười gượng. \"Ừ, kiểu vậy.\" Rồi không nói gì nữa suốt quãng đường.",
-              "intimacy": 1
+              "intimacy": 1,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Không hỏi gì, đi tiếp.)",
               "reply": "Hai người đi tiếp trong im lặng. {name} có vẻ nhẹ nhõm vì không bị hỏi. Có lẽ vậy.",
-              "intimacy": 2
+              "intimacy": 2,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "PEN",
+          "why": "Một cử chỉ ân cần mà không hỏi dồn cho {name} không gian an toàn để tự mở lời."
         },
         {
           "id": "SL_GRIEF_2",
@@ -763,27 +854,33 @@
               "tone": "TONE_WARM",
               "label": "Mạnh mẽ lâu như vậy chắc mệt lắm.",
               "reply": "{name} mím môi, xoay xoay chiếc đồng hồ. \"...Mệt. Mà không biết đặt nó xuống ở đâu.\"",
-              "intimacy": 7
+              "intimacy": 7,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Không khóc không có nghĩa là không buồn.",
               "reply": "\"{Self} biết.\" {name} nói nhỏ. \"Nhưng nghe người khác nói ra thì khác.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Vậy chiếc đồng hồ này đúng giờ hai lần mỗi ngày nhỉ.",
               "reply": "{name} ngẩn người, rồi cười khẽ. \"Bà {self} cũng hay nói câu y hệt.\" Nụ cười ấy buồn, nhưng thật.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Sao cậu không thay pin?",
               "reply": "\"Vì...\" {name} dừng lại. \"Thôi, không có gì.\" Chiếc đồng hồ lại bị kéo tay áo che đi.",
-              "intimacy": -2
+              "intimacy": -2,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "EFT",
+          "why": "Gọi tên cảm xúc bên dưới sự \"mạnh mẽ\" (sự mệt mỏi) giúp {name} thấy được thấu hiểu."
         },
         {
           "id": "SL_GRIEF_3A",
@@ -807,19 +904,22 @@
               "tone": "TONE_WARM",
               "label": "(Ngồi xuống cạnh, để {name} dựa vào vai.)",
               "reply": "Và lần đầu tiên sau một năm, {name} khóc. Khóc to, khóc như trẻ con, khóc cho đủ một năm. {player} chỉ ngồi đó, đủ lâu.",
-              "intimacy": 12
+              "intimacy": 12,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Vì thiếu bà. Không công thức nào ghi được điều đó.",
               "reply": "{name} nhìn {player}, môi run run. Rồi gục xuống bàn bếp mà khóc. \"...Ừ. Thiếu bà. {Self} nhớ bà lắm.\"",
-              "intimacy": 11
+              "intimacy": 11,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ăn thử nhé. ...Ừ, cháy thật. Bà mà thấy chắc cười lắm.",
               "reply": "{name} nấc lên, nửa cười nửa khóc. \"Bà sẽ cười thật... rồi bảo: con này hậu đậu y như hồi bé.\"",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -828,7 +928,9 @@
               "intimacy": 3,
               "complete": false
             }
-          ]
+          ],
+          "theory": "ROGERS",
+          "why": "Lúc nỗi buồn vỡ ra, sự hiện diện lặng lẽ và chấp nhận trọn vẹn quan trọng hơn mọi lời giải thích."
         },
         {
           "id": "SL_GRIEF_3B",
@@ -857,19 +959,22 @@
               "tone": "TONE_WARM",
               "label": "Vậy để tớ hỏi. Cậu có ổn không?",
               "reply": "\"Không.\" Câu trả lời vỡ ra cùng nước mắt. \"{Self} không ổn. {Self} nhớ bà.\" {player} ngồi lại bên {name}, cho đến khi mưa tạnh.",
-              "intimacy": 12
+              "intimacy": 12,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu không cần mạnh mẽ ở đây. Ở đây chỉ có tớ thôi.",
               "reply": "{name} úp mặt vào hai bàn tay. Tiếng mưa đủ lớn để không ai khác nghe thấy. Chỉ {player}.",
-              "intimacy": 11
+              "intimacy": 11,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Kể tớ nghe chuyện bà mắng cậu buồn cười nhất đi.",
               "reply": "{name} sững lại, rồi bật cười giữa nước mắt. \"Có lần bà đuổi {self} ba vòng sân chỉ vì {self} ăn vụng bánh...\" Và câu chuyện cứ thế tuôn ra.",
-              "intimacy": 9
+              "intimacy": 9,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -878,7 +983,9 @@
               "intimacy": 3,
               "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Câu hỏi \"cậu có ổn không\" mà {name} chưa từng được hỏi chính là lời mời được buồn."
         },
         {
           "id": "SL_GRIEF_4",
@@ -898,27 +1005,33 @@
               "tone": "TONE_WARM",
               "label": "Tớ muốn nghe thêm về bà. Bao nhiêu cũng được.",
               "reply": "\"Vậy {you} phải dành nhiều thời gian lắm đấy. Bà {self} có cả trăm chuyện.\" {name} khoác tay {player}, bước đi nhẹ tênh.",
-              "intimacy": 9
+              "intimacy": 9,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Vậy giờ cậu hết lý do đến muộn rồi nhé.",
               "reply": "{name} cười to. \"Bà cũng sẽ nói y câu đó!\"",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Bà chắc tự hào về cậu lắm.",
               "reply": "{name} dừng bước, nhìn lên trời. \"...Ừ. {Self} nghĩ là có.\"",
-              "intimacy": 9
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Đi bên cạnh, lắng nghe.)",
               "reply": "Không cần nói gì. Tiếng kim giây và tiếng {name} kể chuyện là đủ.",
-              "intimacy": 5
+              "intimacy": 5,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "CAPIT",
+          "why": "Muốn nghe thêm về người {name} thương là đón nhận ký ức ấy như một điều đáng quý."
         }
       ],
       "route_tip": "{name} không cần bạn sửa chữa nỗi buồn. Bạn có thể lắng nghe, và để {name} tự chọn điều muốn kể."
@@ -955,27 +1068,33 @@
               "tone": "TONE_WARM",
               "label": "Không sao. Khi nào cậu muốn kể thì kể.",
               "reply": "{name} hơi bất ngờ, như đã chuẩn bị sẵn tinh thần bị ép. \"...Ừ. Cảm ơn vì không hỏi tiếp.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "correct": true
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ba câu đùa liền, cậu đang tập làm diễn viên hài à?",
               "reply": "\"Bị lộ rồi à?\" {name} cười, nhưng ánh mắt thoáng cảnh giác. \"Ừ thì... {self} có tài.\"",
-              "intimacy": 3
+              "intimacy": 3,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Cậu hay né mỗi khi tớ hỏi chuyện riêng.",
               "reply": "{name} im lặng. \"...{You} để ý kỹ thật. Ừ. {Self} không giỏi kể chuyện của mình.\"",
-              "intimacy": 4
+              "intimacy": 4,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Ừ, nói chuyện khác vậy.",
               "reply": "{name} thở phào. Cuộc trò chuyện vui vẻ, nhẹ nhàng, và không chạm đến điều gì.",
-              "intimacy": 1
+              "intimacy": 1,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "PEN",
+          "why": "Người từng bị phản bội cần tự chọn tốc độ mở lòng. Lùi lại lúc này giúp {name} tin bạn hơn."
         },
         {
           "id": "SL_TRUST_2",
@@ -995,27 +1114,33 @@
               "tone": "TONE_WARM",
               "label": "Cảm ơn cậu đã kể cho tớ chuyện này.",
               "reply": "{name} nhìn {player} thật lâu. \"...{Self} cũng không biết sao lại kể. Chắc vì là {you}.\"",
-              "intimacy": 7
+              "intimacy": 7,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Người đó sai. Không phải cậu sai khi tin người ta.",
               "reply": "\"{Self} biết...\" {name} lẩm bẩm. \"Nhưng biết với tin là hai chuyện khác nhau.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ngày xưa cậu dễ thương phết. Sao giờ khó tính vậy?",
               "reply": "\"Này!\" {name} nhét ảnh vào ví, nhưng cười. \"...Đời dạy đấy.\"",
-              "intimacy": 3
+              "intimacy": 3,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
               "label": "Chuyện hồi nhỏ mà, ai chẳng có.",
               "reply": "\"Ừ. Ai chẳng có.\" {name} gập ví lại, cái gập dứt khoát như đóng một cánh cửa.",
-              "intimacy": -3
+              "intimacy": -3,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "RESP",
+          "why": "Cảm ơn khi ai đó vừa mở lòng là phản hồi khiến họ thấy chia sẻ với mình là an toàn."
         },
         {
           "id": "SL_TRUST_3A",
@@ -1039,19 +1164,22 @@
               "tone": "TONE_HONEST",
               "label": "Tớ không kể. Nhưng cậu cứ hỏi người đó, tớ đi cùng cậu.",
               "reply": "{name} nhìn {player} rất lâu. Rồi mắt đỏ lên. \"...Không cần. {Self} tin {you}. {Self} sợ quá nên nghi cả {you}. Xin lỗi.\"",
-              "intimacy": 11
+              "intimacy": 11,
+              "correct": true
             },
             {
               "tone": "TONE_WARM",
               "label": "Tớ hiểu vì sao cậu sợ. Nhưng tớ không phải người đó.",
               "reply": "Bờ vai {name} chùng xuống. \"{Self} biết {you} không phải người đó. Chỉ là... vết cũ nó đau lại.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Tớ mà kể thì tớ đã kể chuyện cậu sợ gián trước rồi.",
               "reply": "{name} trừng mắt, rồi phì cười dù mắt còn ướt. \"...Đồ đáng ghét. Ừ, {you} chưa kể thật.\"",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -1060,7 +1188,9 @@
               "intimacy": 4,
               "complete": false
             }
-          ]
+          ],
+          "theory": "TRUST",
+          "why": "Minh bạch và sẵn sàng để {name} kiểm chứng là cách xây lại niềm tin, hơn mọi lời trấn an."
         },
         {
           "id": "SL_TRUST_3B",
@@ -1085,19 +1215,22 @@
               "tone": "TONE_WARM",
               "label": "Tớ không hứa. Tớ sẽ chứng minh, từng ngày.",
               "reply": "{name} nhìn {player}, hơi thở dần đều lại. \"...Được. Vậy {self} sẽ đợi xem.\"",
-              "intimacy": 11
+              "intimacy": 11,
+              "correct": true
             },
             {
               "tone": "TONE_HONEST",
               "label": "Ước mơ đó không ngớ ngẩn. Và tớ sẽ giữ nó.",
               "reply": "\"Không ngớ ngẩn à?\" {name} hỏi lại, như một đứa trẻ mười hai tuổi. \"...Lần đầu có người nói vậy.\"",
-              "intimacy": 10
+              "intimacy": 10,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Đổi lại, tớ kể cậu một bí mật xấu hổ của tớ. Hòa nhé.",
               "reply": "{player} kể. {name} cười đến mức phải ôm bụng. \"Được rồi, hòa! Giờ ta nắm thóp nhau rồi.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "complete": false
             },
             {
               "tone": "TONE_DISTANT",
@@ -1106,7 +1239,9 @@
               "intimacy": 4,
               "complete": false
             }
-          ]
+          ],
+          "theory": "TRUST",
+          "why": "Với người từng bị phản bội, lời hứa không đủ. Hành động lặp lại mỗi ngày mới là bằng chứng."
         },
         {
           "id": "SL_TRUST_4",
@@ -1126,27 +1261,33 @@
               "tone": "TONE_WARM",
               "label": "Được. Tớ sẽ giữ tấm ảnh này thật kỹ.",
               "reply": "{name} cười, nụ cười không có câu đùa nào che chắn. Chỉ là cười thôi.",
-              "intimacy": 9
+              "intimacy": 7,
+              "complete": false
             },
             {
               "tone": "TONE_PLAYFUL",
               "label": "Ảnh xấu thế này mà cậu cũng in à? Tớ đóng khung luôn.",
               "reply": "\"Đóng khung thì treo ở chỗ không ai thấy nhé!\" \"Không, treo giữa phòng khách.\" Hai người cãi nhau đến tận lúc về.",
-              "intimacy": 8
+              "intimacy": 8,
+              "complete": false
             },
             {
               "tone": "TONE_HONEST",
               "label": "Sợ cũng được. Tin trong lúc sợ mới là dũng cảm.",
               "reply": "{name} cúi đầu, giọng khàn đi. \"...Câu đó {self} xin chép lại nhé.\"",
-              "intimacy": 9
+              "intimacy": 9,
+              "correct": true
             },
             {
               "tone": "TONE_DISTANT",
               "label": "(Nhận tấm ảnh, cất vào ví, ngay chỗ dễ thấy nhất.)",
               "reply": "{name} thấy hết. Không cần nói thêm câu nào.",
-              "intimacy": 6
+              "intimacy": 6,
+              "complete": false
             }
-          ]
+          ],
+          "theory": "EFT",
+          "why": "Công nhận nỗi sợ của {name} là chính đáng, và tin trong lúc sợ là dũng cảm, giúp {name} không phải giấu cảm xúc."
         }
       ],
       "route_tip": "Niềm tin được xây từ những lời hứa nhỏ được giữ. Đừng ép {name} mở lòng nhanh hơn mức {name} sẵn sàng."

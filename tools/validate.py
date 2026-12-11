@@ -94,6 +94,12 @@ def check_storylet(s, ids):
         for x in r.get(key, []):
             if x not in pool: errors.append(f"{s['id']}: {key} lạ {x}")
     for t in s["text"]: check_text(s["id"], t)
+    if sum(1 for c in s["choices"] if c.get("correct")) != 1: errors.append(f"{s['id']}: cần đúng 1 câu trả lời đúng")
+    if s.get("theory") not in world.get("theories", {}): errors.append(f"{s['id']}: thiếu hoặc sai lý thuyết")
+    if not s.get("why"): errors.append(f"{s['id']}: thiếu lời giải thích")
+    else: check_text(s["id"], s["why"])
+    cor = [c for c in s["choices"] if c.get("correct")]
+    if cor and any(c["intimacy"] >= cor[0]["intimacy"] for c in s["choices"] if not c.get("correct")): errors.append(f"{s['id']}: câu đúng phải nhiều điểm nhất")
     for c in s["choices"]:
         if c["tone"] not in TONES: errors.append(f"{s['id']}: tone lạ {c['tone']}")
         check_text(s["id"], c["label"]); check_text(s["id"], c["reply"])

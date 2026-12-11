@@ -277,7 +277,16 @@
         if (s.chain) st.chain[s.chain] = s.stage;
         else st.done[s.id] = true;
       }
-      return { reply, delta, complete, why };
+      const right = s.choices.find((x) => x.correct);
+      const th = (world.theories || {})[s.theory];
+      const lesson = {
+        correct: !!c.correct,
+        theory: th ? th.name : null,
+        idea: th ? th.idea : null,
+        why: s.why ? fill(s.why, ch, st) : null,
+        answer: right ? fill(right.label, ch, st, extraFor(s, ch, st)) : null,
+      };
+      return { reply, delta, complete, why, lesson };
     }
 
     function render(s, ch, st) {

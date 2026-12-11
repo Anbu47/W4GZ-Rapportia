@@ -115,6 +115,16 @@
   .place .th svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .place span { display: block; padding: 7px 10px; font-size: 13px; }
   .place.fav span::after { content: " ♥"; color: var(--rose); }
+  .lesson { border-radius: 16px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--olive); margin-bottom: 12px; }
+  .lesson.miss { border-left-color: var(--rose); }
+  .lesson .verdict { font-weight: 700; font-size: 14px; color: var(--olive); display: flex; align-items: center; gap: 8px; }
+  .lesson.miss .verdict { color: var(--rose); }
+  .lesson .answer { margin: 8px 0 0; font: italic 16px/1.5 Georgia, serif; }
+  .lesson .th { display: inline-block; margin: 12px 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: #eef0ea; color: #56634f; }
+  .lesson.miss .th { background: var(--rose-pale); color: #8f4f3f; }
+  .lesson p { margin: 0; font-size: 14px; color: #4d4643; }
+  .lesson .idea { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .lesson .again { margin-top: 8px; font-size: 12.5px; color: var(--muted); font-style: italic; }
   .side { display: grid; gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
   .who { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
@@ -346,9 +356,18 @@
     say({ who: "", said: label, paras: [res.reply] });
     const expr = !res.complete ? "thinking" : s.chain && s.stage === 4 ? "happy" : exprFor(res.delta);
     setActor(expr, { bounce: res.delta >= 8 });
-    side(res.complete ? (res.delta >= 6 ? `Khoảnh khắc này sẽ ở lại với ${pc.name} rất lâu.` : `${pc.name} ghi nhớ điều bạn vừa làm.`) : `${pc.name} chưa sẵn sàng, nhưng ghi nhận bạn đã tôn trọng điều đó.`);
+    side(res.lesson && res.lesson.correct ? `Khoảnh khắc này sẽ ở lại với ${pc.name} rất lâu.` : res.complete ? `${pc.name} ghi nhớ điều bạn vừa làm.` : `${pc.name} chưa mở lòng thêm lần này.`);
     scene = null;
-    $("controls").innerHTML = `<div class="tools"><button class="primary" data-cont="1">Tiếp tục trò chuyện</button></div>`;
+    const L = res.lesson;
+    const lesson = L && L.theory ? `<div class="lesson ${L.correct ? "" : "miss"}">
+        <div class="verdict">${L.correct ? "✓ Lựa chọn phù hợp nhất" : "Chưa phải lựa chọn phù hợp nhất"}</div>
+        ${L.correct ? "" : `<p class="answer">Câu phù hợp nhất: “${esc(L.answer)}”</p>`}
+        <span class="th">${esc(L.theory)}</span>
+        <p>${esc(L.why)}</p>
+        <p class="idea">${esc(L.idea)}</p>
+        ${!res.complete ? `<p class="again">Cảnh này sẽ quay lại vào một lần gặp khác.</p>` : ""}
+      </div>` : "";
+    $("controls").innerHTML = `${lesson}<div class="tools"><button class="primary" data-cont="1">Tiếp tục trò chuyện</button></div>`;
   }
 
   // ---------- Tạm biệt & bản đồ ----------

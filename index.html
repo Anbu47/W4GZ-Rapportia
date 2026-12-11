@@ -486,7 +486,8 @@
       const b = e.target.closest("button"); if (!b) return;
       const res = E.choose(ch, st, s, +b.dataset.i);
       d.querySelector(".choices").outerHTML = `<div class="msg me" style="margin:8px 0 8px auto">${esc(r.choices[+b.dataset.i].label)}</div><p>${esc(res.reply)}</p>` +
-        `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.why.length ? ` (${esc(res.why.join(", "))})` : ""}${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>`;
+        `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.why.length ? ` (${esc(res.why.join(", "))})` : ""}${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>` +
+        (res.lesson && res.lesson.theory ? `<p style="margin-top:8px;font-size:12.5px"><b>${res.lesson.correct ? "✓ Câu đúng" : "✗ Câu đúng là: “" + esc(res.lesson.answer) + "”"}</b> · ${esc(res.lesson.theory)}: ${esc(res.lesson.why)}</p>` : "");
       activeScene = null; drawTalk(); refresh();
     };
     $("chat").appendChild(d); $("chat").scrollTop = 1e9;

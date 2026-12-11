@@ -290,5 +290,63 @@
         "(Thở dài, không nói gì.)"
       ]
     }
+  },
+  "theories": {
+    "RESP": {
+      "name": "Mô hình thân mật (Reis & Shaver)",
+      "idea": "Thân mật hình thành khi một người mở lòng và người kia đáp lại khiến họ thấy được hiểu, được trân trọng và được quan tâm."
+    },
+    "BIDS": {
+      "name": "Lời mời kết nối (Gottman)",
+      "idea": "Mỗi câu nói nhỏ là một lời mời kết nối. Các mối quan hệ bền vững là nơi người ta thường hướng về lời mời ấy thay vì lờ đi."
+    },
+    "PEN": {
+      "name": "Thuyết thâm nhập xã hội (Altman & Taylor)",
+      "idea": "Người ta mở lòng dần từng lớp, từ bề mặt tới sâu kín. Ép ai đó mở lòng nhanh hơn mức họ sẵn sàng sẽ khiến họ khép lại."
+    },
+    "SELFDISC": {
+      "name": "Bộc lộ bản thân qua lại (Aron)",
+      "idea": "Sự gần gũi lớn lên khi hai người lần lượt chia sẻ về mình, mỗi lần sâu hơn một chút, và cả hai đều có lượt."
+    },
+    "ATT": {
+      "name": "Thuyết gắn bó (Bowlby, Ainsworth)",
+      "idea": "Người gắn bó lo âu dịu lại nhờ sự nhất quán và trấn an; người gắn bó né tránh cần không gian, bị níu kéo thì càng lùi xa."
+    },
+    "EFT": {
+      "name": "Liệu pháp tập trung cảm xúc (Sue Johnson)",
+      "idea": "Đằng sau cơn giận hay sự xa cách thường là nỗi sợ mất kết nối. Gọi tên cảm xúc bên dưới và ở yên đó giúp phá vòng lặp đuổi theo – rút lui."
+    },
+    "ROGERS": {
+      "name": "Tôn trọng vô điều kiện (Carl Rogers)",
+      "idea": "Con người lớn lên khi được chấp nhận trọn vẹn, không phải vì thành tích hay vì đã làm đúng."
+    },
+    "CAPIT": {
+      "name": "Phản hồi chủ động – tích cực (Shelly Gable)",
+      "idea": "Khi ai đó chia sẻ điều họ yêu thích hay một tin vui, đáp lại bằng sự hào hứng và câu hỏi tiếp nối gắn kết hơn hẳn một lời khen chung chung."
+    },
+    "EXPAND": {
+      "name": "Tự mở rộng bản thân (Aron)",
+      "idea": "Cùng nhau làm điều mới lạ, vui vẻ giúp hai người thấy mình lớn thêm nhờ người kia, và gắn bó hơn."
+    },
+    "REPAIR": {
+      "name": "Nỗ lực hàn gắn (Gottman)",
+      "idea": "Trong lúc căng thẳng, một câu đùa nhẹ hay một lời nhận lỗi thẳng thắn giúp hạ nhiệt và kéo hai người về cùng phía."
+    },
+    "HORSEMEN": {
+      "name": "Bốn kỵ sĩ (Gottman)",
+      "idea": "Chỉ trích, khinh thường, phòng thủ và im lặng lạnh lùng làm xói mòn quan hệ. Đón nhận góp ý mà không phòng thủ là liều thuốc giải."
+    },
+    "TRUST": {
+      "name": "Xây dựng niềm tin (Gottman)",
+      "idea": "Niềm tin không đến từ lời hứa lớn mà từ những hành động nhỏ, minh bạch, lặp đi lặp lại."
+    },
+    "SDT": {
+      "name": "Thuyết Tự quyết (Deci & Ryan)",
+      "idea": "Hỗ trợ một người nghĩa là tôn trọng quyền tự quyết của họ, lắng nghe thay vì quyết định thay."
+    },
+    "VALUES": {
+      "name": "Thuyết giá trị (Schwartz)",
+      "idea": "Đứng về phía những giá trị người kia coi trọng nhất là một cách sâu sắc để nói: mình hiểu cậu là ai."
+    }
   }
 }
