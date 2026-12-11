@@ -286,24 +286,24 @@
   }
   $("prefOpts").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; prefGender = b.dataset.g; drawPref(); };
   $("prefGo").onclick = () => {
-    $("prefStep").hidden = true; $("select").hidden = false;
+    $("prefStep").hidden = true; $("select").hidden = false; drawRoster();
     $("prefNow").textContent = GENDERS.find((g) => g[0] === prefGender)[1].toLowerCase();
     window.scrollTo(0, 0);
   };
   $("toPref").onclick = () => { $("select").hidden = true; $("prefStep").hidden = false; window.scrollTo(0, 0); };
   drawPref();
 
-  // Bước 2: chọn nhân vật theo những gì quan sát được, chân dung là bóng dáng
+  // Bước 2: chọn nhân vật theo những gì quan sát được; chân dung theo giới tính đã chọn ở bước 1
   const timeOf = (c) => (c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon");
   const TIME_TXT = { night: "Thường xuất hiện về đêm", morning: "Thường xuất hiện buổi sớm", afternoon: "Thường xuất hiện buổi chiều" };
-  $("roster").innerHTML = roster.map((c) => `
+  const drawRoster = () => { $("roster").innerHTML = roster.map((c) => `
     <div class="pick" data-id="${c.id}">
-      <div class="bg">${A.scene(c.comfort_place, timeOf(c), "sunny")}<div class="por sil">${A.silhouette()}</div></div>
+      <div class="bg">${A.scene(c.comfort_place, timeOf(c), "sunny")}<div class="por">${A.portrait(lookOf(c, prefGender || "n"), "soft")}</div></div>
       <div class="info"><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div>
         <ul class="obs">${(c.observe || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
         <div class="facts"><span>Hay gặp ở ${esc(LOC[c.comfort_place].toLowerCase())}</span><span>${TIME_TXT[timeOf(c)]}</span>${c.hobbies.map((h) => `<span>${esc(cap(E.HOBBIES[h].name))}</span>`).join("")}</div>
         <button class="go" data-pick="${c.id}">Gặp ${esc(c.name)} →</button></div>
-    </div>`).join("");
+    </div>`).join(""); };
   $("roster").onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) start(b.dataset.pick); };
   $("toSelect").onclick = () => { $("game").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
 
