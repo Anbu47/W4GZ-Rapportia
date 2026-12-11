@@ -40,7 +40,7 @@ for v in voices["voices"]:
     for s in L["hobby_talk"] + L["farewell"]: check_text(v["id"], s); n += 1
     if set(v["tone_affinity"]) != TONES: errors.append(f"{v['id']}: tone_affinity thiếu Tone")
     print(f"  {v['id']:<11} {v['name']:<10} {n} câu")
-    if not 40 <= n <= 50: warns.append(f"{v['id']}: {n} câu (mục tiêu 40–50)")
+    if n < 40: warns.append(f"{v['id']}: {n} câu (tối thiểu 40)")
 
 # Player lines
 PL = world.get("player_lines", {})

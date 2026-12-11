@@ -177,19 +177,31 @@
     "{fav_item}": "Vật phẩm nhân vật thích nhất"
   },
   "player_lines": {
-    "_note": "Câu thoại của người chơi khi trò chuyện tự do. Mỗi lượt, giao diện rút ngẫu nhiên 1 câu cho mỗi Tone rồi xáo thứ tự; không hiện tên hay icon Tone. early = thân mật < 50, close = từ 50 trở lên.",
+    "_note": "Câu thoại của người chơi khi trò chuyện tự do. 10 câu mỗi Tone mỗi mức. Mỗi lượt, giao diện rút ngẫu nhiên 1 câu cho mỗi Tone rồi xáo thứ tự; không hiện tên hay icon Tone. early = thân mật < 50, close = từ 50 trở lên.",
     "TONE_WARM": {
       "early": [
         "Hôm nay cậu thế nào?",
         "Cậu ăn gì chưa?",
         "Trông cậu hơi mệt, có ổn không?",
-        "Có gì cần giúp thì cứ nói tớ nhé."
+        "Có gì cần giúp thì cứ nói tớ nhé.",
+        "Cậu có lạnh không? Tớ có áo khoác.",
+        "Hôm nay của cậu có gì vui không?",
+        "Cậu cần tớ giúp gì không?",
+        "Nghỉ một chút đi, cậu làm nhiều rồi.",
+        "Tớ mang nước cho cậu nè.",
+        "Đêm qua cậu ngủ có ngon không?"
       ],
       "close": [
         "Tớ để ý dạo này cậu ngủ ít. Ổn không?",
         "Gặp cậu là tớ vui rồi.",
         "Hôm nay để tớ lo hết, cậu nghỉ đi.",
-        "Cậu không cần cố đâu, có tớ đây."
+        "Cậu không cần cố đâu, có tớ đây.",
+        "Tớ nhớ cậu đấy.",
+        "Có chuyện gì cũng kể tớ nghe nhé.",
+        "Cậu đã làm tốt lắm rồi.",
+        "Tớ luôn đứng về phía cậu.",
+        "Hôm nay cậu muốn đi đâu, tớ đi cùng.",
+        "Cảm ơn vì cậu đã ở đây."
       ]
     },
     "TONE_PLAYFUL": {
@@ -197,13 +209,25 @@
         "Cậu biết con gì đi bằng đầu không? Con ốc vít.",
         "Nhìn cậu nghiêm túc thế, tớ muốn chọc ghê.",
         "Thi xem ai nhìn chằm chằm lâu hơn đi!",
-        "Hôm nay cậu mặc như sắp đi chụp tạp chí ấy."
+        "Hôm nay cậu mặc như sắp đi chụp tạp chí ấy.",
+        "Tớ vừa thắng một trận oẳn tù tì với chính mình đấy.",
+        "Cá là cậu không nhịn cười được quá năm giây.",
+        "Nếu cậu là thời tiết, chắc cậu là nắng gắt.",
+        "Tớ có một bí mật: tớ chẳng có bí mật nào.",
+        "Ai cho cậu dễ thương mà không xin phép vậy?",
+        "Đố cậu tớ đang nghĩ gì. Sai rồi."
       ],
       "close": [
         "Lại gặp cậu, chắc kiếp trước tớ nợ cậu gì rồi.",
         "Cười thêm cái nữa đi, tớ đang sưu tầm.",
         "Tớ đến đây chỉ để làm phiền cậu thôi đó.",
-        "Cậu mà là món ăn thì chắc là món hơi mặn."
+        "Cậu mà là món ăn thì chắc là món hơi mặn.",
+        "Hôm nay tớ đến để chọc cậu, đúng lịch.",
+        "Cậu tưởng thoát được tớ à? Không đâu.",
+        "Tớ đặt cho cậu biệt danh mới rồi, nhưng chưa nói.",
+        "Cười đi, không là tớ kể chuyện cười dở hơn.",
+        "Cá là cậu nhớ tớ, chỉ là không chịu nhận.",
+        "Nhìn mặt cậu là biết hôm nay lại có chuyện ngớ ngẩn."
       ]
     },
     "TONE_HONEST": {
@@ -211,13 +235,25 @@
         "Nói thật, tớ thấy cậu hơi khó gần.",
         "Tớ không giỏi nói chuyện phiếm, hỏi thẳng nhé: cậu thích gì?",
         "Câu lúc nãy cậu nói hơi quá đấy.",
-        "Tớ nghĩ cậu đang giấu gì đó."
+        "Tớ nghĩ cậu đang giấu gì đó.",
+        "Tớ thấy cậu cười nhưng không vui lắm.",
+        "Cách cậu nói chuyện dễ làm người ta hiểu lầm đó.",
+        "Tớ thích cậu thẳng thắn hơn là khách sáo.",
+        "Cậu nghĩ gì thì nói đi, tớ nghe.",
+        "Tớ không đồng ý, nhưng tớ hiểu vì sao cậu nghĩ vậy.",
+        "Hôm nay cậu trông không ổn lắm."
       ],
       "close": [
         "Cậu đang ôm đồm quá nhiều. Tớ nói vì tớ lo.",
         "Tớ không đồng ý với cậu chuyện hôm qua.",
         "Cậu cứ cười cho qua, nhưng tớ biết cậu không ổn.",
-        "Tớ quý cậu, nên tớ sẽ không nói dối cậu."
+        "Tớ quý cậu, nên tớ sẽ không nói dối cậu.",
+        "Cậu xứng đáng được đối xử tốt hơn thế.",
+        "Tớ nghĩ cậu nên nghỉ ngơi thay vì cố.",
+        "Lần trước tớ sai. Tớ xin lỗi.",
+        "Cậu đang tự trách mình quá nhiều.",
+        "Tớ muốn nghe cậu nói thật, không phải câu 'tớ ổn'.",
+        "Cậu giỏi hơn cậu nghĩ nhiều."
       ]
     },
     "TONE_DISTANT": {
@@ -225,13 +261,25 @@
         "Ừ.",
         "Tớ đang bận, nói sau nhé.",
         "(Nhìn điện thoại, không trả lời.)",
-        "Sao cũng được."
+        "Sao cũng được.",
+        "Ờ.",
+        "Cũng bình thường.",
+        "(Nhún vai.)",
+        "Tớ không để ý lắm.",
+        "Tùy cậu.",
+        "(Đeo tai nghe vào.)"
       ],
       "close": [
         "Hôm nay tớ không muốn nói chuyện.",
         "(Im lặng, nhìn ra cửa sổ.)",
         "Cậu về trước đi.",
-        "Tớ mệt rồi."
+        "Tớ mệt rồi.",
+        "Để tớ yên một lúc.",
+        "Không có gì đâu.",
+        "(Quay đi chỗ khác.)",
+        "Mai nói tiếp nhé.",
+        "Tớ không biết nữa.",
+        "(Thở dài, không nói gì.)"
       ]
     }
   }

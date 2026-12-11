@@ -11,7 +11,7 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 
 | File | Nội dung | Số lượng |
 |---|---|---|
-| `data/voices.json` | 6 khẩu khí (`Voice_ID`) | 45 câu mỗi khẩu khí: chào 9 · nhận quà 13 · phản ứng 4 Tone 16 · sở thích 3 · tạm biệt 4 |
+| `data/voices.json` | 6 khẩu khí (`Voice_ID`) | 77 câu mỗi khẩu khí: chào 15 · nhận quà 13 · phản ứng 4 Tone 40 · sở thích 3 · tạm biệt 6 |
 | `data/catalog.json` | Sở thích (`Hobby_ID`) + Vật phẩm (`Item_ID`) | 12 + 18 = 30 |
 | `data/core_wounds.json` | 5 Vết xước (`Core_Wound_ID`) | mỗi vết 4 cảnh + 1 biến thể cảnh cao trào theo tag |
 | `data/storylets.json` | Kho Storylet thường | 14 mảnh |
@@ -23,7 +23,7 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 ### 4 Tone của người chơi
 🤍 Ân cần · 😄 Đùa vui · 🎯 Thẳng thắn · 🌫️ Lạnh nhạt. Mỗi khẩu khí cộng/trừ thân mật khác nhau cho từng tone (`tone_affinity`): Gai mềm quý sự thẳng thắn, Dịu dàng bị tổn thương nặng nhất bởi sự lạnh nhạt.
 
-Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗi Tone rút ngẫu nhiên một câu thoại của người chơi (`player_lines` trong `world.json`, 8 câu mỗi Tone) rồi xáo thứ tự; lựa chọn trong Storylet cũng chỉ hiện lời thoại và được xáo.
+Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗi Tone rút ngẫu nhiên một câu thoại của người chơi (`player_lines` trong `world.json`, 20 câu mỗi Tone) rồi xáo thứ tự; lựa chọn trong Storylet cũng chỉ hiện lời thoại và được xáo.
 
 ### 5 Vết xước
 | ID | Nhãn | Cảnh 1 → 4 | Biến thể cao trào |
@@ -35,6 +35,9 @@ Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗ
 | `CW_BROKEN_TRUST` | #Niềm_Tin_Rạn_Vỡ | Câu đùa làm khiên → Tấm ảnh bị cắt → Cao trào → Nửa còn lại của tấm ảnh | #Thẳng_Như_Ruột_Ngựa: *Lời buộc tội* |
 
 Ở cảnh cao trào, chọn **Lạnh nhạt** sẽ trừ thân mật và *không* hoàn thành cảnh (`"complete": false`), nên nút thắt chưa được gỡ và cảnh sẽ quay lại lần sau.
+
+## Chống lặp câu
+Engine rút câu kiểu xào bài: mỗi nhóm câu (ví dụ phản ứng Ân cần của khẩu khí Gai mềm ở mức thân mật thấp) chỉ lặp lại khi cả nhóm đã được dùng hết, và không bao giờ ra cùng một câu hai lần liên tiếp.
 
 ## Ổ khóa điều kiện (`requires`)
 

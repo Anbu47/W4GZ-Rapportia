@@ -180,11 +180,10 @@
   chips($("cHated"), C.items, "hated_items", 1, "hate");
 
   // Trò chuyện tự do: mỗi Tone rút 1 câu thoại của người chơi, xáo thứ tự, không hiện tên/icon Tone.
-  const rand = (a) => a[Math.floor(Math.random() * a.length)];
   function drawTalk() {
     const tier = st.intimacy >= 50 ? "close" : "early";
     $("toneBtns").innerHTML = shuffle(W.tones.map((t) => t.id))
-      .map((id) => `<button data-tone="${id}">${esc(rand(W.player_lines[id][tier]))}</button>`).join(" ");
+      .map((id) => `<button data-tone="${id}">${esc(E.draw(`player/${id}/${tier}`, W.player_lines[id][tier]))}</button>`).join(" ");
   }
 
   function syncForm() {

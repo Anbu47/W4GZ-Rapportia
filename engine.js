@@ -20,6 +20,22 @@
     for (const w of wounds.core_wounds) for (const s of w.storylets) CHAIN.push({ ...s, chain: w.id });
     const AMBIENT = storylets.storylets.map((s) => ({ ...s, chain: null }));
 
+    // Rút câu kiểu xào bài: mỗi nhóm câu có một "bộ bài" riêng, rút hết mới xào lại,
+    // và câu đầu của bộ mới không trùng câu vừa rút. Tránh lặp câu liên tiếp.
+    const decks = new Map();
+    function draw(key, arr) {
+      if (!arr.length) return "";
+      let d = decks.get(key);
+      if (!d || !d.cards.length) {
+        const cards = arr.map((_, i) => i);
+        for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+        const last = d ? d.last : -1;
+        if (cards.length > 1 && cards[cards.length - 1] === last) [cards[0], cards[cards.length - 1]] = [cards[cards.length - 1], cards[0]];
+        d = { cards, last }; decks.set(key, d);
+      }
+      d.last = d.cards.pop();
+      return arr[d.last];
+    }
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const cap = (s) => s.replace(/^([\s"“(.…]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase());
 
@@ -61,25 +77,24 @@
 
     const actions = {
       greet(ch, st) {
-        const L = VOICES[ch.voice].lines.greeting[tierOf(st.intimacy)];
-        return { line: fill(pick(L), ch, st), delta: 1 };
+        const t = tierOf(st.intimacy);
+        return { line: fill(draw(`${ch.voice}/greet/${t}`, VOICES[ch.voice].lines.greeting[t]), ch, st), delta: 1 };
       },
       talk(ch, st, tone) {
         const v = VOICES[ch.voice];
-        const L = v.lines.tone[tone][st.intimacy >= 50 ? "close" : "early"];
-        return { line: fill(pick(L), ch, st), delta: v.tone_affinity[tone] };
+        const tier = st.intimacy >= 50 ? "close" : "early";
+        return { line: fill(draw(`${ch.voice}/${tone}/${tier}`, v.lines.tone[tone][tier]), ch, st), delta: v.tone_affinity[tone] };
       },
       gift(ch, st, itemId) {
         const r = giftReaction(ch, itemId);
-        const L = VOICES[ch.voice].lines.gift[r];
-        return { line: fill(pick(L), ch, st, { item: itemId }), delta: world.gift_effects[r], reaction: r };
+        return { line: fill(draw(`${ch.voice}/gift/${r}`, VOICES[ch.voice].lines.gift[r]), ch, st, { item: itemId }), delta: world.gift_effects[r], reaction: r };
       },
       hobby(ch, st) {
         const h = pick(ch.hobbies.length ? ch.hobbies : [null]);
-        return { line: fill(pick(VOICES[ch.voice].lines.hobby_talk), ch, st, { hobby: h }), delta: 2 };
+        return { line: fill(draw(`${ch.voice}/hobby`, VOICES[ch.voice].lines.hobby_talk), ch, st, { hobby: h }), delta: 2 };
       },
       farewell(ch, st) {
-        return { line: fill(pick(VOICES[ch.voice].lines.farewell), ch, st), delta: 0 };
+        return { line: fill(draw(`${ch.voice}/bye`, VOICES[ch.voice].lines.farewell), ch, st), delta: 0 };
       },
     };
 
@@ -160,7 +175,7 @@
       return r;
     }
 
-    return { data, VOICES, ITEMS, HOBBIES, WOUNDS, tierOf, fill, giftReaction, act, eligible, overview, explain, choose, render };
+    return { data, draw, VOICES, ITEMS, HOBBIES, WOUNDS, tierOf, fill, giftReaction, act, eligible, overview, explain, choose, render };
   }
 
   const api = { create };
