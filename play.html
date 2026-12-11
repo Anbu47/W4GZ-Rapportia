@@ -54,51 +54,45 @@
   .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
   .facts span { font-size: 11.5px; padding: 4px 9px; border-radius: 20px; background: #f1ebe3; color: #655d58; }
   /* Bước 2: chọn giới tính */
-  .g2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
-  .g2 .stage2 { position: relative; aspect-ratio: 16 / 11; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .g2 .stage2 > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .g2 .stage2 .prev { position: absolute; left: 50%; bottom: 0; height: 90%; aspect-ratio: 300 / 420; transform: translateX(-50%); filter: drop-shadow(0 10px 18px rgba(30,20,15,.25)); }
-  .g2 .stage2 .prev svg { width: 100%; height: 100%; }
-  .g2 .stage2 .prev.pop { animation: pop .35s ease; }
-  @keyframes pop { 40% { transform: translateX(-50%) scale(1.04); } }
   .gopts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 20px; }
   .gopt { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 10px 8px 12px; cursor: pointer; display: grid; justify-items: center; gap: 6px; font-size: 14px; }
   .gopt .mini { width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: linear-gradient(140deg, #f1e1d4, #e2c2b1); }
   .gopt .mini svg { width: 100%; height: 100%; transform: scale(1.9) translateY(14%); }
   .gopt.on { border-color: var(--rose); background: #fff9f5; box-shadow: 0 0 0 3px var(--rose-pale); font-weight: 700; }
-  .g2 .nm2 { font: 500 clamp(30px, 4vw, 44px)/1.05 Georgia, serif; margin: 6px 0 6px; }
-  .g2 .q { font-size: 15px; margin: 18px 0 0; }
-  .g2 .hint2 { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
-  .g2 .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pref { max-width: 760px; }
+  .pref .q { font: 500 clamp(24px, 3.4vw, 32px)/1.2 Georgia, serif; margin: 8px 0 4px; }
+  .pref .gopts { margin: 18px 0 22px; }
+  .pref .gopt { padding: 16px 10px 14px; font-size: 15px; min-height: 44px; }
+  .pref .gopt .mini { width: 96px; height: 96px; }
+  .pref .acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .pref .hint2 { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+  .primary:disabled { opacity: .45; cursor: default; }
   .linkbtn { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 10px 4px; font-size: 14px; }
   .linkbtn:hover { color: var(--rose); }
-  @media (max-width: 860px) { .g2 { grid-template-columns: 1fr; } }
   .pick .go { margin-top: auto; border: 0; background: var(--rose); color: #fff; border-radius: 12px; padding: 11px 14px; font-weight: 700; cursor: pointer; min-height: 44px; text-align: left; }
   @media (max-width: 960px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .roster { grid-template-columns: 1fr; } .pick .bg { height: 200px; } }
 </style>
-<main id="select" class="wrap">
-  <div class="eyebrow">Một câu chuyện hẹn hò ngắn</div>
-  <div class="eyebrow" style="color:var(--muted);margin-top:4px">Bước 1 / 2</div>
-  <h1 class="h1">Hôm nay bạn muốn gặp ai?</h1>
-  <p class="sub">Mỗi người mang theo một điều chưa kể. Hãy trò chuyện, để ý những điều nhỏ, và tôn trọng nhịp độ của họ.</p>
-  <div class="namebox"><label for="pname">Tên của bạn</label><input id="pname" value="Bạn" maxlength="20" autocomplete="off"></div>
-  <div class="roster" id="roster"></div>
+<main id="prefStep" class="wrap">
+  <div class="pref">
+    <div class="eyebrow">Một câu chuyện hẹn hò ngắn</div>
+    <div class="eyebrow" style="color:var(--muted);margin-top:4px">Bước 1 / 2</div>
+    <h1 class="h1">Trước khi bắt đầu</h1>
+    <div class="namebox" style="margin-top:18px"><label for="pname">Tên của bạn</label><input id="pname" value="Bạn" maxlength="20" autocomplete="off"></div>
+    <p class="q">Bạn thích nam, nữ hay phi nhị nguyên?</p>
+    <div class="gopts" id="prefOpts" role="radiogroup" aria-label="Bạn thích nam, nữ hay phi nhị nguyên?"></div>
+    <div class="acts"><button class="primary" id="prefGo" disabled>Tiếp tục →</button></div>
+    <p class="hint2">Các nhân vật sẽ xuất hiện theo lựa chọn của bạn. Câu chuyện và lời thoại giữ nguyên. Bạn có thể đổi lại bất cứ lúc nào.</p>
+  </div>
 </main>
 
-<main id="genderStep" class="wrap" hidden>
-  <div class="g2">
-    <div class="stage2" id="g2stage"></div>
-    <div>
-      <div class="eyebrow">Bước 2 / 2</div>
-      <div class="nm2" id="g2name"></div>
-      <p class="sub" id="g2tag" style="margin:0"></p>
-      <p class="q" id="g2q"></p>
-      <div class="gopts" id="g2opts" role="radiogroup"></div>
-      <div class="acts"><button class="primary" id="g2go"></button><button class="linkbtn" id="g2back">← Chọn người khác</button></div>
-      <p class="hint2" id="g2hint"></p>
-    </div>
-  </div>
+<main id="select" class="wrap" hidden>
+  <div class="eyebrow">Một câu chuyện hẹn hò ngắn</div>
+  <div class="eyebrow" style="color:var(--muted);margin-top:4px">Bước 2 / 2</div>
+  <h1 class="h1">Hôm nay bạn muốn gặp ai?</h1>
+  <p class="sub">Mỗi người mang theo một điều chưa kể. Hãy trò chuyện, để ý những điều nhỏ, và tôn trọng nhịp độ của họ.</p>
+  <p style="margin:-12px 0 22px"><button class="linkbtn" id="toPref">← Đổi câu trả lời (<span id="prefNow"></span>)</button></p>
+  <div class="roster" id="roster"></div>
 </main>
 
 <!-- ===== Màn chơi ===== -->
@@ -279,51 +273,39 @@
   const bondOf = (n) => BOND.reduce((k, b, i) => (n >= b.min ? i : k), 0);
 
   // ---------- Màn chọn nhân vật ----------
-  // Giới tính nhân vật do người chơi chọn: chỉ đổi chân dung, lời thoại vốn không gắn với giới tính.
+  // Bước 1: người chơi trả lời mình thích nam, nữ hay phi nhị nguyên. Chỉ đổi chân dung, lời thoại vốn không gắn với giới tính.
   const GENDERS = [["m", "Nam"], ["f", "Nữ"], ["n", "Phi nhị nguyên"]];
-  const chosen = Object.fromEntries(data.characters.characters.map((c) => [c.id, c.gender || "n"]));
+  const SAMPLE = { m: { hairStyle: "short" }, f: { hairStyle: "long" }, n: { hairStyle: "bob" } };
   const lookOf = (c, g) => ({ ...c.look, ...((c.looks || {})[g] || {}), gender: g });
   const roster = data.characters.characters;
+  let prefGender = null;
+  function drawPref() {
+    $("prefOpts").innerHTML = GENDERS.map(([k, t]) => `<button class="gopt ${k === prefGender ? "on" : ""}" role="radio" aria-checked="${k === prefGender}" data-g="${k}">
+      <span class="mini">${A.portrait({ ...SAMPLE[k], gender: k, outfit: "#b66d5a" }, "soft")}</span>${t}</button>`).join("");
+    $("prefGo").disabled = !prefGender;
+  }
+  $("prefOpts").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; prefGender = b.dataset.g; drawPref(); };
+  $("prefGo").onclick = () => {
+    $("prefStep").hidden = true; $("select").hidden = false;
+    $("prefNow").textContent = GENDERS.find((g) => g[0] === prefGender)[1].toLowerCase();
+    window.scrollTo(0, 0);
+  };
+  $("toPref").onclick = () => { $("select").hidden = true; $("prefStep").hidden = false; window.scrollTo(0, 0); };
+  drawPref();
+
+  // Bước 2: chọn nhân vật theo những gì quan sát được, chân dung là bóng dáng
   const timeOf = (c) => (c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon");
   const TIME_TXT = { night: "Thường xuất hiện về đêm", morning: "Thường xuất hiện buổi sớm", afternoon: "Thường xuất hiện buổi chiều" };
-  // Bước 1: chỉ những gì quan sát được, chân dung là bóng dáng
   $("roster").innerHTML = roster.map((c) => `
     <div class="pick" data-id="${c.id}">
       <div class="bg">${A.scene(c.comfort_place, timeOf(c), "sunny")}<div class="por sil">${A.silhouette()}</div></div>
       <div class="info"><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div>
         <ul class="obs">${(c.observe || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
         <div class="facts"><span>Hay gặp ở ${esc(LOC[c.comfort_place].toLowerCase())}</span><span>${TIME_TXT[timeOf(c)]}</span>${c.hobbies.map((h) => `<span>${esc(cap(E.HOBBIES[h].name))}</span>`).join("")}</div>
-        <button class="go" data-pick="${c.id}">Chọn ${esc(c.name)} →</button></div>
+        <button class="go" data-pick="${c.id}">Gặp ${esc(c.name)} →</button></div>
     </div>`).join("");
-  $("roster").onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) openGender(b.dataset.pick); };
-
-  // Bước 2: chọn giới tính, xem trước chân dung
-  let pickId = null, prefGender = null; // lựa chọn của người chơi được nhớ cho các nhân vật sau
-  function openGender(cid) {
-    pickId = cid;
-    const c = roster.find((x) => x.id === cid);
-    $("select").hidden = true; $("genderStep").hidden = false; $("toSelect").hidden = true;
-    $("g2name").textContent = c.name;
-    $("g2tag").textContent = c.tagline;
-    $("g2q").textContent = "Bạn thích nam, nữ hay phi nhị nguyên?";
-    if (prefGender) chosen[cid] = prefGender;
-    $("g2go").textContent = `Gặp ${c.name} →`;
-    $("g2hint").textContent = `${c.name} sẽ xuất hiện theo lựa chọn của bạn. Câu chuyện và lời thoại giữ nguyên.`;
-    $("g2stage").innerHTML = A.scene(c.comfort_place, timeOf(c), "sunny") + `<div class="prev" id="g2prev"></div>`;
-    $("g2opts").setAttribute("aria-label", `Giới tính của ${c.name}`);
-    drawGender();
-    window.scrollTo(0, 0);
-  }
-  function drawGender() {
-    const c = roster.find((x) => x.id === pickId), g = chosen[pickId];
-    $("g2opts").innerHTML = GENDERS.map(([k, t]) => `<button class="gopt ${k === g ? "on" : ""}" role="radio" aria-checked="${k === g}" data-g="${k}"><span class="mini">${A.portrait(lookOf(c, k), "soft")}</span>${t}</button>`).join("");
-    const pv = $("g2prev"); pv.innerHTML = A.portrait(lookOf(c, g), "happy");
-    pv.classList.remove("pop"); void pv.offsetWidth; pv.classList.add("pop");
-  }
-  $("g2opts").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; chosen[pickId] = prefGender = b.dataset.g; drawGender(); };
-  $("g2go").onclick = () => { $("genderStep").hidden = true; start(pickId); };
-  $("g2back").onclick = () => { $("genderStep").hidden = true; $("select").hidden = false; window.scrollTo(0, 0); };
-  $("toSelect").onclick = () => { $("game").hidden = true; $("genderStep").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
+  $("roster").onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) start(b.dataset.pick); };
+  $("toSelect").onclick = () => { $("game").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
 
   // ---------- Vẽ sân khấu ----------
   function paintStage(expr = "soft", { dim = false, bounce = false } = {}) {
@@ -478,10 +460,10 @@
   function start(cid) {
     const c = data.characters.characters.find((x) => x.id === cid);
     pc = JSON.parse(JSON.stringify(c));
-    pc.gender = chosen[cid]; pc.look = lookOf(c, pc.gender);
+    pc.gender = prefGender || "n"; pc.look = lookOf(c, pc.gender);
     ps = { player: ($("pname").value || "Bạn").trim(), intimacy: 10, weather: "rain", time: "night", location: pc.comfort_place, day: 0, done: {}, chain: {}, seen: {}, log: [], acts: 0 };
     lastBond = 0;
-    $("select").hidden = true; $("genderStep").hidden = true; $("game").hidden = false; $("toSelect").hidden = false;
+    $("select").hidden = true; $("game").hidden = false; $("toSelect").hidden = false;
     window.scrollTo(0, 0);
     meet("Lần gặp đầu");
   }
