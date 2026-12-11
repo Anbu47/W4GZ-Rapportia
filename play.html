@@ -96,7 +96,7 @@
       <p class="q" id="g2q"></p>
       <div class="gopts" id="g2opts" role="radiogroup"></div>
       <div class="acts"><button class="primary" id="g2go"></button><button class="linkbtn" id="g2back">← Chọn người khác</button></div>
-      <p class="hint2">Lời thoại không phụ thuộc giới tính; lựa chọn này chỉ đổi cách bạn hình dung về nhân vật.</p>
+      <p class="hint2" id="g2hint"></p>
     </div>
   </div>
 </main>
@@ -298,15 +298,17 @@
   $("roster").onclick = (e) => { const b = e.target.closest("[data-pick]"); if (b) openGender(b.dataset.pick); };
 
   // Bước 2: chọn giới tính, xem trước chân dung
-  let pickId = null;
+  let pickId = null, prefGender = null; // lựa chọn của người chơi được nhớ cho các nhân vật sau
   function openGender(cid) {
     pickId = cid;
     const c = roster.find((x) => x.id === cid);
     $("select").hidden = true; $("genderStep").hidden = false; $("toSelect").hidden = true;
     $("g2name").textContent = c.name;
     $("g2tag").textContent = c.tagline;
-    $("g2q").textContent = `Bạn hình dung ${c.name} là…`;
+    $("g2q").textContent = "Bạn thích nam, nữ hay phi nhị nguyên?";
+    if (prefGender) chosen[cid] = prefGender;
     $("g2go").textContent = `Gặp ${c.name} →`;
+    $("g2hint").textContent = `${c.name} sẽ xuất hiện theo lựa chọn của bạn. Câu chuyện và lời thoại giữ nguyên.`;
     $("g2stage").innerHTML = A.scene(c.comfort_place, timeOf(c), "sunny") + `<div class="prev" id="g2prev"></div>`;
     $("g2opts").setAttribute("aria-label", `Giới tính của ${c.name}`);
     drawGender();
@@ -318,7 +320,7 @@
     const pv = $("g2prev"); pv.innerHTML = A.portrait(lookOf(c, g), "happy");
     pv.classList.remove("pop"); void pv.offsetWidth; pv.classList.add("pop");
   }
-  $("g2opts").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; chosen[pickId] = b.dataset.g; drawGender(); };
+  $("g2opts").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; chosen[pickId] = prefGender = b.dataset.g; drawGender(); };
   $("g2go").onclick = () => { $("genderStep").hidden = true; start(pickId); };
   $("g2back").onclick = () => { $("genderStep").hidden = true; $("select").hidden = false; window.scrollTo(0, 0); };
   $("toSelect").onclick = () => { $("game").hidden = true; $("genderStep").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
