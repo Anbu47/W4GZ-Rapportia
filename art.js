@@ -273,7 +273,16 @@
     return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${I[id] || `<circle cx="32" cy="32" r="20" fill="#e8dfd6"/>`}</svg>`;
   }
 
-  const api = { scene, portrait, item, locations: Object.keys(SCENES) };
+  // Bóng dáng trung tính, dùng khi người chơi chưa chọn giới tính
+  function silhouette() {
+    return `<svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <path d="M40 420 Q46 300 150 292 Q254 300 260 420 Z" fill="#2c2a2e" opacity=".72"/>
+      <rect x="130" y="236" width="40" height="64" rx="16" fill="#2c2a2e" opacity=".72"/>
+      <ellipse cx="150" cy="168" rx="66" ry="82" fill="#2c2a2e" opacity=".72"/>
+      <text x="150" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#f4e4dd" opacity=".85">?</text></svg>`;
+  }
+
+  const api = { scene, portrait, item, silhouette, locations: Object.keys(SCENES) };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RapportiaArt = api;
 })(typeof window !== "undefined" ? window : globalThis);

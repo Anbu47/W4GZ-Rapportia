@@ -1,5 +1,5 @@
 {
-  "_note": "Nhân vật mẫu cho trang chơi (play.html). Tên đều trung tính; người chơi chọn giới tính cho nhân vật ở màn chọn (m = nam, f = nữ, n = phi nhị nguyên; mặc định trong gender). Lời thoại không gắn với giới tính (nhân vật xưng tớ/tôi/mình và được gọi bằng tên), nên giới tính chỉ đổi chân dung: look là phần chung (da, màu áo, kính, phụ kiện), looks.m/f/n là phần riêng theo giới tính (kiểu tóc…). tagline là một dòng giới thiệu ở màn chọn nhân vật. hairStyle: short | bob | long | ponytail | curly; accent: headphones | scarf | lanyard.",
+  "_note": "Nhân vật mẫu cho trang chơi (play.html). Tên đều trung tính; người chơi chọn giới tính cho nhân vật ở màn chọn (m = nam, f = nữ, n = phi nhị nguyên; mặc định trong gender). Lời thoại không gắn với giới tính (nhân vật xưng tớ/tôi/mình và được gọi bằng tên), nên giới tính chỉ đổi chân dung: look là phần chung (da, màu áo, kính, phụ kiện), looks.m/f/n là phần riêng theo giới tính (kiểu tóc…). Màn chọn có hai bước: bước 1 người chơi chọn theo những gì quan sát được (tagline, observe, nơi hay gặp, giờ hay xuất hiện, sở thích; chân dung chỉ là bóng dáng), bước 2 mới chọn giới tính và xem chân dung. observe chỉ gồm chi tiết nhìn thấy được, không lộ vết xước. hairStyle: short | bob | long | ponytail | curly; accent: headphones | scarf | lanyard.",
   "characters": [
     {
       "id": "C_AN",
@@ -56,7 +56,12 @@
           "hairStyle": "bob"
         }
       },
-      "gender": "n"
+      "gender": "n",
+      "observe": [
+        "Cười nhiều, nói nhanh, hay kể chuyện bằng cả hai tay.",
+        "Lúc nào cũng có một cây bút chì trong túi áo.",
+        "Thường đến trạm xe từ rất sớm, khi trời còn sương."
+      ]
     },
     {
       "id": "C_MINH",
@@ -115,7 +120,12 @@
           "hairStyle": "curly"
         }
       },
-      "gender": "n"
+      "gender": "n",
+      "observe": [
+        "Đeo kính, ít nói, hay nhíu mày khi tập trung.",
+        "Luôn ôm một chồng tài liệu dán đầy giấy nhớ.",
+        "Mùi cà phê và mực in đi theo đến mọi nơi."
+      ]
     },
     {
       "id": "C_THANH",
@@ -174,7 +184,12 @@
           "hairStyle": "bob"
         }
       },
-      "gender": "n"
+      "gender": "n",
+      "observe": [
+        "Quàng khăn len, kể cả hôm trời không lạnh.",
+        "Trong túi lúc nào cũng có khăn giấy, kẹo và một máy ảnh phim.",
+        "Hay hỏi người khác đã ăn gì chưa."
+      ]
     },
     {
       "id": "C_KHANH",
@@ -233,7 +248,12 @@
           "hairStyle": "ponytail"
         }
       },
-      "gender": "n"
+      "gender": "n",
+      "observe": [
+        "Đeo tai nghe quàng cổ, hay ngân nga một giai điệu không tên.",
+        "Pha trò rất nhanh, nhất là khi bị hỏi chuyện riêng.",
+        "Thuộc tên gần hết các chòm sao."
+      ]
     }
   ]
 }
