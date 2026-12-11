@@ -99,6 +99,17 @@
       return parts.filter(Boolean);
     }
 
+    // Tiểu sử ngắn cho người chơi (2 câu), giọng tự nhiên như lời giới thiệu.
+    function bio(ch) {
+      const n = ch.name || "Nhân vật";
+      const b5 = ch.big5 || {};
+      const ph = (id) => psyche.big_five.dims.find((d) => d.id === id).phrase[big5Level(b5[id] || 3)];
+      const d = P.defense[ch.defense], a = P.attachment[ch.attachment];
+      const first = `${n} ${ph("E")}, ${ph("A")}.`;
+      const second = [d ? `khi gặp chuyện khó, ${n} thường ${d.phrase}` : "", a ? a.bio.replace(/\{name\}/g, n) : ""].filter(Boolean).join("; ");
+      return [first, second ? second.charAt(0).toUpperCase() + second.slice(1) + "." : ""].filter(Boolean).join(" ");
+    }
+
     // Thưởng theo hoàn cảnh: gặp ở nơi bình yên, đúng khung giờ nhân vật khỏe nhất.
     function situational(ch, st) {
       const pf = profile(ch);
@@ -286,7 +297,7 @@
       return r;
     }
 
-    return { data, draw, profile, portrait, P, VOICES, ITEMS, HOBBIES, WOUNDS, tierOf, fill, giftReaction, act, eligible, overview, explain, choose, render };
+    return { data, draw, profile, portrait, bio, P, VOICES, ITEMS, HOBBIES, WOUNDS, tierOf, fill, giftReaction, act, eligible, overview, explain, choose, render };
   }
 
   const api = { create };

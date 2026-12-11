@@ -1,122 +1,570 @@
 {
   "_note": "Các lớp tâm lý của nhân vật do người chơi tạo. Mỗi lựa chọn có hiệu ứng thật trong game: tone = điểm cộng thêm vào phản ứng với từng Tone, dạng [lúc mới quen (thân mật < 50), lúc đã thân (từ 50)]; tags = tag tính cách được suy ra để mở khóa Storylet; phrase = câu dùng trong Chân dung tâm lý.",
-
   "big_five": {
     "_source": "Mô hình Năm nhân tố lớn (Big Five / OCEAN). Thang 1–5, 3 là trung bình.",
     "dims": [
-      { "id": "O", "label": "Cởi mở với trải nghiệm", "low": "Thực tế, thích điều quen thuộc", "high": "Tò mò, giàu tưởng tượng",
-        "phrase": { "low": "thực tế và chuộng những gì quen thuộc", "mid": "biết cân bằng giữa mới mẻ và quen thuộc", "high": "tò mò, giàu tưởng tượng" } },
-      { "id": "C", "label": "Tận tâm", "low": "Tùy hứng, linh hoạt", "high": "Kỷ luật, chu toàn",
-        "phrase": { "low": "tùy hứng, sống theo cảm hứng", "mid": "có trách nhiệm nhưng không cứng nhắc", "high": "kỷ luật và chu toàn" } },
-      { "id": "E", "label": "Hướng ngoại", "low": "Trầm, nạp năng lượng khi ở một mình", "high": "Sôi nổi, nạp năng lượng từ người khác",
-        "phrase": { "low": "trầm, cần ở một mình để nạp năng lượng", "mid": "lúc thích náo nhiệt, lúc cần yên tĩnh", "high": "sôi nổi, sống bằng năng lượng của người khác" } },
-      { "id": "A", "label": "Dễ chịu", "low": "Thẳng tính, hay hoài nghi", "high": "Mềm mỏng, dễ tin người",
-        "phrase": { "low": "thẳng tính, không dễ tin ai", "mid": "tử tế nhưng biết giữ ranh giới", "high": "mềm mỏng, luôn muốn mọi người hòa thuận" } },
-      { "id": "N", "label": "Nhạy cảm cảm xúc", "low": "Điềm tĩnh, khó lung lay", "high": "Dễ lo âu, cảm xúc mạnh",
-        "phrase": { "low": "điềm tĩnh trước sóng gió", "mid": "có lúc chênh vênh nhưng sớm lấy lại thăng bằng", "high": "nhạy cảm, cảm xúc đến nhanh và sâu" } }
+      {
+        "id": "O",
+        "label": "Cởi mở với trải nghiệm",
+        "low": "Thực tế, thích điều quen thuộc",
+        "high": "Tò mò, giàu tưởng tượng",
+        "phrase": {
+          "low": "thực tế và chuộng những gì quen thuộc",
+          "mid": "biết cân bằng giữa mới mẻ và quen thuộc",
+          "high": "tò mò, giàu tưởng tượng"
+        }
+      },
+      {
+        "id": "C",
+        "label": "Tận tâm",
+        "low": "Tùy hứng, linh hoạt",
+        "high": "Kỷ luật, chu toàn",
+        "phrase": {
+          "low": "tùy hứng, sống theo cảm hứng",
+          "mid": "có trách nhiệm nhưng không cứng nhắc",
+          "high": "kỷ luật và chu toàn"
+        }
+      },
+      {
+        "id": "E",
+        "label": "Hướng ngoại",
+        "low": "Trầm, nạp năng lượng khi ở một mình",
+        "high": "Sôi nổi, nạp năng lượng từ người khác",
+        "phrase": {
+          "low": "trầm, cần ở một mình để nạp năng lượng",
+          "mid": "lúc thích náo nhiệt, lúc cần yên tĩnh",
+          "high": "sôi nổi, sống bằng năng lượng của người khác"
+        }
+      },
+      {
+        "id": "A",
+        "label": "Dễ chịu",
+        "low": "Thẳng tính, hay hoài nghi",
+        "high": "Mềm mỏng, dễ tin người",
+        "phrase": {
+          "low": "thẳng tính, không dễ tin ai",
+          "mid": "tử tế nhưng biết giữ ranh giới",
+          "high": "mềm mỏng, luôn muốn mọi người hòa thuận"
+        }
+      },
+      {
+        "id": "N",
+        "label": "Nhạy cảm cảm xúc",
+        "low": "Điềm tĩnh, khó lung lay",
+        "high": "Dễ lo âu, cảm xúc mạnh",
+        "phrase": {
+          "low": "điềm tĩnh trước sóng gió",
+          "mid": "có lúc chênh vênh nhưng sớm lấy lại thăng bằng",
+          "high": "nhạy cảm, cảm xúc đến nhanh và sâu"
+        }
+      }
     ],
     "effects": [
-      { "when": { "E": [4, 5] }, "tone": { "TONE_PLAYFUL": [1, 1] }, "tags": ["TAG_EXTROVERT"] },
-      { "when": { "E": [1, 2] }, "tone": { "TONE_PLAYFUL": [-1, 0], "TONE_DISTANT": [1, 0] }, "tags": ["TAG_INTROVERT"] },
-      { "when": { "O": [4, 5] }, "tags": ["TAG_DREAMER"], "hobby_bonus": 1 },
-      { "when": { "C": [5, 5] }, "tags": ["TAG_WORKAHOLIC"] },
-      { "when": { "C": [4, 5] }, "tone": { "TONE_HONEST": [1, 1] } },
-      { "when": { "C": [1, 2] }, "tags": ["TAG_CLUMSY"] },
-      { "when": { "A": [1, 2] }, "tone": { "TONE_HONEST": [1, 1], "TONE_WARM": [-1, 0] }, "tags": ["TAG_BLUNT"] },
-      { "when": { "A": [4, 5] }, "tone": { "TONE_HONEST": [-1, 0], "TONE_DISTANT": [-1, -1] } },
-      { "when": { "A": [5, 5] }, "tags": ["TAG_CARETAKER"] },
-      { "when": { "N": [4, 5] }, "tone": { "TONE_WARM": [1, 1], "TONE_DISTANT": [-2, -2] } },
-      { "when": { "N": [1, 2] }, "tone": { "TONE_DISTANT": [1, 1] } }
+      {
+        "when": {
+          "E": [
+            4,
+            5
+          ]
+        },
+        "tone": {
+          "TONE_PLAYFUL": [
+            1,
+            1
+          ]
+        },
+        "tags": [
+          "TAG_EXTROVERT"
+        ]
+      },
+      {
+        "when": {
+          "E": [
+            1,
+            2
+          ]
+        },
+        "tone": {
+          "TONE_PLAYFUL": [
+            -1,
+            0
+          ],
+          "TONE_DISTANT": [
+            1,
+            0
+          ]
+        },
+        "tags": [
+          "TAG_INTROVERT"
+        ]
+      },
+      {
+        "when": {
+          "O": [
+            4,
+            5
+          ]
+        },
+        "tags": [
+          "TAG_DREAMER"
+        ],
+        "hobby_bonus": 1
+      },
+      {
+        "when": {
+          "C": [
+            5,
+            5
+          ]
+        },
+        "tags": [
+          "TAG_WORKAHOLIC"
+        ]
+      },
+      {
+        "when": {
+          "C": [
+            4,
+            5
+          ]
+        },
+        "tone": {
+          "TONE_HONEST": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "when": {
+          "C": [
+            1,
+            2
+          ]
+        },
+        "tags": [
+          "TAG_CLUMSY"
+        ]
+      },
+      {
+        "when": {
+          "A": [
+            1,
+            2
+          ]
+        },
+        "tone": {
+          "TONE_HONEST": [
+            1,
+            1
+          ],
+          "TONE_WARM": [
+            -1,
+            0
+          ]
+        },
+        "tags": [
+          "TAG_BLUNT"
+        ]
+      },
+      {
+        "when": {
+          "A": [
+            4,
+            5
+          ]
+        },
+        "tone": {
+          "TONE_HONEST": [
+            -1,
+            0
+          ],
+          "TONE_DISTANT": [
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "when": {
+          "A": [
+            5,
+            5
+          ]
+        },
+        "tags": [
+          "TAG_CARETAKER"
+        ]
+      },
+      {
+        "when": {
+          "N": [
+            4,
+            5
+          ]
+        },
+        "tone": {
+          "TONE_WARM": [
+            1,
+            1
+          ],
+          "TONE_DISTANT": [
+            -2,
+            -2
+          ]
+        }
+      },
+      {
+        "when": {
+          "N": [
+            1,
+            2
+          ]
+        },
+        "tone": {
+          "TONE_DISTANT": [
+            1,
+            1
+          ]
+        }
+      }
     ]
   },
-
   "attachment": {
     "_source": "Thuyết gắn bó (Bowlby, Ainsworth; mô hình bốn kiểu của Bartholomew).",
     "options": [
-      { "id": "ATT_SECURE",   "label": "An toàn",      "desc": "Thoải mái khi gần gũi lẫn khi có khoảng cách. Tin người khác và tin chính mình.",
-        "phrase": "gắn bó an toàn: thoải mái khi gần gũi, không hoảng khi có khoảng cách", "tone": { "TONE_DISTANT": [1, 1] } },
-      { "id": "ATT_ANXIOUS",  "label": "Lo âu",        "desc": "Khao khát gần gũi, sợ bị bỏ rơi, rất nhạy với dấu hiệu lạnh nhạt.",
-        "phrase": "gắn bó lo âu: khao khát gần gũi nhưng luôn sợ bị bỏ rơi", "tone": { "TONE_WARM": [1, 1], "TONE_DISTANT": [-3, -3] } },
-      { "id": "ATT_AVOIDANT", "label": "Né tránh",     "desc": "Coi trọng sự độc lập, thấy ngột ngạt khi người khác lại gần quá nhanh.",
-        "phrase": "gắn bó né tránh: quý sự độc lập, dễ lùi lại khi ai đó đến quá gần", "tone": { "TONE_WARM": [-2, 0], "TONE_DISTANT": [1, -1] } },
-      { "id": "ATT_FEARFUL",  "label": "Vừa muốn vừa sợ", "desc": "Muốn được gần gũi nhưng lại sợ chính sự gần gũi đó. Đẩy ra rồi kéo lại.",
-        "phrase": "gắn bó vừa muốn vừa sợ: kéo người khác lại gần rồi lại đẩy ra", "tone": { "TONE_WARM": [-1, 1], "TONE_DISTANT": [-2, -2] } }
+      {
+        "id": "ATT_SECURE",
+        "label": "An toàn",
+        "desc": "Thoải mái khi gần gũi lẫn khi có khoảng cách. Tin người khác và tin chính mình.",
+        "phrase": "gắn bó an toàn: thoải mái khi gần gũi, không hoảng khi có khoảng cách",
+        "tone": {
+          "TONE_DISTANT": [
+            1,
+            1
+          ]
+        },
+        "bio": "khi đã tin ai, {name} thoải mái và vững vàng"
+      },
+      {
+        "id": "ATT_ANXIOUS",
+        "label": "Lo âu",
+        "desc": "Khao khát gần gũi, sợ bị bỏ rơi, rất nhạy với dấu hiệu lạnh nhạt.",
+        "phrase": "gắn bó lo âu: khao khát gần gũi nhưng luôn sợ bị bỏ rơi",
+        "tone": {
+          "TONE_WARM": [
+            1,
+            1
+          ],
+          "TONE_DISTANT": [
+            -3,
+            -3
+          ]
+        },
+        "bio": "khi đã tin ai, {name} rất muốn biết mình vẫn được nhớ đến"
+      },
+      {
+        "id": "ATT_AVOIDANT",
+        "label": "Né tránh",
+        "desc": "Coi trọng sự độc lập, thấy ngột ngạt khi người khác lại gần quá nhanh.",
+        "phrase": "gắn bó né tránh: quý sự độc lập, dễ lùi lại khi ai đó đến quá gần",
+        "tone": {
+          "TONE_WARM": [
+            -2,
+            0
+          ],
+          "TONE_DISTANT": [
+            1,
+            -1
+          ]
+        },
+        "bio": "dù quý ai, {name} vẫn cần giữ một khoảng trời riêng"
+      },
+      {
+        "id": "ATT_FEARFUL",
+        "label": "Vừa muốn vừa sợ",
+        "desc": "Muốn được gần gũi nhưng lại sợ chính sự gần gũi đó. Đẩy ra rồi kéo lại.",
+        "phrase": "gắn bó vừa muốn vừa sợ: kéo người khác lại gần rồi lại đẩy ra",
+        "tone": {
+          "TONE_WARM": [
+            -1,
+            1
+          ],
+          "TONE_DISTANT": [
+            -2,
+            -2
+          ]
+        },
+        "bio": "{name} muốn lại gần, nhưng hay lùi lại đúng lúc sắp chạm tới"
+      }
     ]
   },
-
   "defenses": {
     "_source": "Cơ chế phòng vệ: cách nhân vật tự bảo vệ khi vết xước bị chạm vào. Quyết định biến thể của cảnh cao trào.",
     "options": [
-      { "id": "D_OVERWORK",      "label": "Lao vào công việc",           "phrase": "lao đầu vào công việc cho đến khi kiệt sức", "tags": ["TAG_WORKAHOLIC"] },
-      { "id": "D_PEOPLE_PLEASE", "label": "Chăm lo cho người khác, quên mình", "phrase": "bận rộn chăm lo cho người khác để khỏi nhìn vào mình", "tags": ["TAG_CARETAKER"] },
-      { "id": "D_HUMOR",         "label": "Đùa cợt cho qua",             "phrase": "pha một câu đùa để không ai kịp hỏi thêm", "tags": ["TAG_JOKER"] },
-      { "id": "D_WITHDRAW",      "label": "Thu mình, biến mất",          "phrase": "thu mình lại, im lặng biến mất một thời gian", "tags": ["TAG_WITHDRAW"] },
-      { "id": "D_PUSH_AWAY",     "label": "Đẩy người khác ra trước",     "phrase": "đẩy người khác ra trước khi họ kịp rời đi", "tags": ["TAG_STUBBORN"] },
-      { "id": "D_SHARP",         "label": "Gai góc, nói thẳng để tự vệ", "phrase": "trở nên gai góc, nói những lời sắc lạnh để tự vệ", "tags": ["TAG_BLUNT"] }
+      {
+        "id": "D_OVERWORK",
+        "label": "Lao vào công việc",
+        "phrase": "lao đầu vào công việc cho đến khi kiệt sức",
+        "tags": [
+          "TAG_WORKAHOLIC"
+        ]
+      },
+      {
+        "id": "D_PEOPLE_PLEASE",
+        "label": "Chăm lo cho người khác, quên mình",
+        "phrase": "bận rộn chăm lo cho người khác để khỏi nhìn vào mình",
+        "tags": [
+          "TAG_CARETAKER"
+        ]
+      },
+      {
+        "id": "D_HUMOR",
+        "label": "Đùa cợt cho qua",
+        "phrase": "pha một câu đùa để không ai kịp hỏi thêm",
+        "tags": [
+          "TAG_JOKER"
+        ]
+      },
+      {
+        "id": "D_WITHDRAW",
+        "label": "Thu mình, biến mất",
+        "phrase": "thu mình lại, im lặng biến mất một thời gian",
+        "tags": [
+          "TAG_WITHDRAW"
+        ]
+      },
+      {
+        "id": "D_PUSH_AWAY",
+        "label": "Đẩy người khác ra trước",
+        "phrase": "đẩy người khác ra trước khi họ kịp rời đi",
+        "tags": [
+          "TAG_STUBBORN"
+        ]
+      },
+      {
+        "id": "D_SHARP",
+        "label": "Gai góc, nói thẳng để tự vệ",
+        "phrase": "trở nên gai góc, nói những lời sắc lạnh để tự vệ",
+        "tags": [
+          "TAG_BLUNT"
+        ]
+      }
     ]
   },
-
   "needs": {
     "_source": "Thuyết Tự quyết (Self-Determination Theory, Deci & Ryan): ba nhu cầu tâm lý nền tảng. Chọn nhu cầu nhân vật đang thiếu nhất.",
     "options": [
-      { "id": "NEED_AUTONOMY",    "label": "Được tự quyết",          "desc": "Muốn được sống theo lựa chọn của mình, ghét bị sắp đặt.",
-        "phrase": "được tự quyết cuộc đời mình", "tone": { "TONE_WARM": [-1, 0], "TONE_HONEST": [1, 1], "TONE_DISTANT": [1, 0] } },
-      { "id": "NEED_COMPETENCE",  "label": "Được thấy mình có năng lực", "desc": "Muốn thấy mình làm được việc, được ghi nhận vì nỗ lực.",
-        "phrase": "được thấy mình có giá trị và năng lực", "tone": { "TONE_HONEST": [1, 1] }, "hobby_bonus": 2 },
-      { "id": "NEED_RELATEDNESS", "label": "Được thuộc về",          "desc": "Muốn có người hiểu mình, có một nơi để thuộc về.",
-        "phrase": "được thuộc về một nơi, một người", "tone": { "TONE_WARM": [1, 1], "TONE_DISTANT": [-2, -2] } }
+      {
+        "id": "NEED_AUTONOMY",
+        "label": "Được tự quyết",
+        "desc": "Muốn được sống theo lựa chọn của mình, ghét bị sắp đặt.",
+        "phrase": "được tự quyết cuộc đời mình",
+        "tone": {
+          "TONE_WARM": [
+            -1,
+            0
+          ],
+          "TONE_HONEST": [
+            1,
+            1
+          ],
+          "TONE_DISTANT": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": "NEED_COMPETENCE",
+        "label": "Được thấy mình có năng lực",
+        "desc": "Muốn thấy mình làm được việc, được ghi nhận vì nỗ lực.",
+        "phrase": "được thấy mình có giá trị và năng lực",
+        "tone": {
+          "TONE_HONEST": [
+            1,
+            1
+          ]
+        },
+        "hobby_bonus": 2
+      },
+      {
+        "id": "NEED_RELATEDNESS",
+        "label": "Được thuộc về",
+        "desc": "Muốn có người hiểu mình, có một nơi để thuộc về.",
+        "phrase": "được thuộc về một nơi, một người",
+        "tone": {
+          "TONE_WARM": [
+            1,
+            1
+          ],
+          "TONE_DISTANT": [
+            -2,
+            -2
+          ]
+        }
+      }
     ]
   },
-
   "values": {
     "_source": "Giá trị sống, rút gọn từ thuyết giá trị cơ bản của Schwartz. Chọn 2 giá trị nhân vật đặt lên hàng đầu.",
     "max": 2,
     "options": [
-      { "id": "VAL_SECURITY",   "label": "An toàn, ổn định",    "phrase": "sự ổn định" },
-      { "id": "VAL_ACHIEVE",    "label": "Thành tựu",           "phrase": "thành tựu" },
-      { "id": "VAL_FREEDOM",    "label": "Tự do",               "phrase": "tự do" },
-      { "id": "VAL_KINDNESS",   "label": "Lòng tốt",            "phrase": "lòng tốt" },
-      { "id": "VAL_FAMILY",     "label": "Gia đình, cội nguồn", "phrase": "gia đình, cội nguồn" },
-      { "id": "VAL_CREATIVITY", "label": "Sáng tạo",            "phrase": "sự sáng tạo" },
-      { "id": "VAL_JUSTICE",    "label": "Công bằng",           "phrase": "lẽ công bằng" },
-      { "id": "VAL_ADVENTURE",  "label": "Trải nghiệm mới",     "phrase": "những trải nghiệm mới" }
+      {
+        "id": "VAL_SECURITY",
+        "label": "An toàn, ổn định",
+        "phrase": "sự ổn định"
+      },
+      {
+        "id": "VAL_ACHIEVE",
+        "label": "Thành tựu",
+        "phrase": "thành tựu"
+      },
+      {
+        "id": "VAL_FREEDOM",
+        "label": "Tự do",
+        "phrase": "tự do"
+      },
+      {
+        "id": "VAL_KINDNESS",
+        "label": "Lòng tốt",
+        "phrase": "lòng tốt"
+      },
+      {
+        "id": "VAL_FAMILY",
+        "label": "Gia đình, cội nguồn",
+        "phrase": "gia đình, cội nguồn"
+      },
+      {
+        "id": "VAL_CREATIVITY",
+        "label": "Sáng tạo",
+        "phrase": "sự sáng tạo"
+      },
+      {
+        "id": "VAL_JUSTICE",
+        "label": "Công bằng",
+        "phrase": "lẽ công bằng"
+      },
+      {
+        "id": "VAL_ADVENTURE",
+        "label": "Trải nghiệm mới",
+        "phrase": "những trải nghiệm mới"
+      }
     ]
   },
-
   "love_languages": {
     "_source": "Năm ngôn ngữ tình yêu (Gary Chapman). Bản MVP dùng 4 ngôn ngữ có thể thể hiện bằng chữ; tiếp xúc cơ thể chưa có cơ chế.",
     "options": [
-      { "id": "LL_WORDS", "label": "Lời nói",              "desc": "Cảm thấy được yêu khi nghe lời quan tâm, lời ghi nhận.",
-        "phrase": "lời nói chân thành", "effect": "Ân cần và Thẳng thắn khi trò chuyện +2", "tone": { "TONE_WARM": [2, 2], "TONE_HONEST": [2, 2] } },
-      { "id": "LL_TIME",  "label": "Thời gian bên nhau",   "desc": "Cảm thấy được yêu khi có người dành trọn thời gian cho mình.",
-        "phrase": "thời gian bên nhau", "effect": "Nói về sở thích +3, mỗi lựa chọn trong Storylet +1", "hobby_bonus": 3, "storylet_bonus": 1 },
-      { "id": "LL_GIFTS", "label": "Quà tặng",             "desc": "Cảm thấy được yêu khi nhận một món quà có suy nghĩ.",
-        "phrase": "những món quà nhỏ có ý nghĩa", "effect": "Hiệu ứng quà tặng ×2 (cả tốt lẫn xấu)", "gift_multiplier": 2 },
-      { "id": "LL_ACTS",  "label": "Hành động quan tâm",   "desc": "Cảm thấy được yêu khi có người làm điều gì đó cho mình.",
-        "phrase": "hành động quan tâm cụ thể", "effect": "Lựa chọn hành động (câu trong ngoặc) trong Storylet +2", "action_bonus": 2 }
+      {
+        "id": "LL_WORDS",
+        "label": "Lời nói",
+        "desc": "Cảm thấy được yêu khi nghe lời quan tâm, lời ghi nhận.",
+        "phrase": "lời nói chân thành",
+        "effect": "Ân cần và Thẳng thắn khi trò chuyện +2",
+        "tone": {
+          "TONE_WARM": [
+            2,
+            2
+          ],
+          "TONE_HONEST": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "id": "LL_TIME",
+        "label": "Thời gian bên nhau",
+        "desc": "Cảm thấy được yêu khi có người dành trọn thời gian cho mình.",
+        "phrase": "thời gian bên nhau",
+        "effect": "Nói về sở thích +3, mỗi lựa chọn trong Storylet +1",
+        "hobby_bonus": 3,
+        "storylet_bonus": 1
+      },
+      {
+        "id": "LL_GIFTS",
+        "label": "Quà tặng",
+        "desc": "Cảm thấy được yêu khi nhận một món quà có suy nghĩ.",
+        "phrase": "những món quà nhỏ có ý nghĩa",
+        "effect": "Hiệu ứng quà tặng ×2 (cả tốt lẫn xấu)",
+        "gift_multiplier": 2
+      },
+      {
+        "id": "LL_ACTS",
+        "label": "Hành động quan tâm",
+        "desc": "Cảm thấy được yêu khi có người làm điều gì đó cho mình.",
+        "phrase": "hành động quan tâm cụ thể",
+        "effect": "Lựa chọn hành động (câu trong ngoặc) trong Storylet +2",
+        "action_bonus": 2
+      }
     ]
   },
-
   "chronotypes": {
     "_source": "Nhịp sinh học. Gặp nhân vật vào khung giờ họ khỏe nhất: mọi phản ứng +1.",
     "options": [
-      { "id": "CHR_LARK",     "label": "Dậy sớm",     "times": ["morning"],            "phrase": "tỉnh táo nhất vào buổi sáng" },
-      { "id": "CHR_FLEX",     "label": "Linh hoạt",   "times": ["afternoon"],          "phrase": "không kén giờ giấc" },
-      { "id": "CHR_NIGHT_OWL","label": "Cú đêm",      "times": ["evening", "night"],   "phrase": "sống mạnh nhất về đêm", "tags": ["TAG_NIGHT_OWL"] }
+      {
+        "id": "CHR_LARK",
+        "label": "Dậy sớm",
+        "times": [
+          "morning"
+        ],
+        "phrase": "tỉnh táo nhất vào buổi sáng"
+      },
+      {
+        "id": "CHR_FLEX",
+        "label": "Linh hoạt",
+        "times": [
+          "afternoon"
+        ],
+        "phrase": "không kén giờ giấc"
+      },
+      {
+        "id": "CHR_NIGHT_OWL",
+        "label": "Cú đêm",
+        "times": [
+          "evening",
+          "night"
+        ],
+        "phrase": "sống mạnh nhất về đêm",
+        "tags": [
+          "TAG_NIGHT_OWL"
+        ]
+      }
     ]
   },
-
   "rewards": {
     "_source": "Cách nhân vật tự thưởng hoặc tự xoa dịu sau một ngày dài.",
     "options": [
-      { "id": "RW_FOOD",   "label": "Ăn một bữa thật ngon", "phrase": "ăn một bữa thật ngon", "tags": ["TAG_FOODIE"] },
-      { "id": "RW_SLEEP",  "label": "Ngủ một giấc dài",     "phrase": "ngủ một giấc thật dài" },
-      { "id": "RW_WALK",   "label": "Đi bộ một mình",       "phrase": "đi bộ một mình không mục đích" },
-      { "id": "RW_FRIEND", "label": "Gặp bạn bè",           "phrase": "tụ tập với bạn bè" },
-      { "id": "RW_HOBBY",  "label": "Đắm chìm vào sở thích","phrase": "đắm chìm vào sở thích riêng" }
+      {
+        "id": "RW_FOOD",
+        "label": "Ăn một bữa thật ngon",
+        "phrase": "ăn một bữa thật ngon",
+        "tags": [
+          "TAG_FOODIE"
+        ]
+      },
+      {
+        "id": "RW_SLEEP",
+        "label": "Ngủ một giấc dài",
+        "phrase": "ngủ một giấc thật dài"
+      },
+      {
+        "id": "RW_WALK",
+        "label": "Đi bộ một mình",
+        "phrase": "đi bộ một mình không mục đích"
+      },
+      {
+        "id": "RW_FRIEND",
+        "label": "Gặp bạn bè",
+        "phrase": "tụ tập với bạn bè"
+      },
+      {
+        "id": "RW_HOBBY",
+        "label": "Đắm chìm vào sở thích",
+        "phrase": "đắm chìm vào sở thích riêng"
+      }
     ]
   },
-
   "comfort_place": {
     "_source": "Nơi nhân vật thấy bình yên nhất. Gặp ở đó: mọi phản ứng +1."
   }

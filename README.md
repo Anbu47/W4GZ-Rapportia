@@ -7,6 +7,11 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 - **Không cần cài gì:** mở `dist/rapportia-playtest.html` bằng trình duyệt.
 - **Bản đọc dữ liệu trực tiếp:** chạy `python3 -m http.server` ở thư mục gốc rồi mở `http://localhost:8000`. Sửa file JSON, tải lại trang là thấy ngay.
 
+## Hai chế độ
+
+- **Bàn thiết kế:** tạo nhân vật, chỉnh bối cảnh, xem điểm số và từng ổ khóa Storylet.
+- **Chơi như người chơi:** giao diện theo prototype *Chuyến xe về nhà*. Người chơi không thấy điểm số hay Tone, chỉ thấy tranh cảnh (đổi theo địa điểm, giờ, thời tiết), lời thoại, thanh thân thiết 5 mức và thẻ *Điều … chưa kể* hé dần theo chuỗi vết xước. Sau mỗi lần tạm biệt, người chơi chọn nơi hẹn lần sau; thời gian trôi và thời tiết đổi theo ngày. Mỗi lần gặp có tối đa một Storylet.
+
 ## Nội dung MVP
 
 | File | Nội dung | Số lượng |
@@ -35,7 +40,7 @@ Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗ
 | `CW_GRIEF` | #Nỗi_Buồn_Chưa_Gọi_Tên | Mùi bánh chuối nướng → Chiếc đồng hồ đứng → Cao trào → Kim giây chạy lại | Sở thích nấu ăn: *Công thức của bà* |
 | `CW_BROKEN_TRUST` | #Niềm_Tin_Rạn_Vỡ | Câu đùa làm khiên → Tấm ảnh bị cắt → Cao trào → Nửa còn lại của tấm ảnh | #Thẳng_Như_Ruột_Ngựa: *Lời buộc tội* |
 
-Ở cảnh cao trào, chọn **Lạnh nhạt** sẽ trừ thân mật và *không* hoàn thành cảnh (`"complete": false`), nên nút thắt chưa được gỡ và cảnh sẽ quay lại lần sau.
+**Triết lý lựa chọn: tôn trọng nhịp độ.** Ở cảnh cao trào không có đáp án sai. Lựa chọn lùi lại, cho nhân vật không gian, vẫn được cộng điểm nhưng không hoàn thành cảnh (`"complete": false`): tiến trình chậm lại, nhân vật ghi nhận điều đó, và cảnh quay lại khi họ sẵn sàng hơn. Chỉ những lựa chọn thật sự gạt đi cảm xúc (ở cảnh 1–2) mới bị trừ điểm. Không cảnh nào thưởng cho việc níu kéo hay đuổi theo người đang đẩy mình ra. Mỗi vết xước có `route_tip`: một gợi ý quan tâm lành mạnh hiện cho người chơi.
 
 ## Chống lặp câu
 Engine rút câu kiểu xào bài: mỗi nhóm câu (ví dụ phản ứng Ân cần của khẩu khí Gai mềm ở mức thân mật thấp) chỉ lặp lại khi cả nhóm đã được dùng hết, và không bao giờ ra cùng một câu hai lần liên tiếp.
