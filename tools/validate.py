@@ -42,6 +42,11 @@ for v in voices["voices"]:
     print(f"  {v['id']:<11} {v['name']:<10} {n} câu")
     if not 40 <= n <= 50: warns.append(f"{v['id']}: {n} câu (mục tiêu 40–50)")
 
+# Player lines
+PL = world.get("player_lines", {})
+for t in TONES:
+    if not (PL.get(t, {}).get("early") and PL.get(t, {}).get("close")): errors.append(f"player_lines thiếu {t}")
+
 # Catalog
 for h in catalog["hobbies"]:
     if h["date_spot"] not in LOCS: errors.append(f"{h['id']}: date_spot lạ")

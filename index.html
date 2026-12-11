@@ -54,6 +54,9 @@
   button:hover { border-color: var(--accent); }
   button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   button:disabled { opacity: .45; cursor: default; }
+  #toneBtns { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+  #toneBtns button { text-align: left; }
+  @media (max-width: 700px) { #toneBtns { grid-template-columns: 1fr; } }
   .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
   /* Lock map */
   .lock { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; background: #fff; }
@@ -108,9 +111,8 @@
   <section class="card stage">
     <div id="chat"></div>
     <div class="actions" id="actions">
+      <div id="toneBtns"></div>
       <button data-act="greet">👋 Chào</button>
-      <span class="sep"></span>
-      <span id="toneBtns"></span>
       <span class="sep"></span>
       <select id="giftSel" style="width:auto"></select><button data-act="gift">🎁 Tặng</button>
       <button data-act="hobby">💬 Sở thích</button>
@@ -177,7 +179,13 @@
   chips($("cLoved"), C.items, "loved_items", 2);
   chips($("cHated"), C.items, "hated_items", 1, "hate");
 
-  $("toneBtns").innerHTML = W.tones.map((t) => `<button data-tone="${t.id}" title="${esc(t.hint)}">${t.icon} ${esc(t.label)}</button>`).join(" ");
+  // Trò chuyện tự do: mỗi Tone rút 1 câu thoại của người chơi, xáo thứ tự, không hiện tên/icon Tone.
+  const rand = (a) => a[Math.floor(Math.random() * a.length)];
+  function drawTalk() {
+    const tier = st.intimacy >= 50 ? "close" : "early";
+    $("toneBtns").innerHTML = shuffle(W.tones.map((t) => t.id))
+      .map((id) => `<button data-tone="${id}">${esc(rand(W.player_lines[id][tier]))}</button>`).join(" ");
+  }
 
   function syncForm() {
     ch.name = $("cName").value || "Nhân vật";
@@ -195,7 +203,7 @@
   }
   ["cName", "pName"].forEach((id) => $(id).addEventListener("input", refresh));
   ["cVoice", "cWound", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
-  $("reset").onclick = () => { st = freshState(); syncForm(); $("chat").innerHTML = ""; activeScene = null; say("sys", "Bắt đầu lại. Thử bấm 👋 Chào nhé."); refresh(); };
+  $("reset").onclick = () => { st = freshState(); syncForm(); $("chat").innerHTML = ""; activeScene = null; drawTalk(); say("sys", "Bắt đầu lại. Thử bấm 👋 Chào nhé."); refresh(); };
 
   // ---------- chat ----------
   function say(kind, text, delta) {
@@ -212,13 +220,12 @@
   const reactLabel = { love: "rất thích", like: "thích", neutral: "bình thường", dislike: "không thích", hate: "ghét" };
 
   $("actions").onclick = (e) => {
-    const b = e.target.closest("button"); if (!b || activeScene) return;
+    const b = e.target.closest("button"); if (!b || b.disabled || activeScene) return;
     if (b.id === "notice") { const el = E.eligible(ch, st); if (el[0]) playScene(el[0]); return; }
     let r;
     if (b.dataset.tone) {
-      const t = W.tones.find((x) => x.id === b.dataset.tone);
-      say("me", `(${t.icon} nói theo tone ${t.label})`);
-      r = E.act("talk", ch, st, t.id);
+      say("me", b.textContent);
+      r = E.act("talk", ch, st, b.dataset.tone);
     } else if (b.dataset.act === "gift") {
       const it = $("giftSel").value;
       say("me", `(tặng ${E.ITEMS[it].name})`);
@@ -228,7 +235,7 @@
       r = E.act(b.dataset.act, ch, st);
     } else return;
     say("npc", r.line, r.delta);
-    refresh();
+    drawTalk(); refresh();
   };
 
   // Xáo thứ tự lựa chọn để người chơi chọn theo lời thoại, không đoán theo vị trí.
@@ -251,7 +258,7 @@
       const res = E.choose(ch, st, s, +b.dataset.i);
       d.querySelector(".choices").outerHTML = `<div class="msg me" style="margin:8px 0 8px auto">${esc(r.choices[+b.dataset.i].label)}</div><p>${esc(res.reply)}</p>` +
         `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>`;
-      activeScene = null; refresh();
+      activeScene = null; drawTalk(); refresh();
     };
     $("chat").appendChild(d); $("chat").scrollTop = 1e9;
     refresh();
@@ -284,9 +291,9 @@
     $("notice").textContent = `✨ ${n} sự kiện đang mở`;
     document.querySelectorAll("#actions > button, #toneBtns button").forEach((b) => { if (b.id !== "notice") b.disabled = !!activeScene; });
   }
-  $("sInt").addEventListener("input", () => { st.intimacy = +$("sInt").value; refresh(); });
+  $("sInt").addEventListener("input", () => { st.intimacy = +$("sInt").value; drawTalk(); refresh(); });
 
-  st = freshState();
+  st = freshState(); drawTalk();
   say("sys", "Tạo nhân vật ở cột trái, rồi trò chuyện. Khi đủ điều kiện, Storylet sẽ bung ra ở cột phải.");
   refresh();
 })();

@@ -23,6 +23,8 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 ### 4 Tone của người chơi
 🤍 Ân cần · 😄 Đùa vui · 🎯 Thẳng thắn · 🌫️ Lạnh nhạt. Mỗi khẩu khí cộng/trừ thân mật khác nhau cho từng tone (`tone_affinity`): Gai mềm quý sự thẳng thắn, Dịu dàng bị tổn thương nặng nhất bởi sự lạnh nhạt.
 
+Người chơi không thấy tên hay icon Tone. Khi trò chuyện tự do, mỗi Tone rút ngẫu nhiên một câu thoại của người chơi (`player_lines` trong `world.json`, 8 câu mỗi Tone) rồi xáo thứ tự; lựa chọn trong Storylet cũng chỉ hiện lời thoại và được xáo.
+
 ### 5 Vết xước
 | ID | Nhãn | Cảnh 1 → 4 | Biến thể cao trào |
 |---|---|---|---|
