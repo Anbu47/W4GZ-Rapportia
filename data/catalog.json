@@ -1,0 +1,37 @@
+{
+  "_note": "12 sở thích + 18 vật phẩm = 30 biến số. Tên viết thường để lắp vào giữa câu thoại; engine tự viết hoa khi đứng đầu câu. Vật phẩm gắn với sở thích qua trường hobbies: nhân vật có sở thích đó sẽ 'thích' vật phẩm; có sở thích nằm trong danh sách ghét sẽ 'không thích'.",
+  "hobbies": [
+    { "id": "H_READING",    "name": "đọc sách",       "date_spot": "bookstore", "date_scene": "Hai người chia nhau một góc hiệu sách cũ, thi xem ai tìm được cuốn có lời đề tặng lạ nhất." },
+    { "id": "H_COOKING",    "name": "nấu ăn",         "date_spot": "market",    "date_scene": "Đi chợ đêm mua nguyên liệu, rồi tranh luận nảy lửa xem nên nêm nhạt hay nêm đậm." },
+    { "id": "H_MUSIC",      "name": "chơi nhạc",      "date_spot": "rooftop",   "date_scene": "Trên sân thượng, {name} gảy một bài không tên, bảo {player} đặt tên giúp." },
+    { "id": "H_DRAWING",    "name": "vẽ",             "date_spot": "park",      "date_scene": "Ngồi ghế đá vẽ ký họa người qua đường, rồi lén vẽ nhau mà không ai thừa nhận." },
+    { "id": "H_PLANTS",     "name": "trồng cây",      "date_spot": "market",    "date_scene": "Lang thang hàng cây cảnh, mỗi người chọn một chậu cây nhỏ để chăm hộ người kia." },
+    { "id": "H_PHOTO",      "name": "chụp ảnh",       "date_spot": "riverside", "date_scene": "Săn hoàng hôn bên bờ sông, chụp hết nửa cuộn phim chỉ vì một con mèo không chịu đứng yên." },
+    { "id": "H_GAMING",     "name": "chơi game",      "date_spot": "cafe",      "date_scene": "Một ván game hợp tác ở quán, thua liền năm lần nhưng cười suốt buổi." },
+    { "id": "H_COFFEE",     "name": "pha cà phê",     "date_spot": "cafe",      "date_scene": "{name} pha thử ba kiểu cà phê, bắt {player} chấm điểm mù như giám khảo." },
+    { "id": "H_RUNNING",    "name": "chạy bộ",        "date_spot": "park",      "date_scene": "Chạy bộ buổi sớm quanh hồ, ai về chót phải mua sữa đậu nành." },
+    { "id": "H_STARGAZING", "name": "ngắm sao",       "date_spot": "rooftop",   "date_scene": "Nằm trên sân thượng đếm sao, cãi nhau xem chấm sáng kia là sao hay máy bay." },
+    { "id": "H_JOURNALING", "name": "viết nhật ký",   "date_spot": "library",   "date_scene": "Ngồi cạnh nhau trong thư viện, mỗi người viết một trang, hứa một năm nữa mới đọc cho nhau." },
+    { "id": "H_CATS",       "name": "chơi với mèo",   "date_spot": "cafe",      "date_scene": "Ghé quán cà phê mèo, một con mèo béo chọn nằm lên đùi {player} thay vì {name}." }
+  ],
+  "items": [
+    { "id": "I_OLD_NOVEL",     "name": "cuốn tiểu thuyết cũ",        "hobbies": ["H_READING"],              "tags": ["vintage"] },
+    { "id": "I_SPICE_JAR",     "name": "hũ gia vị tự trộn",          "hobbies": ["H_COOKING"],              "tags": ["handmade"] },
+    { "id": "I_APRON",         "name": "chiếc tạp dề kẻ ô",          "hobbies": ["H_COOKING"],              "tags": ["practical"] },
+    { "id": "I_VINYL",         "name": "đĩa than cũ",                "hobbies": ["H_MUSIC"],                "tags": ["vintage"] },
+    { "id": "I_SKETCHBOOK",    "name": "cuốn sổ vẽ giấy dày",        "hobbies": ["H_DRAWING", "H_JOURNALING"], "tags": ["practical"] },
+    { "id": "I_WATERCOLOR",    "name": "hộp màu nước mini",          "hobbies": ["H_DRAWING"],              "tags": ["cute"] },
+    { "id": "I_SUCCULENT",     "name": "chậu sen đá",                "hobbies": ["H_PLANTS"],               "tags": ["cute"] },
+    { "id": "I_PRESSED_FLOWER","name": "bookmark ép hoa khô",        "hobbies": ["H_READING", "H_PLANTS"],  "tags": ["handmade", "cute"] },
+    { "id": "I_FILM_CAMERA",   "name": "máy ảnh phim dùng một lần",  "hobbies": ["H_PHOTO"],                "tags": ["vintage"] },
+    { "id": "I_GAMEPAD",       "name": "tay cầm game màu pastel",    "hobbies": ["H_GAMING"],               "tags": ["cute"] },
+    { "id": "I_COFFEE_BEANS",  "name": "gói hạt cà phê rang mộc",    "hobbies": ["H_COFFEE"],               "tags": ["practical"] },
+    { "id": "I_HEADBAND",      "name": "chiếc băng đô thể thao",     "hobbies": ["H_RUNNING"],              "tags": ["practical"] },
+    { "id": "I_STAR_MAP",      "name": "tấm bản đồ sao",             "hobbies": ["H_STARGAZING"],           "tags": ["romantic"] },
+    { "id": "I_FOUNTAIN_PEN",  "name": "cây bút máy",                "hobbies": ["H_JOURNALING", "H_DRAWING"], "tags": ["vintage", "practical"] },
+    { "id": "I_CAT_WAND",      "name": "cần câu mèo lông vũ",        "hobbies": ["H_CATS"],                 "tags": ["cute"] },
+    { "id": "I_LETTER",        "name": "lá thư viết tay",            "hobbies": [],                         "tags": ["romantic", "handmade"] },
+    { "id": "I_SCARF",         "name": "chiếc khăn len đan tay",     "hobbies": [],                         "tags": ["handmade", "practical"] },
+    { "id": "I_ENERGY_DRINK",  "name": "lon nước tăng lực",          "hobbies": [],                         "tags": ["practical"] }
+  ]
+}

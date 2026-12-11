@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapportia · Bàn thử Storylet</title>
+<style>
+  :root {
+    --bg: #f6f3ee; --card: #fffdf9; --ink: #2b2622; --muted: #8a8076; --line: #e6dfd5;
+    --accent: #c0573e; --accent-soft: #f6e3dc; --ok: #3f7d5a; --ok-soft: #e1f0e6; --no: #b0473a; --no-soft: #f7e1de;
+    --wound: #5a4a8a; --wound-soft: #ebe6f6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; background: var(--card); }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 300px minmax(0, 1fr) 330px; gap: 14px; padding: 14px; height: calc(100vh - 54px); }
+  .col { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  input[type=text], select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; color: inherit; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; user-select: none; }
+  .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .chip.hate.on { background: var(--no-soft); border-color: var(--no); color: var(--no); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .meter { display: flex; align-items: center; gap: 8px; }
+  .meter input { flex: 1; accent-color: var(--accent); }
+  .meter b { min-width: 28px; text-align: right; }
+  #tier { font-size: 12px; color: var(--accent); }
+  /* Chat */
+  #chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+  .msg { max-width: 82%; padding: 8px 12px; border-radius: 14px; white-space: pre-wrap; }
+  .msg.npc { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.me { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg .who { display: block; font-size: 11px; opacity: .65; margin-bottom: 2px; }
+  .delta { font-size: 11px; margin-left: 6px; opacity: .8; }
+  .sys { align-self: center; font-size: 12px; color: var(--muted); }
+  .scene { align-self: stretch; background: var(--wound-soft); border: 1px solid #d6cdee; border-radius: 12px; padding: 12px 14px; }
+  .scene.amb { background: #fbf4e4; border-color: #eadbb5; }
+  .scene h3 { margin: 0 0 2px; font-size: 15px; }
+  .scene .tag { font-size: 11px; color: var(--wound); }
+  .scene.amb .tag { color: #9a7a2a; }
+  .scene p { margin: 8px 0; }
+  .choices { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .choices button { text-align: left; }
+  .stage { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+  .actions { border-top: 1px solid var(--line); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button { font: inherit; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: inherit; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  /* Lock map */
+  .lock { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; background: #fff; }
+  .lock.open { border-color: var(--ok); background: var(--ok-soft); }
+  .lock.done { opacity: .5; }
+  .lock .t { font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; gap: 6px; }
+  .lock .t small { font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .cond { font-size: 11.5px; margin-top: 2px; }
+  .cond.ok { color: var(--ok); } .cond.no { color: var(--no); }
+  .lock.open .play { margin-top: 6px; font-size: 12px; padding: 3px 9px; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; background: var(--wound-soft); color: var(--wound); }
+  #notice { display: none; }
+  #notice.on { display: inline-block; background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; height: auto; } .col { overflow: visible; } #chat { min-height: 360px; } }
+</style>
+</head>
+<body>
+<header><h1>Rapportia</h1><span>Bàn thử khẩu khí &amp; Storylet theo điều kiện · bản MVP</span></header>
+<main>
+  <!-- Cột 1: nhân vật + bối cảnh -->
+  <section class="col">
+    <div class="card">
+      <h2>Nhân vật do người chơi tạo</h2>
+      <div class="row">
+        <div><label>Tên nhân vật</label><input type="text" id="cName" value="Minh"></div>
+        <div><label>Tên người chơi</label><input type="text" id="pName" value="An"></div>
+      </div>
+      <label>Khẩu khí (Voice_ID)</label><select id="cVoice"></select>
+      <div class="hint" id="voiceDesc"></div>
+      <label>Tag tính cách (tối đa 3)</label><div class="chips" id="cTraits"></div>
+      <label>Sở thích (tối đa 3)</label><div class="chips" id="cHobbies"></div>
+      <label>Sở thích ghét (tối đa 1)</label><div class="chips" id="cDisHobby"></div>
+      <label>Vật phẩm thích nhất (tối đa 2)</label><div class="chips" id="cLoved"></div>
+      <label>Vật phẩm ghét (tối đa 1)</label><div class="chips" id="cHated"></div>
+      <label>Vết xước (Core_Wound_ID)</label><select id="cWound"></select>
+      <div class="hint" id="woundDesc"></div>
+    </div>
+    <div class="card">
+      <h2>Bối cảnh</h2>
+      <label>Độ thân mật <span id="tier"></span></label>
+      <div class="meter"><input type="range" id="sInt" min="0" max="100" value="20"><b id="sIntV">20</b></div>
+      <div class="row">
+        <div><label>Thời tiết</label><select id="sWeather"></select></div>
+        <div><label>Thời điểm</label><select id="sTime"></select></div>
+      </div>
+      <label>Địa điểm</label><select id="sLoc"></select>
+      <div style="margin-top:10px"><button id="reset">Chơi lại từ đầu</button></div>
+    </div>
+  </section>
+
+  <!-- Cột 2: hội thoại -->
+  <section class="card stage">
+    <div id="chat"></div>
+    <div class="actions" id="actions">
+      <button data-act="greet">👋 Chào</button>
+      <span class="sep"></span>
+      <span id="toneBtns"></span>
+      <span class="sep"></span>
+      <select id="giftSel" style="width:auto"></select><button data-act="gift">🎁 Tặng</button>
+      <button data-act="hobby">💬 Sở thích</button>
+      <button data-act="farewell">🚪 Tạm biệt</button>
+      <button id="notice">✨ Có sự kiện mới</button>
+    </div>
+  </section>
+
+  <!-- Cột 3: kho storylet và ổ khóa -->
+  <section class="col">
+    <div class="card">
+      <h2>Kho Storylet &amp; ổ khóa</h2>
+      <div class="hint" style="margin:-4px 0 10px">Xanh là đã mở khóa. Đổi bối cảnh hoặc tag để xem mảnh nào bung ra.</div>
+      <div id="locks"></div>
+    </div>
+  </section>
+</main>
+
+<script src="engine.js"></script>
+<script>
+(async function () {
+  const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json" };
+  let data = window.RAPPORTIA_DATA;
+  if (!data) {
+    data = {};
+    for (const [k, f] of Object.entries(FILES)) data[k] = await (await fetch("data/" + f)).json();
+  }
+  const E = Rapportia.create(data);
+  const W = data.world, C = data.catalog;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+  const ch = { name: "Minh", voice: "V_PRICKLY", traits: ["TAG_WORKAHOLIC", "TAG_NIGHT_OWL"], hobbies: ["H_COOKING", "H_READING"],
+    disliked_hobbies: ["H_GAMING"], loved_items: ["I_SPICE_JAR"], hated_items: ["I_ENERGY_DRINK"], wound: "CW_PERFECTION" };
+  const freshState = () => ({ player: $("pName").value || "An", intimacy: 20, weather: $("sWeather").value, time: $("sTime").value, location: $("sLoc").value, done: {}, chain: {}, seen: {}, log: [] });
+  let st;
+  let activeScene = null;
+
+  // ---------- form ----------
+  const opt = (sel, list, cur, lab = (x) => x.label || x.name) => {
+    sel.innerHTML = list.map((x) => `<option value="${x.id}" ${x.id === cur ? "selected" : ""}>${esc(lab(x))}</option>`).join("");
+  };
+  opt($("cVoice"), data.voices.voices, ch.voice, (v) => `${v.name} (${v.id})`);
+  opt($("cWound"), data.wounds.core_wounds, ch.wound, (w) => w.label);
+  opt($("sWeather"), W.weather, "rain"); opt($("sTime"), W.time, "night"); opt($("sLoc"), W.locations, "bus_stop");
+  opt($("giftSel"), C.items, null, (i) => i.name);
+
+  function chips(el, list, key, max, cls = "") {
+    const draw = () => {
+      el.innerHTML = list.map((x) => `<span class="chip ${cls} ${ch[key].includes(x.id) ? "on" : ""}" data-id="${x.id}">${esc(x.label || x.name)}</span>`).join("");
+    };
+    el.onclick = (e) => {
+      const id = e.target.dataset.id; if (!id) return;
+      const arr = ch[key];
+      if (arr.includes(id)) arr.splice(arr.indexOf(id), 1);
+      else { arr.push(id); if (arr.length > max) arr.shift(); }
+      draw(); refresh();
+    };
+    draw();
+  }
+  chips($("cTraits"), W.traits, "traits", 3);
+  chips($("cHobbies"), C.hobbies, "hobbies", 3);
+  chips($("cDisHobby"), C.hobbies, "disliked_hobbies", 1, "hate");
+  chips($("cLoved"), C.items, "loved_items", 2);
+  chips($("cHated"), C.items, "hated_items", 1, "hate");
+
+  $("toneBtns").innerHTML = W.tones.map((t) => `<button data-tone="${t.id}" title="${esc(t.hint)}">${t.icon} ${esc(t.label)}</button>`).join(" ");
+
+  function syncForm() {
+    ch.name = $("cName").value || "Nhân vật";
+    ch.voice = $("cVoice").value; ch.wound = $("cWound").value;
+    st.player = $("pName").value || "Cậu";
+    st.weather = $("sWeather").value; st.time = $("sTime").value; st.location = $("sLoc").value;
+  }
+  function syncState() {
+    $("sInt").value = st.intimacy; $("sIntV").textContent = st.intimacy;
+    $("sWeather").value = st.weather; $("sTime").value = st.time; $("sLoc").value = st.location;
+    const tier = W.intimacy_tiers.find((t) => t.id === E.tierOf(st.intimacy));
+    $("tier").textContent = "· " + tier.label;
+    $("voiceDesc").textContent = E.VOICES[ch.voice].description;
+    const w = E.WOUNDS[ch.wound]; $("woundDesc").textContent = w.summary;
+  }
+  ["cName", "pName"].forEach((id) => $(id).addEventListener("input", refresh));
+  ["cVoice", "cWound", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
+  $("reset").onclick = () => { st = freshState(); syncForm(); $("chat").innerHTML = ""; activeScene = null; say("sys", "Bắt đầu lại. Thử bấm 👋 Chào nhé."); refresh(); };
+
+  // ---------- chat ----------
+  function say(kind, text, delta) {
+    const d = document.createElement("div");
+    if (kind === "sys") { d.className = "sys"; d.textContent = text; }
+    else {
+      d.className = "msg " + kind;
+      const who = kind === "npc" ? ch.name : st.player;
+      const dl = delta ? `<span class="delta">${delta > 0 ? "+" : ""}${delta} thân mật</span>` : "";
+      d.innerHTML = `<span class="who">${esc(who)}${dl}</span>${esc(text)}`;
+    }
+    $("chat").appendChild(d); $("chat").scrollTop = 1e9;
+  }
+  const reactLabel = { love: "rất thích", like: "thích", neutral: "bình thường", dislike: "không thích", hate: "ghét" };
+
+  $("actions").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b || activeScene) return;
+    if (b.id === "notice") { const el = E.eligible(ch, st); if (el[0]) playScene(el[0]); return; }
+    let r;
+    if (b.dataset.tone) {
+      const t = W.tones.find((x) => x.id === b.dataset.tone);
+      say("me", `(${t.icon} nói theo tone ${t.label})`);
+      r = E.act("talk", ch, st, t.id);
+    } else if (b.dataset.act === "gift") {
+      const it = $("giftSel").value;
+      say("me", `(tặng ${E.ITEMS[it].name})`);
+      r = E.act("gift", ch, st, it);
+      say("sys", `Phản ứng: ${reactLabel[r.reaction]}`);
+    } else if (b.dataset.act) {
+      r = E.act(b.dataset.act, ch, st);
+    } else return;
+    say("npc", r.line, r.delta);
+    refresh();
+  };
+
+  function playScene(s) {
+    activeScene = s;
+    const r = E.render(s, ch, st);
+    const d = document.createElement("div");
+    d.className = "scene" + (s.chain ? "" : " amb");
+    const tag = s.chain ? `${esc(r.chain)} · cảnh ${r.stage}/4${r.variant ? " · " + esc(r.variant) : ""}` : "Storylet thường";
+    d.innerHTML = `<span class="tag">${tag}</span><h3>${esc(r.title)}</h3>` + r.text.map((p) => `<p>${esc(p)}</p>`).join("") +
+      `<div class="choices">${r.choices.map((c, i) => {
+        const t = W.tones.find((x) => x.id === c.tone);
+        return `<button data-i="${i}">${t.icon} <b>${esc(t.label)}:</b> ${esc(c.label)}</button>`;
+      }).join("")}</div>`;
+    d.querySelector(".choices").onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const res = E.choose(ch, st, s, +b.dataset.i);
+      d.querySelector(".choices").outerHTML = `<p><i>${esc(r.choices[+b.dataset.i].label)}</i></p><p>${esc(res.reply)}</p>` +
+        `<span class="tag">${res.delta >= 0 ? "+" : ""}${res.delta} thân mật${res.complete ? "" : " · cảnh này chưa xong, sẽ quay lại sau"}</span>`;
+      activeScene = null; refresh();
+    };
+    $("chat").appendChild(d); $("chat").scrollTop = 1e9;
+    refresh();
+  }
+
+  // ---------- lock map ----------
+  function drawLocks() {
+    const ov = E.overview(ch, st);
+    const openIds = new Set(E.eligible(ch, st).map((s) => s.id));
+    $("locks").innerHTML = ov.map(({ s, conds, done }) => {
+      const open = openIds.has(s.id);
+      const head = s.chain ? `<span class="badge">cảnh ${s.stage}/4${s.variant ? " · " + esc(s.variant) : ""}</span> ` : "";
+      const status = done ? "đã xong" : open ? "mở" : "khóa";
+      return `<div class="lock ${open ? "open" : ""} ${done ? "done" : ""}">
+        <div class="t"><span>${head}${esc(s.title)}</span><small>${status}</small></div>
+        ${conds.map((c) => `<div class="cond ${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "✗"} ${esc(c.label)}</div>`).join("")}
+        ${open && !activeScene ? `<button class="play" data-id="${s.id}">Chơi mảnh này</button>` : ""}
+      </div>`;
+    }).join("");
+  }
+  $("locks").onclick = (e) => {
+    const id = e.target.dataset.id; if (!id || activeScene) return;
+    const s = E.eligible(ch, st).find((x) => x.id === id); if (s) playScene(s);
+  };
+
+  function refresh() {
+    syncForm(); syncState(); drawLocks();
+    const n = E.eligible(ch, st).length;
+    $("notice").className = n && !activeScene ? "on" : "";
+    $("notice").textContent = `✨ ${n} sự kiện đang mở`;
+    document.querySelectorAll("#actions > button, #toneBtns button").forEach((b) => { if (b.id !== "notice") b.disabled = !!activeScene; });
+  }
+  $("sInt").addEventListener("input", () => { st.intimacy = +$("sInt").value; refresh(); });
+
+  st = freshState();
+  say("sys", "Tạo nhân vật ở cột trái, rồi trò chuyện. Khi đủ điều kiện, Storylet sẽ bung ra ở cột phải.");
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "_note": "Từ điển chung: 4 Tone của người chơi, tag tính cách, thời tiết, thời điểm, địa điểm, mốc thân mật. Mọi ID ở các file khác phải khớp với file này.",
+  "tones": [
+    { "id": "TONE_WARM",    "label": "Ân cần",     "icon": "🤍", "hint": "Hỏi han, quan tâm, nói lời dịu dàng" },
+    { "id": "TONE_PLAYFUL", "label": "Đùa vui",    "icon": "😄", "hint": "Trêu chọc, pha trò, làm không khí nhẹ đi" },
+    { "id": "TONE_HONEST",  "label": "Thẳng thắn", "icon": "🎯", "hint": "Nói thật, góp ý thẳng, không vòng vo" },
+    { "id": "TONE_DISTANT", "label": "Lạnh nhạt",  "icon": "🌫️", "hint": "Giữ khoảng cách, trả lời cụt, im lặng" }
+  ],
+  "intimacy_tiers": [
+    { "id": "low",  "label": "Người quen",   "min": 0,  "max": 29 },
+    { "id": "mid",  "label": "Bạn thân",     "min": 30, "max": 69 },
+    { "id": "high", "label": "Người đặc biệt", "min": 70, "max": 100 }
+  ],
+  "gift_effects": { "love": 8, "like": 4, "neutral": 1, "dislike": -2, "hate": -5 },
+  "traits": [
+    { "id": "TAG_WORKAHOLIC",   "label": "#Tham_Công_Tiếc_Việc" },
+    { "id": "TAG_EXTROVERT",    "label": "#Hướng_Ngoại" },
+    { "id": "TAG_INTROVERT",    "label": "#Hướng_Nội" },
+    { "id": "TAG_NIGHT_OWL",    "label": "#Cú_Đêm" },
+    { "id": "TAG_CARETAKER",    "label": "#Hay_Lo_Cho_Người_Khác" },
+    { "id": "TAG_DREAMER",      "label": "#Mộng_Mơ" },
+    { "id": "TAG_STUBBORN",     "label": "#Cứng_Đầu" },
+    { "id": "TAG_CLUMSY",       "label": "#Hậu_Đậu" },
+    { "id": "TAG_FOODIE",       "label": "#Mê_Ăn" },
+    { "id": "TAG_BLUNT",        "label": "#Thẳng_Như_Ruột_Ngựa" }
+  ],
+  "weather": [
+    { "id": "sunny",  "label": "Nắng" },
+    { "id": "cloudy", "label": "Âm u" },
+    { "id": "rain",   "label": "Mưa" },
+    { "id": "cold",   "label": "Gió lạnh" }
+  ],
+  "time": [
+    { "id": "morning",   "label": "Sáng" },
+    { "id": "afternoon", "label": "Chiều" },
+    { "id": "evening",   "label": "Chạng vạng" },
+    { "id": "night",     "label": "Đêm" }
+  ],
+  "locations": [
+    { "id": "cafe",       "label": "Quán cà phê nhỏ" },
+    { "id": "park",       "label": "Công viên" },
+    { "id": "library",    "label": "Thư viện" },
+    { "id": "bus_stop",   "label": "Trạm xe buýt" },
+    { "id": "rooftop",    "label": "Sân thượng" },
+    { "id": "market",     "label": "Chợ đêm" },
+    { "id": "riverside",  "label": "Bờ sông" },
+    { "id": "bookstore",  "label": "Hiệu sách cũ" }
+  ],
+  "placeholders": {
+    "{player}": "Tên người chơi",
+    "{name}": "Tên nhân vật",
+    "{self}": "Đại từ nhân vật tự xưng, theo khẩu khí (tớ / tôi / mình)",
+    "{Self}": "Như {self} nhưng viết hoa chữ đầu, dùng ở đầu câu",
+    "{you}": "Đại từ nhân vật gọi người chơi (cậu)",
+    "{You}": "Như {you} nhưng viết hoa chữ đầu",
+    "{item}": "Tên vật phẩm đang được nhắc tới",
+    "{hobby}": "Tên sở thích đang được nhắc tới (mặc định: sở thích đầu tiên của nhân vật)",
+    "{fav_item}": "Vật phẩm nhân vật thích nhất"
+  }
+}

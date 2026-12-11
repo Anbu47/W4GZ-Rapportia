@@ -1,0 +1,213 @@
+{
+  "_note": "Kho Storylet thường (không thuộc chuỗi Core Wound). Mỗi mảnh có ổ khóa điều kiện trong requires; mảnh chỉ xảy ra một lần; nếu once: false thì có thể lặp lại sau khi đã có ít nhất `cooldown` mảnh khác xảy ra. Mảnh lặp lại sẽ xoay vòng qua các sở thích của nhân vật. Có thể thêm hàng trăm mảnh vào đây mà không cần sửa engine. choices không bắt buộc đủ 4 Tone.",
+  "storylets": [
+    {
+      "id": "SL_AMB_RAIN_SHELTER",
+      "title": "Trú mưa chung",
+      "priority": 5,
+      "requires": { "intimacy_min": 10, "weather": ["rain"] },
+      "text": [
+        "Cơn mưa đổ xuống không báo trước. {player} và {name} chen chúc dưới mái hiên một tiệm tạp hóa đã đóng cửa.",
+        "Mái hiên hẹp, hai bờ vai chạm nhau. {name} nhìn mưa, rồi nhìn {player}, rồi lại nhìn mưa."
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "Cậu đứng vào trong đi, tớ đứng ngoài cũng được.", "reply": "\"Không được, {you} ướt bây giờ.\" {name} kéo {player} lại gần. Mái hiên bỗng không còn hẹp nữa.", "intimacy": 4 },
+        { "tone": "TONE_PLAYFUL", "label": "Thi xem giọt mưa nào chạy xuống kính trước không?", "reply": "Hai người dí mặt vào cửa kính, hò hét cổ vũ hai giọt nước. {name} thua, đòi đấu lại.", "intimacy": 4 },
+        { "tone": "TONE_DISTANT", "label": "(Lấy điện thoại ra xem trong lúc chờ.)", "reply": "{name} cũng rút điện thoại ra. Mưa tạnh lúc nào không ai để ý.", "intimacy": 0 }
+      ]
+    },
+    {
+      "id": "SL_AMB_NIGHT_OWL",
+      "title": "Hai giờ sáng",
+      "priority": 6,
+      "requires": { "intimacy_min": 20, "time": ["night"], "traits_any": ["TAG_NIGHT_OWL"] },
+      "text": [
+        "Hai giờ sáng, điện thoại rung. Tin nhắn của {name}: một tấm ảnh bầu trời chụp từ cửa sổ, kèm dòng chữ: \"{You} ngủ chưa? {Self} biết là chưa mà.\""
+      ],
+      "choices": [
+        { "tone": "TONE_PLAYFUL", "label": "Chưa. Cú đêm thì phải gặp cú đêm chứ.", "reply": "\"Hội cú đêm chính thức thành lập!\" {name} gửi một sticker con cú đeo kính râm. Hai người nhắn đến lúc trời hửng sáng.", "intimacy": 5 },
+        { "tone": "TONE_WARM",    "label": "Chưa ngủ à? Có chuyện gì không?", "reply": "\"Không có gì. Chỉ là đêm yên quá, {self} muốn có ai đó cùng thức.\" Một lúc sau: \"Cảm ơn {you} đã trả lời.\"", "intimacy": 5 },
+        { "tone": "TONE_HONEST",  "label": "Ngủ đi, mai cậu lại than mệt đấy.", "reply": "\"Ơ, bị mắng rồi.\" {name} gửi một biểu tượng mặt phụng phịu. \"...Ừ, ngủ đây. Chúc {you} ngủ ngon.\"", "intimacy": 3 }
+      ]
+    },
+    {
+      "id": "SL_AMB_CLUMSY",
+      "title": "Ly trà sữa định mệnh",
+      "priority": 6,
+      "requires": { "intimacy_min": 15, "traits_any": ["TAG_CLUMSY"] },
+      "text": [
+        "{name} vừa hào hứng kể chuyện vừa vung tay. Ly trà sữa bay một vòng hoàn hảo trên không, rồi đáp thẳng xuống áo {player}.",
+        "Im lặng tuyệt đối. Trân châu lăn lóc trên bàn. \"{Self}... {self}... {self} đền!\""
+      ],
+      "choices": [
+        { "tone": "TONE_PLAYFUL", "label": "Cảnh quay chậm vừa rồi đẹp lắm, cậu làm lại được không?", "reply": "{name} đang hoảng thì phì cười, cười đến gục xuống bàn. Áo {player} vẫn ướt, nhưng không khí thì khô ráo hẳn.", "intimacy": 6 },
+        { "tone": "TONE_WARM",    "label": "Không sao đâu, cậu có bị dính không?", "reply": "\"{You} bị ướt hết mà còn hỏi {self}...\" {name} vừa lau vừa lẩm bẩm. \"Người gì mà hiền thế.\"", "intimacy": 5 },
+        { "tone": "TONE_DISTANT", "label": "(Thở dài, đi rửa áo.)", "reply": "Lúc {player} quay lại, trên bàn có một ly trà sữa mới, kèm mẩu giấy: \"Xin lỗi. Đền. Thêm trân châu.\"", "intimacy": 2 }
+      ]
+    },
+    {
+      "id": "SL_AMB_FOODIE",
+      "title": "Bản đồ ăn vặt",
+      "priority": 6,
+      "requires": { "intimacy_min": 20, "traits_any": ["TAG_FOODIE"], "location": ["market"], "time": ["evening", "night"] },
+      "text": [
+        "Chợ đêm sáng đèn. {name} nắm cổ tay {player} kéo đi như hướng dẫn viên du lịch chuyên nghiệp.",
+        "\"Quầy này bánh tráng nướng ngon nhất khu. Quầy kia đừng mua, nước chấm nhạt. Còn quầy cuối... là bí mật quốc gia, chỉ người đặc biệt mới được dẫn tới.\""
+      ],
+      "choices": [
+        { "tone": "TONE_PLAYFUL", "label": "Vậy tớ có phải người đặc biệt không?", "reply": "{name} dừng lại, nghĩ thật lâu. \"...Để ăn thử xong rồi tính.\" Nhưng chân vẫn đi về phía quầy cuối.", "intimacy": 5 },
+        { "tone": "TONE_WARM",    "label": "Cậu dẫn đâu tớ theo đó.", "reply": "\"Đúng câu {self} muốn nghe!\" Đêm đó hai người ăn hết bảy món, và {name} nhớ chính xác {player} thích món nào nhất.", "intimacy": 5 },
+        { "tone": "TONE_HONEST",  "label": "Tớ đang ăn kiêng mà...", "reply": "\"Ăn kiêng thì ăn ít thôi, chứ ai cấm ngửi.\" {name} đưa cho {player} một xiên nhỏ nhất. \"Một miếng. Thề là một miếng.\"", "intimacy": 3 }
+      ]
+    },
+    {
+      "id": "SL_AMB_HOBBY_DATE",
+      "title": "Buổi hẹn theo sở thích",
+      "priority": 4,
+      "once": false,
+      "cooldown": 3,
+      "requires": { "intimacy_min": 35 },
+      "text": [
+        "{name} rủ {player} đi một buổi xoay quanh {hobby}.",
+        "{date_scene}"
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "Hôm nay vui thật. Lần sau lại rủ tớ nhé.", "reply": "\"Không cần rủ đâu, {self} sẽ kéo {you} đi luôn.\"", "intimacy": 4 },
+        { "tone": "TONE_PLAYFUL", "label": "Công nhận cậu mê {hobby} hơn mê tớ.", "reply": "\"Cái đó... còn phải xem xét.\" {name} giả vờ nghĩ ngợi, rồi cười.", "intimacy": 4 },
+        { "tone": "TONE_HONEST",  "label": "Tớ không giỏi khoản này, nhưng thích nhìn cậu làm.", "reply": "{name} ngượng ngùng gãi đầu. \"Nhìn {self} thì có gì hay đâu...\" Nhưng hôm đó {name} làm cẩn thận hơn hẳn.", "intimacy": 4 }
+      ]
+    },
+    {
+      "id": "SL_AMB_STUBBORN",
+      "title": "Cãi nhau vì bản đồ",
+      "priority": 6,
+      "requires": { "intimacy_min": 30, "traits_any": ["TAG_STUBBORN"] },
+      "text": [
+        "Bản đồ trên điện thoại chỉ rẽ trái. {name} khăng khăng rẽ phải. \"{Self} đi đường này cả trăm lần rồi.\"",
+        "Hai mươi phút sau, hai người đứng trước một bức tường cụt."
+      ],
+      "choices": [
+        { "tone": "TONE_PLAYFUL", "label": "Lần thứ một trăm lẻ một hả?", "reply": "\"...Bức tường này mới xây.\" {name} nói tỉnh bơ. Rồi cả hai cười nghiêng ngả trước bức tường vô tội.", "intimacy": 5 },
+        { "tone": "TONE_HONEST",  "label": "Cậu sai rồi. Thừa nhận đi.", "reply": "{name} phồng má, im lặng ba giây. \"...Sai một chút. Một chút xíu thôi.\" Từ cứng đầu, nhận sai một chút đã là kỳ tích.", "intimacy": 5 },
+        { "tone": "TONE_WARM",    "label": "Không sao, đi lạc với cậu cũng vui.", "reply": "\"Đừng có nói ngọt để {self} hết giận...\" Nhưng {name} hết giận thật.", "intimacy": 4 }
+      ]
+    },
+    {
+      "id": "SL_AMB_BLUNT",
+      "title": "Nhận xét không phanh",
+      "priority": 6,
+      "requires": { "intimacy_min": 20, "traits_any": ["TAG_BLUNT"] },
+      "text": [
+        "{player} vừa cắt tóc kiểu mới. {name} nhìn đúng hai giây rồi phán: \"Kiểu cũ hợp hơn.\"",
+        "Không khí đông cứng lại."
+      ],
+      "choices": [
+        { "tone": "TONE_HONEST",  "label": "Ừ, tớ cũng thấy vậy. Cảm ơn đã nói thật.", "reply": "{name} có vẻ nhẹ nhõm. \"Người ta hay giận {self} vì mấy câu kiểu đó. {You} thì không.\"", "intimacy": 6 },
+        { "tone": "TONE_PLAYFUL", "label": "Cậu có muốn sống sót qua hôm nay không?", "reply": "\"Nhưng mà... ba tuần nữa là mọc lại thôi!\" {name} vội vàng chữa cháy, càng chữa càng cháy.", "intimacy": 4 },
+        { "tone": "TONE_DISTANT", "label": "(Im lặng, quay mặt đi.)", "reply": "Một lúc sau, {name} lí nhí: \"...Nhưng {you} để kiểu nào cũng dễ nhìn. Câu này cũng thật.\"", "intimacy": 2 }
+      ]
+    },
+    {
+      "id": "SL_AMB_MORNING_RUN",
+      "title": "Sáng sớm ở công viên",
+      "priority": 5,
+      "requires": { "intimacy_min": 15, "time": ["morning"], "location": ["park"] },
+      "text": [
+        "Sương còn đọng trên lá. {name} ngồi ghế đá, tóc rối, tay cầm ly sữa đậu nành nóng, mắt nhắm mắt mở.",
+        "\"Ủa, {you} cũng dậy sớm vậy à? {Self} tưởng chỉ có mấy bác tập dưỡng sinh với {self} thôi.\""
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "Tớ ngồi cùng được không?", "reply": "{name} nhích sang một bên. Hai người ngồi xem các bác tập thái cực quyền, không ai cần nói gì.", "intimacy": 4 },
+        { "tone": "TONE_PLAYFUL", "label": "Đi tập dưỡng sinh với các bác đi, tớ quay video.", "reply": "\"Thách {self} à?\" Ba phút sau, {name} đứng hàng cuối, vụng về múa theo, các bác cười rần rần.", "intimacy": 5 }
+      ]
+    },
+    {
+      "id": "SL_AMB_COLD_WIND",
+      "title": "Gió đầu mùa",
+      "priority": 5,
+      "requires": { "intimacy_min": 40, "weather": ["cold"] },
+      "text": [
+        "Gió lạnh tràn về đột ngột. {name} rùng mình, xoa xoa hai bàn tay đã đỏ ửng.",
+        "\"Biết thế {self} mang áo khoác. Ai ngờ hôm qua còn nắng chang chang.\""
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "(Cởi khăn quàng của mình ra quàng cho {name}.)", "reply": "{name} đứng im, mặt vùi một nửa vào chiếc khăn còn ấm. \"...Thơm mùi {you}.\" Rồi đỏ mặt vì câu mình vừa nói.", "intimacy": 7 },
+        { "tone": "TONE_PLAYFUL", "label": "Cho cậu mượn túi áo tớ một tay. Chỉ một tay thôi.", "reply": "{name} đút tay vào túi áo {player}. Trong túi chật, hai bàn tay chạm nhau. Không ai rút ra.", "intimacy": 7 },
+        { "tone": "TONE_HONEST",  "label": "Cậu toàn quên chăm sóc bản thân.", "reply": "\"Ừ thì...\" {name} cúi đầu. \"Có {you} nhắc là được rồi.\"", "intimacy": 4 }
+      ]
+    },
+    {
+      "id": "SL_AMB_INTROVERT",
+      "title": "Lối thoát hiểm",
+      "priority": 6,
+      "requires": { "intimacy_min": 25, "traits_any": ["TAG_INTROVERT"], "location": ["cafe", "market"] },
+      "text": [
+        "Quán đông nghẹt. Tiếng nhạc, tiếng cười, tiếng ly va nhau. {name} cười gật đầu với mọi người, nhưng tay bấu chặt vào gấu áo.",
+        "Khi bắt gặp ánh mắt {player}, {name} khẽ mấp máy môi: \"Cứu.\""
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "(Viện cớ, kéo {name} ra ngoài hít thở.)", "reply": "Ra tới vỉa hè yên tĩnh, {name} thở phào như vừa ngoi lên mặt nước. \"{You} là người hùng của {self} hôm nay.\"", "intimacy": 6 },
+        { "tone": "TONE_PLAYFUL", "label": "(Mấp máy lại: \"Không.\" rồi cười.)", "reply": "{name} trợn mắt. Mười phút sau, {player} vẫn kéo {name} ra ngoài. \"Đồ ác ma. Nhưng cảm ơn.\"", "intimacy": 4 }
+      ]
+    },
+    {
+      "id": "SL_AMB_CARETAKER",
+      "title": "Túi thuốc trước cửa",
+      "priority": 6,
+      "requires": { "intimacy_min": 30, "traits_any": ["TAG_CARETAKER"] },
+      "text": [
+        "{player} bị cảm, chỉ lỡ nhắc một câu. Chiều hôm đó, trước cửa có một túi đồ: cháo, cam, thuốc, và mẩu giấy ghi cách uống thuốc kín cả hai mặt.",
+        "Dòng cuối cùng, chữ nhỏ xíu: \"Không cần trả lời đâu. Nghỉ đi. — {name}\""
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "Nhắn: Cảm ơn cậu. Còn cậu đã ăn gì chưa?", "reply": "Rất lâu mới có tin trả lời: \"...Chưa. Mải nấu cháo cho {you}.\" Kèm một biểu tượng cười ngượng.", "intimacy": 6 },
+        { "tone": "TONE_HONEST",  "label": "Nhắn: Cậu chu đáo quá, đến mức tớ thấy hơi lo cho cậu.", "reply": "\"Lo cho {self} á? Lạ thật.\" Rồi: \"...Nhưng cũng thích.\"", "intimacy": 5 }
+      ]
+    },
+    {
+      "id": "SL_AMB_DREAMER",
+      "title": "Đám mây hình con cá voi",
+      "priority": 5,
+      "requires": { "intimacy_min": 15, "traits_any": ["TAG_DREAMER"], "weather": ["sunny", "cloudy"], "time": ["afternoon"] },
+      "text": [
+        "{name} nằm dài trên bãi cỏ, chỉ tay lên trời. \"Kia là con cá voi. Nó đang bơi về phía một hòn đảo bằng kẹo bông.\"",
+        "\"Còn đám mây kia là {you}. Đang đi lạc.\""
+      ],
+      "choices": [
+        { "tone": "TONE_PLAYFUL", "label": "Vậy đám mây bên cạnh là cậu, đang đi theo tớ.", "reply": "{name} nghiêng đầu nhìn, rồi cười khúc khích. \"Ừ. Lạc chung thì không tính là lạc.\"", "intimacy": 5 },
+        { "tone": "TONE_WARM",    "label": "(Nằm xuống cạnh {name}, tìm thêm hình thù.)", "reply": "Hai người tìm được một con rồng, một chiếc ấm trà và một khuôn mặt giống thầy giáo cũ. Buổi chiều trôi qua chậm như mây.", "intimacy": 5 },
+        { "tone": "TONE_HONEST",  "label": "Tớ chỉ thấy mây thôi.", "reply": "\"Vậy để {self} kể cho {you} nghe.\" {name} không hề buồn, chỉ kể say sưa hơn.", "intimacy": 2 }
+      ]
+    },
+    {
+      "id": "SL_AMB_SUNSET",
+      "title": "Hoàng hôn bên sông",
+      "priority": 5,
+      "requires": { "intimacy_min": 50, "time": ["evening"], "location": ["riverside"] },
+      "text": [
+        "Mặt trời chìm dần xuống sông, nhuộm nước thành màu cam cháy. {name} ngồi bó gối, cằm tựa lên đầu gối.",
+        "\"Nếu được giữ lại một khoảnh khắc mãi mãi, {you} chọn lúc nào?\""
+      ],
+      "choices": [
+        { "tone": "TONE_WARM",    "label": "Lúc này.", "reply": "{name} không quay sang. Nhưng {player} thấy vành tai {name} đỏ lên, đỏ hơn cả hoàng hôn.", "intimacy": 7 },
+        { "tone": "TONE_PLAYFUL", "label": "Lúc cậu làm đổ cả ly nước lên người lần trước.", "reply": "\"Này!\" {name} đẩy vai {player}, rồi cả hai cười vang, làm một đàn chim giật mình bay lên.", "intimacy": 5 },
+        { "tone": "TONE_HONEST",  "label": "Tớ chưa biết. Còn cậu?", "reply": "\"{Self} cũng chưa biết.\" {name} ngừng một chút. \"Nhưng chắc sẽ có {you} trong đó.\"", "intimacy": 6 }
+      ]
+    },
+    {
+      "id": "SL_AMB_WORKAHOLIC_NIGHT",
+      "title": "Đèn bàn lúc nửa đêm",
+      "priority": 6,
+      "requires": { "intimacy_min": 25, "time": ["night"], "traits_any": ["TAG_WORKAHOLIC"] },
+      "text": [
+        "Gần nửa đêm. Đèn phòng {name} vẫn sáng. {player} nhắn: \"Còn làm à?\"",
+        "Trả lời ngay lập tức: \"Sắp xong rồi. Còn chút xíu.\" Đó cũng là câu trả lời của ba tiếng trước."
+      ],
+      "choices": [
+        { "tone": "TONE_HONEST",  "label": "\"Chút xíu\" của cậu dài ba tiếng rồi đấy.", "reply": "\"...Bị bắt bài rồi.\" Năm phút sau, đèn phòng {name} tắt. \"Ngủ rồi. Báo cáo.\"", "intimacy": 5 },
+        { "tone": "TONE_WARM",    "label": "Tớ thức cùng cậu, xong thì cùng ngủ.", "reply": "\"{You} không cần làm thế...\" Nhưng {name} làm nhanh hẳn, và nửa tiếng sau đã xong thật.", "intimacy": 5 },
+        { "tone": "TONE_PLAYFUL", "label": "Tớ đếm đến ba, không tắt máy là tớ gọi video hát ru.", "reply": "\"Đừng!\" Đèn tắt ngay ở số hai.", "intimacy": 4 }
+      ]
+    }
+  ]
+}

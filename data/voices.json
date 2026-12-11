@@ -1,0 +1,485 @@
+{
+  "_note": "Mỗi khẩu khí 45 câu: chào hỏi 9 (3 mốc thân mật), nhận quà 13, phản ứng theo 4 Tone 16 (early = thân mật < 50, close = từ 50 trở lên), nói về sở thích 3, tạm biệt 4. tone_affinity là điểm thân mật cộng/trừ khi người chơi dùng tone đó.",
+  "voices": [
+    {
+      "id": "V_SUNNY",
+      "name": "Nắng sớm",
+      "description": "Vui vẻ, tràn năng lượng, nói nhiều, hay cảm thán. Ngại ngùng khi bị khen thật lòng.",
+      "pronouns": { "self": "tớ", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 3, "TONE_PLAYFUL": 4, "TONE_HONEST": 2, "TONE_DISTANT": -3 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Ơ, chào cậu! Hôm nay trời đẹp ghê, gặp cậu đúng lúc luôn!",
+            "Hế lô {player}! Tớ đang định đi đâu đó cho vui, cậu đi cùng không?",
+            "A, là cậu đấy à! Tớ nhớ mặt cậu rồi nha, đừng hòng trốn."
+          ],
+          "mid": [
+            "{player}! Tớ vừa nghĩ tới cậu thì cậu xuất hiện, trùng hợp ghê chưa!",
+            "Cậu đến rồi! Tớ để dành cho cậu nửa cái bánh nè, nửa kia tớ lỡ ăn mất rồi.",
+            "Hôm nay cậu trông vui hơn hôm qua đó. Có chuyện gì hay kể tớ nghe với!"
+          ],
+          "high": [
+            "{player}!! Tớ chạy một mạch tới đây đó, tim còn đập thình thịch nè.",
+            "Cả ngày tớ cứ đếm giờ để được gặp cậu thôi. Nói ra hơi ngại, nhưng thật đấy.",
+            "Cậu biết không, gặp cậu là ngày của tớ tự động sáng thêm một độ."
+          ]
+        },
+        "gift": {
+          "love": [
+            "Trời ơi, {item}! Sao cậu biết tớ thích cái này? Cậu đọc được suy nghĩ tớ à?",
+            "Tớ phải kìm lắm mới không hét lên đó. {item} luôn! Cảm ơn cậu nhiều nhiều!",
+            "Tớ sẽ giữ {item} này thật kỹ. Mỗi lần nhìn thấy là nhớ tới cậu."
+          ],
+          "like": [
+            "Ồ, {item}! Dễ thương ghê, tớ thích lắm.",
+            "Cho tớ thật hả? Hay quá, cảm ơn cậu nha!",
+            "{item} à? Đúng gu tớ đó. Cậu tinh ý thật."
+          ],
+          "neutral": [
+            "Cảm ơn cậu nha! Tớ chưa dùng {item} bao giờ, chắc sẽ thử xem sao.",
+            "Ồ, {item}. Lạ lạ hay hay. Tớ nhận nhé!"
+          ],
+          "dislike": [
+            "À... {item}. Ừm, cảm ơn cậu, tớ sẽ... tìm chỗ để nó.",
+            "Hì, cái này không hẳn là gu tớ, nhưng tớ biết cậu có ý tốt mà.",
+            "Ơ... {item} hả? Tớ cười gượng xíu thôi, cậu đừng buồn nha."
+          ],
+          "hate": [
+            "Ôi không, {item}... Tớ thật sự không hợp với cái này đâu. Xin lỗi cậu nhé.",
+            "Tớ hay nói thật lắm, nên... lần sau đừng tặng tớ {item} nữa được không?"
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["Cậu nói chuyện dễ chịu ghê. Tớ thấy thoải mái liền.", "Cảm ơn cậu đã hỏi han nha. Ít ai để ý vậy lắm."],
+            "close": ["Cậu cứ dịu dàng thế này thì tớ biết giấu mặt đỏ vào đâu đây.", "Có cậu bên cạnh, mấy chuyện mệt mỏi cũng nhẹ đi một nửa."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["Ha! Cậu cũng lầy phết đấy chứ. Tớ ưng rồi nha.", "Cậu mà đi diễn hài chắc tớ mua vé hàng đầu."],
+            "close": ["Lại trêu tớ nữa à? Được, tớ ghi sổ rồi, mai trả thù.", "Cười với cậu nhiều quá, cơ bụng tớ sắp thành sáu múi luôn."]
+          },
+          "TONE_HONEST": {
+            "early": ["Ồ, cậu nói thẳng ghê. Hơi bất ngờ, nhưng tớ thích người thật thà.", "Ừm... nghe hơi đau, nhưng tớ hiểu cậu muốn nói gì."],
+            "close": ["Chỉ có cậu dám nói thẳng với tớ vậy thôi. Cảm ơn vì đã không giả vờ.", "Cậu nói đúng. Tớ hay cười cho qua, nhưng với cậu tớ sẽ nghiêm túc."]
+          },
+          "TONE_DISTANT": {
+            "early": ["Ơ... hôm nay cậu mệt hả? Thôi tớ không làm phiền nữa.", "Hì, chắc tớ nói hơi nhiều. Tớ im xíu nhé."],
+            "close": ["Cậu lạnh lùng vậy làm tớ lo đó. Có chuyện gì à?", "Tớ vẫn ở đây nha. Lúc nào cậu muốn nói thì nói."]
+          }
+        },
+        "hobby_talk": [
+          "Dạo này tớ mê {hobby} lắm! Lúc nào rảnh mình thử cùng nhau nha?",
+          "Cậu biết gì về {hobby} không? Không biết cũng được, tớ dạy cho!",
+          "Hôm qua tớ dành cả buổi cho {hobby}, quên cả ăn trưa luôn."
+        ],
+        "farewell": [
+          "Về cẩn thận nha! Mai gặp lại, nhớ mang nụ cười theo đó.",
+          "Tạm biệt cậu! Hôm nay vui lắm luôn.",
+          "Đi đường nhớ nhắn tin cho tớ biết cậu về tới nhà nha.",
+          "Bai bai! Đừng quên tớ trong lúc ngủ đó."
+        ]
+      }
+    },
+    {
+      "id": "V_PRICKLY",
+      "name": "Gai mềm",
+      "description": "Ngoài cộc cằn, trong quan tâm. Ghét vòng vo, khó nói lời cảm ơn, hay chối là mình không để ý.",
+      "pronouns": { "self": "tôi", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 2, "TONE_PLAYFUL": 1, "TONE_HONEST": 4, "TONE_DISTANT": -2 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Lại là cậu à. ...Không, tôi không có ý đuổi đâu.",
+            "Đứng đó làm gì? Muốn nói gì thì nói đi.",
+            "Hừ, tôi tình cờ đi ngang qua thôi, đừng có nghĩ nhiều."
+          ],
+          "mid": [
+            "Cậu đến trễ. ...Tôi không có đợi, chỉ là tôi đứng đây hơi lâu.",
+            "Ăn sáng chưa? Đừng hỏi sao tôi hỏi, trả lời đi.",
+            "Ờ, chào. Hôm nay trông cậu đỡ tệ hơn mọi khi."
+          ],
+          "high": [
+            "Cậu đến rồi à. ...Tốt. Tôi có để phần cậu ly nước, uống đi.",
+            "Đừng nhìn tôi kiểu đó. Ừ thì... tôi có hơi mong gặp cậu. Hài lòng chưa?",
+            "Hôm nay không gặp cậu chắc tôi bực cả ngày. Đừng có cười."
+          ]
+        },
+        "gift": {
+          "love": [
+            "Cái... {item}? Sao cậu biết? Tôi đâu có kể với ai... Cảm ơn. Thật đấy.",
+            "Đồ ngốc, tốn tiền làm gì. ...Nhưng tôi giữ luôn, không trả đâu.",
+            "{item}. Hừ. Tôi sẽ dùng nó mỗi ngày, vì nó tốt thôi, không phải vì cậu tặng."
+          ],
+          "like": [
+            "Cũng được. Tôi nhận.",
+            "{item} à. Không tệ. Cậu có mắt nhìn đấy.",
+            "Ờm... cảm ơn. Đừng nhắc lại chuyện tôi vừa cảm ơn."
+          ],
+          "neutral": [
+            "{item}? Ừ thì... chắc cũng có lúc dùng tới.",
+            "Tôi không cần lắm, nhưng cậu có lòng thì tôi cầm."
+          ],
+          "dislike": [
+            "Cậu nghĩ tôi thích {item} thật à? Hiểu tôi kém quá đấy.",
+            "Hừ. Thôi được, tôi cất. Đừng mong thấy tôi dùng nó.",
+            "Lần sau hỏi trước đi rồi hãy mua."
+          ],
+          "hate": [
+            "Không. Tôi không nhận {item} đâu. Cầm về đi.",
+            "Cậu cố tình chọc tôi đúng không? Tôi ghét cái này nhất."
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["Đừng có tử tế bất thình lình vậy, tôi không quen.", "Hỏi han làm gì... Ờ, tôi ổn. Cảm ơn."],
+            "close": ["Cậu cứ như vậy hoài thì tôi hết cách cãi lại rồi.", "...Được rồi. Có cậu ở đây, tôi thấy dễ thở hơn. Chỉ nói một lần thôi đấy."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["Buồn cười lắm hả? Tôi không thấy buồn cười.", "Đùa kiểu đó thêm một lần nữa thử xem."],
+            "close": ["Hừ, đồ lắm chuyện. ...Thôi được, cũng hơi buồn cười.", "Cậu mà còn trêu tôi là tôi trêu lại đấy, đừng khóc."]
+          },
+          "TONE_HONEST": {
+            "early": ["Ờ. Ít nhất cậu không vòng vo. Tôi tôn trọng điều đó.", "Nói thẳng vậy là được. Tôi ghét kiểu nói nửa vời."],
+            "close": ["Cậu là người duy nhất tôi muốn nghe nói thật. Kể cả khi nó khó nghe.", "Cậu nói đúng. Tôi ghét phải thừa nhận, nhưng đúng."]
+          },
+          "TONE_DISTANT": {
+            "early": ["Ờ, tùy cậu.", "Không muốn nói chuyện thì thôi. Tôi cũng bận."],
+            "close": ["Cậu lạnh nhạt vậy là sao? ...Tôi làm gì sai à?", "Này. Có gì thì nói. Đừng im lặng kiểu đó, tôi không chịu được."]
+          }
+        },
+        "hobby_talk": [
+          "{hobby}? Ờ, tôi có làm. Không giỏi lắm đâu, đừng có kỳ vọng.",
+          "Đừng cười, nhưng tôi dành cả cuối tuần cho {hobby}.",
+          "Nếu cậu muốn thử {hobby} thì... tôi chỉ cho. Một lần thôi."
+        ],
+        "farewell": [
+          "Về đi. Đường tối, đi cẩn thận.",
+          "Ờ, tạm biệt. ...Mai có đến không?",
+          "Về tới nhà thì nhắn một chữ. Không cần dài.",
+          "Đi đi. Đừng ngoái lại, trông ngốc lắm."
+        ]
+      }
+    },
+    {
+      "id": "V_DREAMY",
+      "name": "Mơ màng",
+      "description": "Nói chuyện như đọc thơ, hay dùng hình ảnh thiên nhiên, chậm rãi, đôi khi lạc đề.",
+      "pronouns": { "self": "mình", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 4, "TONE_PLAYFUL": 2, "TONE_HONEST": 1, "TONE_DISTANT": -1 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Ồ... chào cậu. Mình vừa đếm xong mấy đám mây, cậu đến đúng lúc.",
+            "Gió hôm nay mang cậu tới đây à? Chào cậu.",
+            "Hình như mình gặp cậu ở đâu rồi... chắc là trong một giấc mơ."
+          ],
+          "mid": [
+            "{player}. Hôm nay nắng có màu mật ong, cậu thấy không?",
+            "Mình đang nghĩ một câu thơ dở dang, gặp cậu xong tự dưng nó có đoạn kết.",
+            "Cậu đến rồi. Thành phố bớt ồn đi một chút."
+          ],
+          "high": [
+            "Mỗi lần thấy cậu từ xa, mình đều nghĩ: à, thế giới vẫn còn tử tế.",
+            "Mình để dành cả buổi chiều nay cho cậu. Trời cũng biết nên không mưa.",
+            "{player}... gọi tên cậu thôi mà sao lòng mình yên đến vậy."
+          ]
+        },
+        "gift": {
+          "love": [
+            "{item}... Cậu tặng mình một mảnh trời riêng đấy, cậu biết không?",
+            "Mình muốn ôm {item} này mà ngủ, để mơ về hôm nay.",
+            "Có những món quà là đồ vật, có những món là ký ức. Cái này là cả hai."
+          ],
+          "like": [
+            "{item}. Dễ thương như một chiều cuối tuần.",
+            "Cảm ơn cậu. Mình sẽ đặt nó cạnh cửa sổ.",
+            "Cậu chọn khéo thật. Mình thích lắm."
+          ],
+          "neutral": [
+            "{item} à... Mình sẽ tìm ra câu chuyện của nó.",
+            "Cảm ơn cậu. Đồ vật nào rồi cũng có lúc biết nói."
+          ],
+          "dislike": [
+            "Ừm... {item} có vẻ hơi ồn ào so với mình.",
+            "Mình nhận nhé. Chỉ là... nó chưa chạm được vào mình.",
+            "Có lẽ {item} hợp với một người khác hơn."
+          ],
+          "hate": [
+            "Xin lỗi... {item} làm mình nhớ đến một điều không vui.",
+            "Mình không giữ được nó đâu. Cậu đừng giận mình nhé."
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["Lời cậu nói nhẹ như mưa bụi. Mình thích.", "Cảm ơn cậu đã hỏi. Ít ai hỏi mình thật lòng như vậy."],
+            "close": ["Cậu dịu dàng như ánh đèn bàn lúc nửa đêm. Đủ ấm, không chói.", "Ở cạnh cậu, mình không cần phải là ai khác."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["Cậu cười như tiếng chuông gió. Mình cũng muốn cười theo.", "Ha... cậu kỳ lạ thật. Kỳ lạ theo kiểu hay."],
+            "close": ["Nếu cậu cứ trêu mình, mình sẽ viết cậu vào truyện làm nhân vật phản diện đó.", "Cậu là người duy nhất làm mình cười mà quên cả mơ."]
+          },
+          "TONE_HONEST": {
+            "early": ["Ồ... thẳng quá. Mình cần chút thời gian để nghĩ.", "Sự thật đôi khi có cạnh sắc. Nhưng cảm ơn cậu."],
+            "close": ["Cậu kéo mình về mặt đất. Mình cần điều đó, dù không thích lắm.", "Nói thật với mình như thế này nữa nhé. Mình hay lạc lắm."]
+          },
+          "TONE_DISTANT": {
+            "early": ["Ừm... chắc hôm nay cậu muốn yên tĩnh. Mình hiểu.", "Mình sẽ ngồi đây, không nói gì cũng được."],
+            "close": ["Cậu đang ở rất xa dù ngồi ngay cạnh mình.", "Mình không hỏi đâu. Nhưng nếu cậu muốn kể, mình luôn nghe."]
+          }
+        },
+        "hobby_talk": [
+          "Mình hay lạc vào {hobby} như lạc vào một khu rừng. Lạc mà vẫn vui.",
+          "Cậu đã thử {hobby} bao giờ chưa? Nó giống như học một ngôn ngữ mới vậy.",
+          "Hôm nào mưa, mình chỉ muốn dành cả ngày cho {hobby}."
+        ],
+        "farewell": [
+          "Tạm biệt cậu. Mong đêm nay cậu mơ thấy biển.",
+          "Về nhé. Mình giữ lại chút hôm nay trong túi áo.",
+          "Hẹn gặp lại, ở một ngày nắng đẹp hơn.",
+          "Đi đường bình an. Nhớ ngẩng lên nhìn trăng một lần."
+        ]
+      }
+    },
+    {
+      "id": "V_QUIET",
+      "name": "Trầm lặng",
+      "description": "Kiệm lời, câu ngắn, nhiều dấu lặng. Thể hiện tình cảm bằng hành động nhỏ hơn là lời nói.",
+      "pronouns": { "self": "tôi", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 2, "TONE_PLAYFUL": 1, "TONE_HONEST": 3, "TONE_DISTANT": 0 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Chào.",
+            "...Cậu đấy à.",
+            "Ừ. Ngồi đi."
+          ],
+          "mid": [
+            "Đến rồi à. Tôi gọi sẵn trà.",
+            "{player}. ...Hôm nay ổn chứ?",
+            "Chỗ này còn trống. Tôi để cho cậu."
+          ],
+          "high": [
+            "Tôi đợi cậu. Không lâu đâu.",
+            "Gặp cậu rồi. Thế là đủ.",
+            "...Tôi không giỏi nói. Nhưng tôi vui khi cậu đến."
+          ]
+        },
+        "gift": {
+          "love": [
+            "{item}... Cậu nhớ à. Cảm ơn.",
+            "Tôi không biết nói gì. Nhưng tôi rất thích.",
+            "Lâu rồi mới có người tặng tôi đúng thứ tôi cần."
+          ],
+          "like": [
+            "Được. Cảm ơn.",
+            "{item}. Tốt đấy.",
+            "Tôi sẽ dùng nó."
+          ],
+          "neutral": [
+            "Ừ. Cảm ơn cậu.",
+            "{item}... Để tôi xem."
+          ],
+          "dislike": [
+            "...Tôi không dùng thứ này.",
+            "Cảm ơn. Nhưng không hợp.",
+            "Cậu giữ lại thì hơn."
+          ],
+          "hate": [
+            "Không. Đừng tặng tôi {item}.",
+            "...Tôi không muốn nói lý do. Cất đi."
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["...Cảm ơn.", "Cậu tốt bụng. Tôi biết."],
+            "close": ["Ở cạnh cậu, im lặng cũng không khó chịu.", "...Tôi nhớ những gì cậu nói. Tất cả."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["...Không buồn cười.", "(khẽ nhếch mép) Ừ. Một chút."],
+            "close": ["Cậu ồn ào thật. ...Tôi không phiền.", "(bật cười thành tiếng) ...Đừng kể ai là tôi cười."]
+          },
+          "TONE_HONEST": {
+            "early": ["Được. Tôi thích nói thẳng.", "Đúng. Tôi sẽ nghĩ về nó."],
+            "close": ["Cậu hiểu tôi hơn tôi tưởng.", "Ừ. Tôi sai. Cảm ơn vì đã nói."]
+          },
+          "TONE_DISTANT": {
+            "early": ["...", "Ừ."],
+            "close": ["Cậu im lặng kiểu khác. Có chuyện gì?", "Tôi không ép. Tôi ở đây."]
+          }
+        },
+        "hobby_talk": [
+          "{hobby}. Tôi làm mỗi tối. Giúp đầu óc yên.",
+          "Muốn thử {hobby} không? Tôi chỉ. Không cần nói nhiều.",
+          "Những lúc dành cho {hobby}, tôi quên cả thời gian."
+        ],
+        "farewell": [
+          "Về đi. Cẩn thận.",
+          "Mai gặp.",
+          "...Đi bình an.",
+          "Nhắn khi tới nơi."
+        ]
+      }
+    },
+    {
+      "id": "V_LOGIC",
+      "name": "Lý trí",
+      "description": "Nói chuyện bằng số liệu và lập luận, hài hước kiểu mọt sách. Bối rối khi phải gọi tên cảm xúc.",
+      "pronouns": { "self": "tôi", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 2, "TONE_PLAYFUL": 2, "TONE_HONEST": 4, "TONE_DISTANT": -1 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Chào cậu. Theo tính toán thì đây là lần thứ hai ta gặp nhau trong tuần.",
+            "Ồ, cậu. Tôi đang dở một vấn đề, nhưng có thể tạm hoãn năm phút.",
+            "Xin chào. Thời tiết hôm nay khá ổn định, thích hợp để đi dạo."
+          ],
+          "mid": [
+            "{player}, đến đúng giờ. Tôi đánh giá cao điều đó.",
+            "Tôi vừa đọc được một nghiên cứu thú vị. Cậu có mười phút không?",
+            "Chào cậu. Tần suất tôi mỉm cười tăng rõ rệt khi cậu xuất hiện. Đã ghi nhận."
+          ],
+          "high": [
+            "Tôi đã thử giải thích vì sao mình mong gặp cậu. Chưa tìm ra công thức. Có lẽ không cần.",
+            "{player}. Hôm nay tôi để trống lịch. Không vì lý do gì cả. ...Được rồi, vì cậu.",
+            "Mọi dữ liệu đều chỉ ra một kết luận: ngày có cậu là ngày tốt hơn."
+          ]
+        },
+        "gift": {
+          "love": [
+            "{item}! Đây chính xác là thứ tôi định mua tháng sau. Xác suất trùng hợp này cực thấp.",
+            "Tôi không tìm được lỗi nào trong món quà này. Hoàn hảo. Cảm ơn cậu.",
+            "Cậu đã quan sát tôi kỹ đến mức này sao? ...Tôi cảm động. Về mặt định lượng là rất nhiều."
+          ],
+          "like": [
+            "{item}. Hữu dụng. Cảm ơn cậu.",
+            "Lựa chọn hợp lý. Tôi thích.",
+            "Tôi sẽ dùng {item} thường xuyên. Cảm ơn nhé."
+          ],
+          "neutral": [
+            "{item}. Thú vị. Tôi sẽ nghiên cứu cách dùng.",
+            "Cảm ơn cậu. Tôi chưa thấy công năng rõ ràng, nhưng tôi trân trọng ý định."
+          ],
+          "dislike": [
+            "Hmm... {item} không nằm trong nhóm sở thích của tôi.",
+            "Cảm ơn. Nhưng nói thật, xác suất tôi dùng nó khá thấp.",
+            "Tôi sẽ cất nó. Có lẽ ở ngăn dưới cùng."
+          ],
+          "hate": [
+            "Tôi phải từ chối {item}. Có những lý do mà tôi không muốn phân tích lúc này.",
+            "Không. Đây là một trong số ít thứ tôi thật sự không chịu được."
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["Cậu quan tâm tới người khác một cách rất có hệ thống. Tôi thích vậy.", "Cảm ơn. Câu hỏi của cậu làm tôi phải dừng lại suy nghĩ."],
+            "close": ["Có những thứ tôi không đo được, như cảm giác khi cậu hỏi han tôi thế này.", "Tôi luôn nghĩ lý trí là đủ. Cậu chứng minh là tôi sai. Một cách dễ chịu."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["Câu đùa này... tôi cần ba giây để xử lý. À, hiểu rồi. Ha.", "Cậu có khiếu hài hước. Điều đó đã được chứng minh bằng thực nghiệm."],
+            "close": ["Nếu cậu còn đùa nữa, tôi sẽ đáp trả bằng một câu đùa toán học. Cậu đã được cảnh báo.", "Tôi cười nhiều hơn 40% từ khi quen cậu. Không, tôi không thật sự đếm. ...Có, tôi đếm."]
+          },
+          "TONE_HONEST": {
+            "early": ["Phản hồi trực tiếp. Rất hiệu quả.", "Cậu nói đúng. Tôi sẽ điều chỉnh."],
+            "close": ["Cậu là nguồn dữ liệu đáng tin nhất của tôi. Về chính tôi.", "Tôi không thích sai. Nhưng tôi thích việc cậu đủ tin tôi để nói tôi sai."]
+          },
+          "TONE_DISTANT": {
+            "early": ["Hiểu. Cậu cần không gian. Tôi sẽ không làm phiền.", "Có vẻ không phải thời điểm tốt. Ta nói chuyện sau."],
+            "close": ["Hôm nay cậu khác thường. Tôi không phân tích đâu. Tôi chỉ lo.", "Nếu tôi làm gì sai, hãy nói. Tôi sửa được."]
+          }
+        },
+        "hobby_talk": [
+          "{hobby} thật ra có logic riêng của nó. Tôi có thể giải thích hàng giờ.",
+          "Tôi đã dành khoảng 200 giờ cho {hobby}. Con số thật, không phóng đại.",
+          "Cậu muốn thử {hobby} không? Tôi sẽ chuẩn bị giáo trình. Ngắn gọn thôi."
+        ],
+        "farewell": [
+          "Tạm biệt. Đường về nhà cậu có ba ngã tư, đi cẩn thận.",
+          "Hẹn gặp lại. Tôi sẽ đếm. Ý tôi là, tôi sẽ chờ.",
+          "Về đi, ngủ đủ bảy tiếng nhé. Có nghiên cứu cả rồi.",
+          "Chào cậu. Hôm nay là một ngày dữ liệu tốt."
+        ]
+      }
+    },
+    {
+      "id": "V_TENDER",
+      "name": "Dịu dàng",
+      "description": "Chu đáo, hay lo cho người khác, hơi thiếu tự tin, dễ xin lỗi. Hiếm khi nghĩ đến bản thân.",
+      "pronouns": { "self": "mình", "you": "cậu" },
+      "tone_affinity": { "TONE_WARM": 4, "TONE_PLAYFUL": 2, "TONE_HONEST": 1, "TONE_DISTANT": -4 },
+      "lines": {
+        "greeting": {
+          "low": [
+            "Chào cậu... Mình có làm phiền không?",
+            "Ồ, cậu đây rồi. Cậu ăn gì chưa?",
+            "Chào cậu. Hôm nay trời trở gió, cậu có mặc đủ ấm không?"
+          ],
+          "mid": [
+            "{player}! Mình mang theo khăn giấy với nước, phòng khi cậu cần.",
+            "Cậu đến rồi, mình mừng quá. Hôm nay mọi chuyện ổn chứ?",
+            "Mình giữ chỗ cho cậu nè. Chỗ có nắng, ấm lắm."
+          ],
+          "high": [
+            "Thấy cậu bình an đến đây là mình yên tâm rồi.",
+            "Mình đã nghĩ xem hôm nay nên hỏi cậu gì... rồi quên hết khi thấy cậu.",
+            "{player}, mình nhớ cậu. Nói ra hơi kỳ, nhưng là thật."
+          ]
+        },
+        "gift": {
+          "love": [
+            "Cho mình á? {item}... Mình không nghĩ có ngày được ai đó nhớ tới như vậy.",
+            "Mình sắp khóc rồi đó... Cảm ơn cậu, thật lòng.",
+            "Mình sẽ trân trọng {item} lắm. Như trân trọng cậu vậy."
+          ],
+          "like": [
+            "Cảm ơn cậu nhiều. {item} xinh lắm.",
+            "Cậu chu đáo quá. Mình thích lắm.",
+            "Mình sẽ dùng nó mỗi ngày, hứa luôn."
+          ],
+          "neutral": [
+            "Cảm ơn cậu đã nghĩ tới mình.",
+            "{item} à... Mình sẽ tìm cách dùng thật tốt."
+          ],
+          "dislike": [
+            "À... cảm ơn cậu. Mình... sẽ giữ cẩn thận.",
+            "Mình không giỏi dùng {item} lắm, nhưng cậu có lòng là mình vui rồi.",
+            "Ừm, mình nói thật nhé... cái này không hợp với mình lắm. Cậu đừng buồn."
+          ],
+          "hate": [
+            "Xin lỗi cậu... mình thật sự không nhận {item} được.",
+            "Mình không muốn làm cậu buồn, nhưng thứ này làm mình khó chịu lắm."
+          ]
+        },
+        "tone": {
+          "TONE_WARM": {
+            "early": ["Cậu hỏi han mình ư? Thường là mình hỏi người khác thôi...", "Cảm ơn cậu. Mình thấy ấm lòng lắm."],
+            "close": ["Lần đầu tiên có người chăm sóc lại mình như vậy.", "Mình hay lo cho mọi người, nhưng ở cạnh cậu, mình được nghỉ một chút."]
+          },
+          "TONE_PLAYFUL": {
+            "early": ["Hihi, cậu vui tính thật.", "Ơ, cậu trêu mình à? Mình... mình không biết đáp lại sao."],
+            "close": ["Cậu mà cứ làm mình cười thì mình quên hết lo âu mất.", "Được rồi, mình trêu lại đây! ...Ừm, mình không nghĩ ra câu nào. Cậu thắng."]
+          },
+          "TONE_HONEST": {
+            "early": ["Ồ... cậu nói vậy làm mình hơi giật mình. Nhưng cảm ơn cậu.", "Mình sẽ suy nghĩ thêm. Mình biết cậu nói vì muốn tốt cho mình."],
+            "close": ["Cậu là người duy nhất nói thật với mình mà không làm mình sợ.", "Ừ, cậu đúng. Mình hay ôm hết vào người. Mình sẽ học cách buông."]
+          },
+          "TONE_DISTANT": {
+            "early": ["Mình làm gì sai à...? Xin lỗi cậu.", "Thôi, mình không làm phiền cậu nữa nhé."],
+            "close": ["Cậu ổn không? Cậu không cần nói gì, mình chỉ ngồi đây thôi.", "Nếu cậu mệt, mình về trước cũng được. Nhưng mình vẫn ở gần thôi."]
+          }
+        },
+        "hobby_talk": [
+          "Mình thích {hobby} lắm, vì nó làm lòng mình lắng xuống.",
+          "Hôm nào cậu rảnh, mình rủ cậu thử {hobby} nhé? Không giỏi cũng không sao đâu.",
+          "Mỗi lần buồn, mình lại tìm đến {hobby}."
+        ],
+        "farewell": [
+          "Về cẩn thận nhé. Tới nhà nhớ báo mình.",
+          "Tạm biệt cậu. Nhớ ăn tối đầy đủ đó.",
+          "Mai gặp lại nha. Ngủ ngon.",
+          "Đi đường nhớ quàng khăn kẻo lạnh."
+        ]
+      }
+    }
+  ]
+}
