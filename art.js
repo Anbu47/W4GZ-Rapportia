@@ -1,6 +1,7 @@
 /* Rapportia art: toàn bộ hình ảnh vẽ bằng SVG, không cần tải ảnh ngoài.
  * RapportiaArt.scene(loc, time, weather)   -> SVG bối cảnh 1200×600
  * RapportiaArt.portrait(look, expr)        -> SVG nhân vật 300×420 (expr: neutral|soft|happy|sad|surprised|thinking)
+ *   look.gender: m | f | n  (f: có hàng mi, môi hồng hơn; m: lông mày đậm hơn; n: trung tính)
  * RapportiaArt.item(id)                    -> SVG biểu tượng vật phẩm 64×64
  */
 (function (root) {
@@ -195,7 +196,9 @@
   // ---------- Chân dung nhân vật ----------
   // look = { skin, hair, hairStyle: short|bob|long|ponytail|curly, outfit, outfit2, glasses, accent }
   function portrait(look, expr = "neutral") {
-    const L = { skin: "#f0c9a8", hair: "#3b2d29", hairStyle: "short", outfit: "#b66d5a", outfit2: "#f4e4dd", ...look };
+    const L = { skin: "#f0c9a8", hair: "#3b2d29", hairStyle: "short", outfit: "#b66d5a", outfit2: "#f4e4dd", gender: "n", ...look };
+    const browW = L.gender === "m" ? 7.5 : L.gender === "f" ? 5 : 6;
+    const lip = L.gender === "f" ? "#a8483f" : "#7a3f34";
     const shade = "#00000014";
     let back = "", front = "";
     switch (L.hairStyle) {
@@ -236,9 +239,10 @@
       ${E.blush ? `<ellipse cx="110" cy="196" rx="15" ry="8" fill="#e58f86" opacity="${E.blush}"/><ellipse cx="190" cy="196" rx="15" ry="8" fill="#e58f86" opacity="${E.blush}"/>` : ""}
       <g fill="#2b2422">${E.eyes}</g>
       ${expr === "neutral" || expr === "soft" || expr === "surprised" ? `<circle cx="127" cy="160" r="2.6" fill="#fff"/><circle cx="179" cy="160" r="2.6" fill="#fff"/>` : ""}
-      <path d="${E.brows}" stroke="${L.hair}" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="${E.brows}" stroke="${L.hair}" stroke-width="${browW}" fill="none" stroke-linecap="round"/>
+      ${L.gender === "f" && expr !== "happy" ? `<path d="M117 159 l-7 -3 M118 155 l-5 -5 M183 159 l7 -3 M182 155 l5 -5" stroke="#2b2422" stroke-width="2.5" stroke-linecap="round"/>` : ""}
       <path d="M150 176 q-4 14 0 20" stroke="#00000022" stroke-width="3" fill="none" stroke-linecap="round"/>
-      ${E.mouth}
+      ${E.mouth.replace(/#7a3f34/g, lip)}
       ${E.tear ? `<path d="M180 178 q-5 12 0 18 q5 -6 0 -18" fill="#9cc7e8"/>` : ""}
       ${front}${glasses}
     </svg>`;

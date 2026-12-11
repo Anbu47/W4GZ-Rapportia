@@ -68,6 +68,8 @@ for c in chars["characters"]:
     chk = [("voice", VOICE_IDS), ("wound", WOUND_IDS), ("attachment", ATT), ("defense", DEF), ("need", NEED), ("love", LOVE)]
     for k, pool in chk:
         if c[k] not in pool: errors.append(f"{c['id']}: {k} lạ {c[k]}")
+    if c.get("gender") not in ("m", "f", "n"): errors.append(f"{c['id']}: gender phải là m, f hoặc n")
+    if set(c.get("looks", {})) != {"m", "f", "n"}: errors.append(f"{c['id']}: looks cần đủ m, f, n")
     for v in c["values"]:
         if v not in VAL: errors.append(f"{c['id']}: giá trị lạ {v}")
     for h in c["hobbies"] + c["disliked_hobbies"]:

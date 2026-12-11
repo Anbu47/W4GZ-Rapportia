@@ -126,6 +126,9 @@
           <div><label>Tên nhân vật</label><input type="text" id="cName" value="Minh"></div>
           <div><label>Tên người chơi</label><input type="text" id="pName" value="An"></div>
         </div>
+        <label>Giới tính nhân vật</label>
+        <select id="cGender"><option value="n">Phi nhị nguyên</option><option value="f">Nữ</option><option value="m">Nam</option></select>
+        <div class="hint">Lời thoại không gắn với giới tính; lựa chọn này chỉ đổi chân dung ở trang chơi.</div>
         <label>Khẩu khí <span id="voiceSug"></span></label><select id="cVoice"></select>
         <div class="hint" id="voiceDesc"></div>
         <div style="margin-top:12px"><button id="randomize" class="primary">🎲 Tạo ngẫu nhiên một người hợp lý</button></div>
@@ -240,7 +243,7 @@
 
   const PS = data.psyche;
   const ch = {
-    name: "Minh", voice: "V_PRICKLY",
+    name: "Minh", gender: "n", voice: "V_PRICKLY",
     big5: { O: 2, C: 5, E: 2, A: 2, N: 4 },
     attachment: "ATT_ANXIOUS", wound: "CW_PERFECTION", defense: "D_OVERWORK",
     need: "NEED_COMPETENCE", values: ["VAL_ACHIEVE", "VAL_FAMILY"],
@@ -350,7 +353,7 @@
     CW_PERFECTION: ["NEED_COMPETENCE"], CW_ABANDONMENT: ["NEED_RELATEDNESS"], CW_INVISIBLE: ["NEED_RELATEDNESS", "NEED_COMPETENCE"],
     CW_GRIEF: ["NEED_RELATEDNESS", "NEED_AUTONOMY"], CW_BROKEN_TRUST: ["NEED_AUTONOMY", "NEED_RELATEDNESS"],
   };
-  const NAMES = ["Minh", "Linh", "Khoa", "Vy", "Nam", "Thư", "Quân", "Hà", "Tú", "Ngân", "Phong", "My"];
+  const NAMES = ["An", "Minh", "Khánh", "Thanh", "Tú", "Bảo", "Phương", "Hà", "Lam", "Nhật", "Nguyên", "Gia"]; // tên trung tính
   function randomize() {
     const w = R(data.wounds.core_wounds);
     ch.wound = w.id; ch.defense = R(w.suggested_defenses);
@@ -376,6 +379,7 @@
     const bad = C.items.filter((i) => !i.hobbies.some((h) => ch.hobbies.includes(h)));
     ch.loved_items = [R(fits).id]; ch.hated_items = [R(bad).id];
     ch.name = R(NAMES); $("cName").value = ch.name;
+    ch.gender = R(["n", "f", "m"]); $("cGender").value = ch.gender;
     ch.voice = suggestVoice(b); $("cVoice").value = ch.voice;
     $("cWound").value = ch.wound; $("cChrono").value = ch.chronotype; $("cReward").value = ch.reward; $("cPlace").value = ch.comfort_place;
     drawBig5(); drawCards(); drawChips(); refresh();
@@ -411,6 +415,7 @@
 
   function syncForm() {
     ch.name = $("cName").value || "Nhân vật";
+    ch.gender = $("cGender").value;
     ch.voice = $("cVoice").value;
     if (ch.wound !== $("cWound").value) { ch.wound = $("cWound").value; drawCards(); }
     ch.chronotype = $("cChrono").value; ch.reward = $("cReward").value; ch.comfort_place = $("cPlace").value;
@@ -431,7 +436,7 @@
     drawProfile();
   }
   ["cName", "pName"].forEach((id) => $(id).addEventListener("input", refresh));
-  ["cVoice", "cWound", "cChrono", "cReward", "cPlace", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
+  ["cGender", "cVoice", "cWound", "cChrono", "cReward", "cPlace", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));
   $("reset").onclick = () => { st = freshState(); syncForm(); $("chat").innerHTML = ""; activeScene = null; drawTalk(); say("sys", "Bắt đầu lại. Thử bấm 👋 Chào nhé."); refresh(); };
 
   // ---------- chat ----------

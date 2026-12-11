@@ -39,15 +39,19 @@
   .namebox label { font-size: 13px; color: var(--muted); }
   .namebox input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 220px; }
   .roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .pick { text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 20px; overflow: hidden; cursor: pointer; padding: 0; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; }
-  .pick:hover, .pick:focus-visible { transform: translateY(-3px); border-color: var(--rose); outline: none; }
+  .pick { border: 1px solid var(--line); background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, border-color .2s; display: flex; flex-direction: column; }
+  .pick:hover, .pick:focus-within { transform: translateY(-3px); border-color: var(--rose); }
   .pick .bg { position: relative; height: 230px; overflow: hidden; }
   .pick .bg > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
   .pick .por { position: absolute; left: 50%; bottom: -6px; width: 170px; transform: translateX(-50%); }
-  .pick .info { padding: 14px 16px 18px; }
+  .pick .info { padding: 14px 16px 18px; display: flex; flex-direction: column; flex: 1; }
   .pick .nm { font: 500 24px Georgia, serif; }
   .pick .tg { color: var(--muted); font-size: 13.5px; margin: 2px 0 10px; min-height: 42px; }
-  .pick .go { display: inline-block; font-size: 13px; color: var(--rose); font-weight: 700; }
+  .seg { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #f1ebe3; margin: 0 0 12px; }
+  .seg button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 8px 4px; font-size: 12.5px; color: #6d6460; cursor: pointer; min-height: 36px; }
+  .seg button.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .seg-label { font-size: 11px; color: var(--muted); margin: 0 0 5px; }
+  .pick .go { margin-top: auto; border: 0; background: var(--rose); color: #fff; border-radius: 12px; padding: 11px 14px; font-weight: 700; cursor: pointer; min-height: 44px; text-align: left; }
   @media (max-width: 960px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .roster { grid-template-columns: 1fr; } .pick .bg { height: 200px; } }
 </style>
@@ -237,12 +241,29 @@
   const bondOf = (n) => BOND.reduce((k, b, i) => (n >= b.min ? i : k), 0);
 
   // ---------- Màn chọn nhân vật ----------
-  $("roster").innerHTML = data.characters.characters.map((c) => `
-    <button class="pick" data-id="${c.id}">
-      <div class="bg">${A.scene(c.comfort_place, c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon", "sunny")}<div class="por">${A.portrait(c.look, "soft")}</div></div>
-      <div class="info"><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div><span class="go">Gặp ${esc(c.name)} →</span></div>
-    </button>`).join("");
-  $("roster").onclick = (e) => { const b = e.target.closest(".pick"); if (b) start(b.dataset.id); };
+  // Giới tính nhân vật do người chơi chọn: chỉ đổi chân dung, lời thoại vốn không gắn với giới tính.
+  const GENDERS = [["m", "Nam"], ["f", "Nữ"], ["n", "Phi nhị nguyên"]];
+  const chosen = Object.fromEntries(data.characters.characters.map((c) => [c.id, c.gender || "n"]));
+  const lookOf = (c, g) => ({ ...c.look, ...((c.looks || {})[g] || {}), gender: g });
+  const roster = data.characters.characters;
+  $("roster").innerHTML = roster.map((c) => `
+    <div class="pick" data-id="${c.id}">
+      <div class="bg">${A.scene(c.comfort_place, c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon", "sunny")}<div class="por" id="por_${c.id}">${A.portrait(lookOf(c, chosen[c.id]), "soft")}</div></div>
+      <div class="info"><div class="nm">${esc(c.name)}</div><div class="tg">${esc(c.tagline)}</div>
+        <p class="seg-label">Giới tính của ${esc(c.name)}</p>
+        <div class="seg" role="radiogroup" aria-label="Giới tính của ${esc(c.name)}">${GENDERS.map(([g, t]) => `<button role="radio" aria-checked="${g === chosen[c.id]}" class="${g === chosen[c.id] ? "on" : ""}" data-g="${g}">${t}</button>`).join("")}</div>
+        <button class="go" data-start="${c.id}">Gặp ${esc(c.name)} →</button></div>
+    </div>`).join("");
+  $("roster").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const card = b.closest(".pick"), cid = card.dataset.id;
+    if (b.dataset.start) return start(cid);
+    if (b.dataset.g) {
+      chosen[cid] = b.dataset.g;
+      card.querySelectorAll(".seg button").forEach((x) => { const on = x.dataset.g === b.dataset.g; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+      $("por_" + cid).innerHTML = A.portrait(lookOf(roster.find((x) => x.id === cid), b.dataset.g), "soft");
+    }
+  };
   $("toSelect").onclick = () => { $("game").hidden = true; $("select").hidden = false; $("toSelect").hidden = true; window.scrollTo(0, 0); };
 
   // ---------- Vẽ sân khấu ----------
@@ -398,6 +419,7 @@
   function start(cid) {
     const c = data.characters.characters.find((x) => x.id === cid);
     pc = JSON.parse(JSON.stringify(c));
+    pc.gender = chosen[cid]; pc.look = lookOf(c, pc.gender);
     ps = { player: ($("pname").value || "Bạn").trim(), intimacy: 10, weather: "rain", time: "night", location: pc.comfort_place, day: 0, done: {}, chain: {}, seen: {}, log: [], acts: 0 };
     lastBond = 0;
     $("select").hidden = true; $("game").hidden = false; $("toSelect").hidden = false;
