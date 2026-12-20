@@ -19,6 +19,7 @@ def inline(src, out):
     html = (ROOT / src).read_text(encoding="utf-8")
     html = html.replace('<script src="engine.js"></script>',
                         f"<script>window.RAPPORTIA_DATA = {blob};</script>\n<script>\n{(ROOT / 'engine.js').read_text(encoding='utf-8')}\n</script>")
+    html = html.replace('<script src="impact.js"></script>', f"<script>\n{(ROOT / 'impact.js').read_text(encoding='utf-8')}\n</script>")
     html = html.replace('<script src="art.js"></script>', f"<script>\n{(ROOT / 'art.js').read_text(encoding='utf-8')}\n</script>")
     html = html.replace('href="play.html"', 'href="rapportia-play.html"').replace('href="editor.html"', 'href="rapportia-editor.html"')
     o = ROOT / "dist" / out

@@ -129,8 +129,9 @@
         <label>Giới tính nhân vật</label>
         <select id="cGender"><option value="n">Phi nhị nguyên</option><option value="f">Nữ</option><option value="m">Nam</option></select>
         <div class="hint">Lời thoại không gắn với giới tính; lựa chọn này chỉ đổi chân dung ở trang chơi.</div>
-        <label>Khẩu khí <span id="voiceSug"></span></label><select id="cVoice"></select>
+        <label>Khẩu khí (cách nhân vật nói chuyện) <span id="voiceSug"></span></label><select id="cVoice"></select>
         <div class="hint" id="voiceDesc"></div>
+        <div id="imp0"></div>
         <div style="margin-top:12px"><button id="randomize" class="primary">🎲 Tạo ngẫu nhiên một người hợp lý</button></div>
         <div class="hint">Các lựa chọn được bốc sao cho ăn khớp với nhau: vết xước kéo theo kiểu gắn bó, cơ chế phòng vệ và tính cách phù hợp.</div>
       </div>
@@ -139,12 +140,14 @@
         <p class="lead">Tính cách nền, theo mô hình Big Five. 3 là trung bình.</p>
         <div id="cBig5"></div>
         <div class="src">Tính cách quyết định tag (Hướng nội, Mộng mơ, Hậu đậu…) và cách nhân vật phản ứng với từng Tone.</div>
+        <div id="imp1"></div>
       </div>
 
       <div class="panel" data-p="2">
-        <p class="lead">Khi thân thiết với ai đó, họ thường cảm thấy thế nào?</p>
+        <p class="lead">Kiểu gắn bó trong mối quan hệ: khi thân thiết với ai đó, khi được lại gần hay bị xa cách, họ thường cảm thấy và phản ứng thế nào?</p>
         <div class="opts" id="cAttach"></div>
         <div class="src" id="srcAttach"></div>
+        <div id="imp2"></div>
       </div>
 
       <div class="panel" data-p="3">
@@ -154,6 +157,7 @@
         <label style="margin-top:12px">Khi vết xước bị chạm vào, họ tự vệ bằng cách…</label>
         <div class="opts" id="cDefense"></div>
         <div class="src">Cơ chế phòng vệ quyết định họ gặp biến thể nào của cảnh cao trào.</div>
+        <div id="imp3"></div>
       </div>
 
       <div class="panel" data-p="4">
@@ -163,6 +167,7 @@
         <label style="margin-top:12px">Giá trị sống đặt lên hàng đầu (chọn 2)</label>
         <div class="chips" id="cValues"></div>
         <div class="src" id="srcNeed"></div>
+        <div id="imp4"></div>
       </div>
 
       <div class="panel" data-p="5">
@@ -178,6 +183,7 @@
         <label>Thứ họ chán ghét (tối đa 1)</label><div class="chips" id="cDisHobby"></div>
         <label>Món đồ làm họ vui nhất (tối đa 2)</label><div class="chips" id="cLoved"></div>
         <label>Món đồ họ không chịu nổi (tối đa 1)</label><div class="chips" id="cHated"></div>
+        <div id="imp5"></div>
       </div>
 
       <div class="navrow"><button id="prevStep">← Trước</button><button id="nextStep">Tiếp →</button></div>
@@ -228,6 +234,7 @@
 
 
 <script src="engine.js"></script>
+<script src="impact.js"></script>
 <script>
 (async function () {
   const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json", psyche: "psyche.json" };
@@ -237,6 +244,7 @@
     for (const [k, f] of Object.entries(FILES)) data[k] = await (await fetch("data/" + f)).json();
   }
   const E = Rapportia.create(data);
+  const IMP = RapportiaImpact.create(E, data);
   const W = data.world, C = data.catalog;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -434,6 +442,9 @@
     $("woundBox").innerHTML = `<div>${esc(w.summary)}</div><div><em>Niềm tin sai lệch:</em> “${esc(w.lie)}”</div>
       <div><em>Nỗi sợ:</em> ${esc(w.fear)}</div><div><em>Điều chữa lành:</em> ${esc(w.heal)}</div>`;
     drawProfile();
+    // Khung "ảnh hưởng trong game" cho từng bước
+    const imp = [IMP.voice(ch, st.player), IMP.big5(ch), IMP.attachment(ch), IMP.wound(ch), IMP.motivation(ch), IMP.prefs(ch)];
+    imp.forEach((h, i) => { const el = $("imp" + i); if (el) el.innerHTML = h; });
   }
   ["cName", "pName"].forEach((id) => $(id).addEventListener("input", refresh));
   ["cGender", "cVoice", "cWound", "cChrono", "cReward", "cPlace", "sWeather", "sTime", "sLoc"].forEach((id) => $(id).addEventListener("input", refresh));

@@ -14,6 +14,8 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 
 - **`editor.html` · Biên tập nhân vật:** chỉnh nhân vật mẫu hoặc thêm nhân vật mới qua đủ 8 lớp (giới thiệu và chi tiết quan sát được, khẩu khí, Big Five, kiểu gắn bó trong mối quan hệ (chọn được nhiều kiểu), vết xước và cơ chế phòng vệ, động lực, yêu thương và sở thích, kiểu yêu và quan hệ đi được tới đâu, ngoại hình theo giới tính). Bên phải xem trước chân dung trong bối cảnh, tiểu sử, tag và điểm Tone; có cảnh báo khi thiếu thông tin. Bản nháp tự lưu trên trình duyệt. Bấm **Xuất characters.json**, sao chép rồi dán đè vào `data/characters.json`; **Nhập JSON** để mở lại một file đã có.
 
+Ở cả bàn thiết kế và trang biên tập, mỗi bước tạo nhân vật có khung **"Ảnh hưởng trong game"** (`impact.js`) tự cập nhật theo lựa chọn: khẩu khí đổi những câu thoại nào (kèm câu mẫu), xưng hô ra sao, điểm Tone cộng trừ bao nhiêu, gắn tag nào, mở Storylet nào, quà nào được thích hay ghét. Mọi con số đọc thẳng từ dữ liệu nên sửa dữ liệu là phần giải thích tự đổi.
+
 Toàn bộ hình ảnh nằm trong **`art.js`**, vẽ bằng SVG nên không cần tải ảnh ngoài: 8 bối cảnh đổi theo giờ (sáng, chiều, chạng vạng, đêm) và thời tiết (nắng, âm u, mưa có hạt rơi, gió lạnh), chân dung nhân vật với 5 kiểu tóc, phụ kiện và 6 biểu cảm (bình thường, mỉm cười, vui, buồn, ngạc nhiên, suy tư), và 18 biểu tượng vật phẩm. Khi có họa sĩ, có thể thay từng hàm vẽ bằng ảnh thật mà không phải sửa phần game.
 
 ## Nội dung MVP

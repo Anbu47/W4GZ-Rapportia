@@ -176,6 +176,7 @@
 
 <script src="engine.js"></script>
 <script src="art.js"></script>
+<script src="impact.js"></script>
 <script>
 {
 (async () => {
@@ -183,6 +184,7 @@
   let data = window.RAPPORTIA_DATA;
   if (!data) { data = {}; for (const [k, f] of Object.entries(FILES)) data[k] = await (await fetch("data/" + f)).json(); }
   const E = Rapportia.create(data), A = RapportiaArt;
+  const IMP = RapportiaImpact.create(E, data);
   const W = data.world, C = data.catalog, P = data.psyche;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -258,45 +260,54 @@
       </div>
 
       <div class="grp">Cách nói chuyện</div>
-      <div class="sec"><h3>1 · Khẩu khí</h3><p class="lead">Quyết định toàn bộ câu thoại và cách xưng hô.</p>
-        ${field("Khẩu khí", sel_("voice", OPT.voice), descOf(OPT.voice, "voice"))}</div>
+      <div class="sec"><h3>1 · Khẩu khí</h3><p class="lead">Khẩu khí là cách nhân vật nói chuyện: quyết định mọi câu nhân vật tự nói, cách xưng hô và điểm gốc khi người chơi trò chuyện. Khung dưới đây cho thấy cụ thể, kèm câu mẫu.</p>
+        ${field("Khẩu khí", sel_("voice", OPT.voice))}<div id="imp_voice"></div></div>
 
       <div class="grp">Tâm lý bên trong</div>
       <div class="sec"><h3>2 · Tính cách (Big Five)</h3><p class="lead">Thang 1–5, 3 là trung bình. Sinh ra tag tính cách và đổi điểm của từng Tone.</p>
         ${P.big_five.dims.map((d) => `<div class="b5"><div class="t"><span>${esc(d.label)}</span><output id="o_${d.id}">${c.big5[d.id]}</output></div>
           <input type="range" min="1" max="5" step="1" data-p="big5.${d.id}" data-num="1" value="${c.big5[d.id]}" aria-label="${esc(d.label)}">
-          <div class="ends"><span>${esc(d.low)}</span><span>${esc(d.high)}</span></div></div>`).join("")}</div>
+          <div class="ends"><span>${esc(d.low)}</span><span>${esc(d.high)}</span></div></div>`).join("")}<div id="imp_big5"></div></div>
       <div class="sec"><h3>3 · Kiểu gắn bó trong mối quan hệ</h3><p class="lead">Cách nhân vật gắn bó với người thân thiết nhất (người yêu, bạn thân): khi được lại gần, khi bị xa cách, họ cảm thấy và phản ứng thế nào. Có thể chọn nhiều kiểu, vì người ta thường mang nét của hơn một kiểu.</p>
         <div class="f"><span>Kiểu gắn bó trong mối quan hệ (chọn một hoặc nhiều)</span>${chips("attachment", OPT.attachment, 4)}</div>
-        <div class="box" id="attDesc">${attDesc()}</div></div>
+        <div class="box" id="attDesc">${attDesc()}</div><div id="imp_att"></div></div>
       <div class="sec"><h3>4 · Vết xước và cơ chế phòng vệ</h3><p class="lead">Mở chuỗi 4 cảnh và sổ tay "Điều … chưa kể".</p>
         ${field("Vết xước", sel_("wound", OPT.wound))}
         <div class="box"><span>${esc(w.summary)}</span><span><b>Niềm tin sai lệch:</b> “${esc(w.lie)}”</span><span><b>Nỗi sợ:</b> ${esc(w.fear)}</span><span><b>Điều chữa lành:</b> ${esc(w.heal)}</span></div>
         <div style="height:12px"></div>
-        ${field("Cơ chế phòng vệ", sel_("defense", OPT.defense), (w.suggested_defenses || []).length ? "Hay đi kèm vết xước này: " + w.suggested_defenses.map((d) => byId(OPT.defense, d).label).join(", ") : "")}</div>
+        ${field("Cơ chế phòng vệ", sel_("defense", OPT.defense), (w.suggested_defenses || []).length ? "Hay đi kèm vết xước này: " + w.suggested_defenses.map((d) => byId(OPT.defense, d).label).join(", ") : "")}<div id="imp_wound"></div></div>
       <div class="sec"><h3>5 · Động lực nội tại</h3><p class="lead">Nhu cầu đang thiếu nhất và hai giá trị sống đặt lên hàng đầu.</p>
         ${field("Nhu cầu đang thiếu nhất", sel_("need", OPT.need), descOf(OPT.need, "need"))}
-        <div class="f"><span>Giá trị sống (chọn 2)</span>${chips("values", P.values.options, 2)}</div></div>
+        <div class="f"><span>Giá trị sống (chọn 2)</span>${chips("values", P.values.options, 2)}</div><div id="imp_mot"></div></div>
       <div class="sec"><h3>6 · Yêu thương và sở thích</h3><p class="lead">Cách nhân vật cảm nhận sự quan tâm, và điều làm họ dễ chịu.</p>
         ${field("Ngôn ngữ yêu thương", sel_("love", OPT.love), descOf(OPT.love, "love"))}
         <div class="row3">${field("Nhịp sinh học", sel_("chronotype", OPT.chronotype))}${field("Nơi thấy bình yên", sel_("comfort_place", OPT.place))}${field("Cách tự thưởng", sel_("reward", OPT.reward))}</div>
         <div class="f"><span>Sở thích (tối đa 3)</span>${chips("hobbies", C.hobbies, 3)}</div>
         <div class="f"><span>Thứ họ chán ghét (tối đa 1)</span>${chips("disliked_hobbies", C.hobbies, 1, { bad: true })}</div>
         <div class="f"><span>Món đồ làm họ vui nhất (tối đa 2)</span>${chips("loved_items", C.items, 2, { icon: true })}</div>
-        <div class="f"><span>Món đồ họ không chịu nổi (tối đa 1)</span>${chips("hated_items", C.items, 1, { icon: true, bad: true })}</div></div>
+        <div class="f"><span>Món đồ họ không chịu nổi (tối đa 1)</span>${chips("hated_items", C.items, 1, { icon: true, bad: true })}</div><div id="imp_prefs"></div></div>
 
       <div class="grp">Quan hệ với người chơi</div>
       <div class="sec"><h3>7 · Kiểu yêu</h3><p class="lead">Theo sáu kiểu yêu của John Alan Lee. Quyết định quan hệ đi được tới đâu.</p>
-        <div class="row2">${field("Kiểu yêu", sel_("love_style", OPT.love_style), descOf(OPT.love_style, "love_style"))}${field("Quan hệ đi được tới", sel_("bond_limit", OPT.bond_limit), descOf(OPT.bond_limit, "bond_limit"))}</div></div>
+        <div class="row2">${field("Kiểu yêu", sel_("love_style", OPT.love_style), descOf(OPT.love_style, "love_style"))}${field("Quan hệ đi được tới", sel_("bond_limit", OPT.bond_limit), descOf(OPT.bond_limit, "bond_limit"))}</div><div id="imp_ls"></div></div>
       <div class="sec"><h3>8 · Ngoại hình theo giới tính</h3><p class="lead">Màu da, màu tóc, trang phục và phụ kiện dùng chung; kiểu tóc riêng cho từng giới tính người chơi chọn.</p>
         <div class="colors">${[["look.skin", "Màu da"], ["look.hair", "Màu tóc"], ["look.outfit", "Màu áo"], ["look.outfit2", "Màu cổ áo"]].map(([p, l]) => `<label>${l}<input type="color" data-p="${p}" value="${esc(get(c, p) || "#cccccc")}"></label>`).join("")}</div>
         <div class="row2" style="margin-top:12px">${field("Phụ kiện", sel_("look.accent", OPT.accent))}<label class="check"><input type="checkbox" data-p="look.glasses" data-bool="1" ${c.look.glasses ? "checked" : ""}>Đeo kính</label></div>
         <div class="gtab">${OPT.gender.map((g) => `<div class="gcol"><span class="mini" id="mini_${g.id}">${A.portrait(lookOf(c, g.id), "soft")}</span><b>${g.label}</b>${sel_(`looks.${g.id}.hairStyle`, OPT.hair)}</div>`).join("")}</div>
-        <div style="height:12px"></div>${field("Giới tính mặc định", sel_("gender", OPT.gender), "Dùng khi người chơi chưa chọn.")}</div>`;
+        <div style="height:12px"></div>${field("Giới tính mặc định", sel_("gender", OPT.gender), "Dùng khi người chơi chưa chọn.")}<div id="imp_look"></div></div>`;
+  }
+
+  // ---------- khung "ảnh hưởng trong game" ----------
+  function renderImpact() {
+    const c = cur(), put = (id, f) => { const el = $(id); if (el) { try { el.innerHTML = f(); } catch (e) { el.innerHTML = ""; } } };
+    put("imp_voice", () => IMP.voice(c, "Bạn")); put("imp_big5", () => IMP.big5(c)); put("imp_att", () => IMP.attachment(c));
+    put("imp_wound", () => IMP.wound(c)); put("imp_mot", () => IMP.motivation(c)); put("imp_prefs", () => IMP.prefs(c));
+    put("imp_ls", () => IMP.loveStyle(c)); put("imp_look", () => IMP.look(c));
   }
 
   // ---------- xem trước ----------
   function renderPreview() {
+    renderImpact();
     const c = cur(), g = pvG || c.gender || "n";
     $("pvBg").innerHTML = A.scene(c.comfort_place, timeOf(c), "sunny");
     $("pvActor").innerHTML = A.portrait(lookOf(c, g), pvE);
