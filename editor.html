@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rapportia · Biên tập nhân vật</title>
-<meta name="claude:search" content="Trang biên tập nhân vật cho trò chơi kể chuyện Rapportia: chọn hoặc thêm nhân vật, chỉnh 8 lớp (khẩu khí, Big Five, kiểu gắn bó, vết xước và cơ chế phòng vệ, động lực, yêu thương và sở thích, kiểu yêu, ngoại hình theo giới tính), xem trước chân dung trong bối cảnh và hồ sơ tâm lý, rồi xuất file characters.json. Giống một trình chỉnh sửa nhân vật của game nhập vai.">
+<meta name="claude:search" content="Trang biên tập nhân vật cho trò chơi kể chuyện Rapportia: chọn hoặc thêm nhân vật, chỉnh 8 lớp (khẩu khí, Big Five, kiểu gắn bó trong mối quan hệ (chọn nhiều), vết xước và cơ chế phòng vệ, động lực, yêu thương và sở thích, kiểu yêu, ngoại hình theo giới tính), xem trước chân dung trong bối cảnh và hồ sơ tâm lý, rồi xuất file characters.json. Giống một trình chỉnh sửa nhân vật của game nhập vai.">
 <style>
   /* VOICE: bàn làm việc của người viết truyện, ấm và gọn
      IDEA: một cuốn hồ sơ nhân vật có ảnh chân dung kẹp bên cạnh
@@ -196,6 +196,8 @@
   let chars = ORIGINAL;
   try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.characters) && s.characters.length) chars = s.characters; } catch (e) {}
   chars = clone(chars);
+  const norm = (c) => ({ ...c, attachment: [].concat(c.attachment || []) });
+  chars = chars.map(norm);
   let sel = 0, pvG = null, pvE = "soft";
   const cur = () => chars[sel];
   let saveTimer = null;
@@ -238,6 +240,11 @@
     const on = (get(cur(), path) || []).includes(o.id);
     return `<button type="button" class="chip ${opts.bad ? "bad" : ""} ${on ? "on" : ""}" data-id="${o.id}" aria-pressed="${on}">${opts.icon ? A.item(o.id) : ""}${esc(cap(o.label || o.name))}</button>`;
   }).join("")}</div>`;
+  const attDesc = () => {
+    const sel = [].concat(cur().attachment || []);
+    return sel.length ? sel.map((id) => { const o = byId(OPT.attachment, id); return `<span><b>${esc(o.label)}:</b> ${esc(o.desc)}</span>`; }).join("")
+      : `<span>Chưa chọn kiểu gắn bó nào.</span>`;
+  };
   const descOf = (list, path) => esc(byId(list, get(cur(), path)).desc || "");
 
   function renderForm() {
@@ -259,8 +266,9 @@
         ${P.big_five.dims.map((d) => `<div class="b5"><div class="t"><span>${esc(d.label)}</span><output id="o_${d.id}">${c.big5[d.id]}</output></div>
           <input type="range" min="1" max="5" step="1" data-p="big5.${d.id}" data-num="1" value="${c.big5[d.id]}" aria-label="${esc(d.label)}">
           <div class="ends"><span>${esc(d.low)}</span><span>${esc(d.high)}</span></div></div>`).join("")}</div>
-      <div class="sec"><h3>3 · Kiểu gắn bó</h3><p class="lead">Khi thân thiết với ai đó, nhân vật thường cảm thấy thế nào.</p>
-        ${field("Kiểu gắn bó", sel_("attachment", OPT.attachment), descOf(OPT.attachment, "attachment"))}</div>
+      <div class="sec"><h3>3 · Kiểu gắn bó trong mối quan hệ</h3><p class="lead">Cách nhân vật gắn bó với người thân thiết nhất (người yêu, bạn thân): khi được lại gần, khi bị xa cách, họ cảm thấy và phản ứng thế nào. Có thể chọn nhiều kiểu, vì người ta thường mang nét của hơn một kiểu.</p>
+        <div class="f"><span>Kiểu gắn bó trong mối quan hệ (chọn một hoặc nhiều)</span>${chips("attachment", OPT.attachment, 4)}</div>
+        <div class="box" id="attDesc">${attDesc()}</div></div>
       <div class="sec"><h3>4 · Vết xước và cơ chế phòng vệ</h3><p class="lead">Mở chuỗi 4 cảnh và sổ tay "Điều … chưa kể".</p>
         ${field("Vết xước", sel_("wound", OPT.wound))}
         <div class="box"><span>${esc(w.summary)}</span><span><b>Niềm tin sai lệch:</b> “${esc(w.lie)}”</span><span><b>Nỗi sợ:</b> ${esc(w.fear)}</span><span><b>Điều chữa lành:</b> ${esc(w.heal)}</span></div>
@@ -314,6 +322,7 @@
     if ((c.observe || []).filter(Boolean).length < 3) w.push("Nên có đủ 3 chi tiết quan sát được.");
     if ((c.values || []).length !== 2) w.push("Cần chọn đúng 2 giá trị sống.");
     if (!(c.hobbies || []).length) w.push("Chưa có sở thích nào.");
+    if (![].concat(c.attachment || []).length) w.push("Chưa chọn kiểu gắn bó trong mối quan hệ.");
     if ((c.hobbies || []).some((h) => (c.disliked_hobbies || []).includes(h))) w.push("Một sở thích vừa được thích vừa bị ghét.");
     if ((c.loved_items || []).some((i) => (c.hated_items || []).includes(i))) w.push("Một món đồ vừa được thích vừa bị ghét.");
     $("pvWarn").innerHTML = w.length ? w.map((x) => `<div>${esc(x)}</div>`).join("") : `<div class="ok">Nhân vật đã đủ thông tin để đưa vào game.</div>`;
@@ -334,7 +343,7 @@
     if (p === "look.accent" && !v) { delete cur().look.accent; } else set(cur(), p, v);
     if (p.startsWith("big5.")) $("o_" + p.slice(5)).textContent = v;
     if (p.startsWith("observe.")) cur().observe = [0, 1, 2].map((i) => (cur().observe || [])[i] || "");
-    const structural = ["wound", "voice", "attachment", "need", "love", "love_style", "bond_limit"].includes(p);
+    const structural = ["wound", "voice", "need", "love", "love_style", "bond_limit"].includes(p);
     if (structural) { renderForm(); }
     if (p.startsWith("look") || p === "gender") refreshMinis();
     renderPreview(); if (["name", "bond_limit", "gender"].includes(p) || p.startsWith("look")) renderList();
@@ -347,6 +356,7 @@
     if (arr.includes(id)) arr.splice(arr.indexOf(id), 1); else { arr.push(id); if (arr.length > max) arr.shift(); }
     set(cur(), path, arr);
     box.querySelectorAll(".chip").forEach((x) => { const on = arr.includes(x.dataset.id); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    if (path === "attachment") $("attDesc").innerHTML = attDesc();
     renderPreview(); save();
   });
   $("list").onclick = (e) => { const b = e.target.closest(".who"); if (!b) return; sel = +b.dataset.i; pvG = null; renderAll(); };
@@ -358,7 +368,7 @@
   function uniqueId(base) { let id = base, k = 2; while (chars.some((c) => c.id === id)) id = `${base}_${k++}`; return id; }
   $("add").onclick = () => {
     const blank = clone(ORIGINAL[0]);
-    Object.assign(blank, { id: uniqueId("C_MOI"), name: "", tagline: "", observe: ["", "", ""], values: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [],
+    Object.assign(blank, { id: uniqueId("C_MOI"), name: "", tagline: "", observe: ["", "", ""], values: [], attachment: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [],
       big5: { O: 3, C: 3, E: 3, A: 3, N: 3 }, gender: "n" });
     chars.push(blank); sel = chars.length - 1; pvG = null; renderAll(); save();
     const n = document.querySelector('[data-p="name"]'); if (n) n.focus();
@@ -396,7 +406,7 @@
       if (!Array.isArray(list) || !list.length) throw new Error("Không thấy danh sách characters.");
       const need = ["id", "name", "voice", "big5", "wound", "look"];
       list.forEach((c, i) => need.forEach((k) => { if (c[k] == null) throw new Error(`Nhân vật thứ ${i + 1} thiếu trường ${k}.`); }));
-      chars = list.map((c) => ({ looks: { m: {}, f: {}, n: {} }, observe: [], values: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [], ...c }));
+      chars = list.map(norm).map((c) => ({ looks: { m: {}, f: {}, n: {} }, observe: [], values: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [], ...c }));
       sel = 0; pvG = null; renderAll(); save(); $("dlgImport").close();
     } catch (err) { $("importMsg").textContent = "Không nhập được: " + err.message; $("importMsg").className = "msg err"; }
   };

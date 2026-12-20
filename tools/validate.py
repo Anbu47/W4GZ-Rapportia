@@ -65,7 +65,11 @@ for t in TONES:
 VOICE_IDS = {v["id"] for v in voices["voices"]}
 WOUND_IDS = {w["id"] for w in wounds["core_wounds"]}
 for c in chars["characters"]:
-    chk = [("voice", VOICE_IDS), ("wound", WOUND_IDS), ("attachment", ATT), ("defense", DEF), ("need", NEED), ("love", LOVE)]
+    chk = [("voice", VOICE_IDS), ("wound", WOUND_IDS), ("defense", DEF), ("need", NEED), ("love", LOVE)]
+    att = c["attachment"] if isinstance(c["attachment"], list) else [c["attachment"]]
+    if not att: errors.append(f"{c['id']}: cần ít nhất một kiểu gắn bó")
+    for a in att:
+        if a not in ATT: errors.append(f"{c['id']}: kiểu gắn bó lạ {a}")
     for k, pool in chk:
         if c[k] not in pool: errors.append(f"{c['id']}: {k} lạ {c[k]}")
     if c.get("gender") not in ("m", "f", "n"): errors.append(f"{c['id']}: gender phải là m, f hoặc n")

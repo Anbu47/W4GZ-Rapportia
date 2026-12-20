@@ -4,7 +4,7 @@
  * character = {
  *   name, voice,                                   // cách nói chuyện
  *   big5: { O, C, E, A, N },                       // tính cách, thang 1–5
- *   attachment, wound, defense,                    // gắn bó, vết xước, cơ chế phòng vệ
+ *   attachment, wound, defense,                    // kiểu gắn bó trong mối quan hệ (một id hoặc danh sách nhiều id), vết xước, cơ chế phòng vệ
  *   need, values[],                                // động lực nội tại: nhu cầu đang thiếu (SDT) + giá trị sống
  *   love, chronotype, reward, comfort_place,       // cách cảm nhận yêu thương, nhịp sinh học, cách tự thưởng, nơi bình yên
  *   hobbies[], disliked_hobbies[], loved_items[], hated_items[]
@@ -31,6 +31,8 @@
       reward: byId(psyche.rewards.options),
     };
     const TONES = world.tones.map((t) => t.id);
+    // Kiểu gắn bó có thể là một id hoặc nhiều id (người ta thường mang nét của hơn một kiểu).
+    const atts = (ch) => [].concat(ch.attachment || []).map((id) => P.attachment[id]).filter(Boolean);
     const big5Level = (n) => (n <= 2 ? "low" : n >= 4 ? "high" : "mid");
 
     // Hồ sơ tâm lý -> hiệu ứng cơ học: tag, điểm Tone theo mức thân mật, các khoản thưởng.
@@ -62,7 +64,8 @@
           apply(`Big Five: ${psyche.big_five.dims.find((x) => x.id === dim).label} ${b5[dim]}`, eff);
         }
       }
-      for (const key of ["attachment", "defense", "need", "love", "chronotype", "reward"]) {
+      for (const a of atts(ch)) apply(`Gắn bó: ${a.label}`, a);
+      for (const key of ["defense", "need", "love", "chronotype", "reward"]) {
         const o = P[key][ch[key]];
         if (o) apply(o.label, o);
       }
@@ -79,14 +82,14 @@
       const n = ch.name || "Nhân vật";
       const b5 = ch.big5 || {};
       const dims = Object.fromEntries(psyche.big_five.dims.map((d) => [d.id, d.phrase[big5Level(b5[d.id] || 3)]]));
-      const w = WOUNDS[ch.wound], a = P.attachment[ch.attachment], d = P.defense[ch.defense];
+      const w = WOUNDS[ch.wound], as = atts(ch), d = P.defense[ch.defense];
       const need = P.need[ch.need], love = P.love[ch.love], chr = P.chronotype[ch.chronotype], rw = P.reward[ch.reward];
       const vals = (ch.values || []).map((v) => P.values[v].phrase);
       const place = ch.comfort_place ? world.locations.find((l) => l.id === ch.comfort_place).label.toLowerCase() : null;
       const hob = ch.hobbies.map((h) => HOBBIES[h].name);
       const parts = [
         `${n} là người ${dims.E}, ${dims.O}. Trong công việc, ${n} ${dims.C}; với người khác thì ${dims.A}. Về cảm xúc, ${n} ${dims.N}.`,
-        a ? `Trong các mối quan hệ, ${n} có kiểu ${a.phrase}.` : "",
+        as.length === 1 ? `Trong các mối quan hệ, ${n} có kiểu ${as[0].phrase}.` : as.length > 1 ? `Trong các mối quan hệ, ${n} mang nét của nhiều kiểu gắn bó: ${as.map((a) => a.phrase).join("; ")}.` : "",
         w ? `Sâu bên trong, ${n} tin rằng: “${w.lie}” Nỗi sợ lớn nhất là ${w.fear.charAt(0).toLowerCase() + w.fear.slice(1, -1)}.` : "",
         d ? `Khi vết xước ấy bị chạm vào, ${n} thường ${d.phrase}.` : "",
         need ? `Điều ${n} đang khao khát nhất là ${need.phrase}.` : "",
@@ -104,9 +107,9 @@
       const n = ch.name || "Nhân vật";
       const b5 = ch.big5 || {};
       const ph = (id) => psyche.big_five.dims.find((d) => d.id === id).phrase[big5Level(b5[id] || 3)];
-      const d = P.defense[ch.defense], a = P.attachment[ch.attachment];
+      const d = P.defense[ch.defense], as = atts(ch);
       const first = `${n} ${ph("E")}, ${ph("A")}.`;
-      const second = [d ? `khi gặp chuyện khó, ${n} thường ${d.phrase}` : "", a ? a.bio.replace(/\{name\}/g, n) : ""].filter(Boolean).join("; ");
+      const second = [d ? `khi gặp chuyện khó, ${n} thường ${d.phrase}` : "", ...as.map((a) => a.bio.replace(/\{name\}/g, n))].filter(Boolean).join("; ");
       return [first, second ? second.charAt(0).toUpperCase() + second.slice(1) + "." : ""].filter(Boolean).join(" ");
     }
 
@@ -227,7 +230,7 @@
       const dimLabel = (d) => psyche.big_five.dims.find((x) => x.id === d).label;
       for (const [d, v] of Object.entries(r.big5_min || {})) out.push({ label: `${dimLabel(d)} ≥ ${v}`, ok: (b5[d] || 3) >= v });
       for (const [d, v] of Object.entries(r.big5_max || {})) out.push({ label: `${dimLabel(d)} ≤ ${v}`, ok: (b5[d] || 3) <= v });
-      if (r.attachment_any) out.push({ label: `Gắn bó: ${names(r.attachment_any, P.attachment)}`, ok: r.attachment_any.includes(ch.attachment) });
+      if (r.attachment_any) out.push({ label: `Gắn bó: ${names(r.attachment_any, P.attachment)}`, ok: [].concat(ch.attachment || []).some((a) => r.attachment_any.includes(a)) });
       if (r.defense_any) out.push({ label: `Phòng vệ: ${names(r.defense_any, P.defense)}`, ok: r.defense_any.includes(ch.defense) });
       if (r.need_any) out.push({ label: `Nhu cầu: ${names(r.need_any, P.need)}`, ok: r.need_any.includes(ch.need) });
       if (r.values_any) out.push({ label: `Giá trị: ${names(r.values_any, P.values)}`, ok: r.values_any.some((v) => (ch.values || []).includes(v)) });

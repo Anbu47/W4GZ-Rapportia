@@ -1,5 +1,5 @@
 {
-  "_note": "Nhân vật mẫu cho trang chơi (play.html). Tên đều trung tính; người chơi chọn giới tính cho nhân vật ở màn chọn (m = nam, f = nữ, n = phi nhị nguyên; mặc định trong gender). Lời thoại không gắn với giới tính (nhân vật xưng tớ/tôi/mình và được gọi bằng tên), nên giới tính chỉ đổi chân dung: look là phần chung (da, màu áo, kính, phụ kiện), looks.m/f/n là phần riêng theo giới tính (kiểu tóc…). Màn chọn có hai bước: bước 1 người chơi chọn theo những gì quan sát được (tagline, observe, nơi hay gặp, giờ hay xuất hiện, sở thích; chân dung chỉ là bóng dáng), bước 2 mới chọn giới tính và xem chân dung. observe chỉ gồm chi tiết nhìn thấy được, không lộ vết xước. hairStyle: short | bob | long | ponytail | curly; accent: headphones | scarf | lanyard. love_style = kiểu yêu theo John Alan Lee (psyche.json > love_styles); bond_limit = quan hệ đi được tới đâu (psyche.json > bond_limits). Có thể chỉnh toàn bộ file này bằng trang biên tập editor.html.",
+  "_note": "Nhân vật mẫu cho trang chơi (play.html). Tên đều trung tính; người chơi chọn giới tính cho nhân vật ở màn chọn (m = nam, f = nữ, n = phi nhị nguyên; mặc định trong gender). Lời thoại không gắn với giới tính (nhân vật xưng tớ/tôi/mình và được gọi bằng tên), nên giới tính chỉ đổi chân dung: look là phần chung (da, màu áo, kính, phụ kiện), looks.m/f/n là phần riêng theo giới tính (kiểu tóc…). Màn chọn có hai bước: bước 1 người chơi chọn theo những gì quan sát được (tagline, observe, nơi hay gặp, giờ hay xuất hiện, sở thích; chân dung chỉ là bóng dáng), bước 2 mới chọn giới tính và xem chân dung. observe chỉ gồm chi tiết nhìn thấy được, không lộ vết xước. hairStyle: short | bob | long | ponytail | curly; accent: headphones | scarf | lanyard. love_style = kiểu yêu theo John Alan Lee (psyche.json > love_styles); bond_limit = quan hệ đi được tới đâu (psyche.json > bond_limits). Có thể chỉnh toàn bộ file này bằng trang biên tập editor.html. attachment = kiểu gắn bó trong mối quan hệ, là một danh sách (chọn một hoặc nhiều kiểu); engine cộng hiệu ứng của từng kiểu.",
   "characters": [
     {
       "id": "C_AN",
@@ -13,7 +13,9 @@
         "A": 4,
         "N": 3
       },
-      "attachment": "ATT_ANXIOUS",
+      "attachment": [
+        "ATT_ANXIOUS"
+      ],
       "wound": "CW_GRIEF",
       "defense": "D_HUMOR",
       "need": "NEED_RELATEDNESS",
@@ -77,7 +79,9 @@
         "A": 2,
         "N": 4
       },
-      "attachment": "ATT_AVOIDANT",
+      "attachment": [
+        "ATT_AVOIDANT"
+      ],
       "wound": "CW_PERFECTION",
       "defense": "D_OVERWORK",
       "need": "NEED_COMPETENCE",
@@ -143,7 +147,9 @@
         "A": 5,
         "N": 4
       },
-      "attachment": "ATT_ANXIOUS",
+      "attachment": [
+        "ATT_ANXIOUS"
+      ],
       "wound": "CW_INVISIBLE",
       "defense": "D_PEOPLE_PLEASE",
       "need": "NEED_RELATEDNESS",
@@ -209,7 +215,9 @@
         "A": 2,
         "N": 2
       },
-      "attachment": "ATT_FEARFUL",
+      "attachment": [
+        "ATT_FEARFUL"
+      ],
       "wound": "CW_BROKEN_TRUST",
       "defense": "D_HUMOR",
       "need": "NEED_AUTONOMY",
