@@ -71,6 +71,8 @@ for c in chars["characters"]:
     if c.get("gender") not in ("m", "f", "n"): errors.append(f"{c['id']}: gender phải là m, f hoặc n")
     if not c.get("observe"): errors.append(f"{c['id']}: thiếu observe (chi tiết quan sát được)")
     if set(c.get("looks", {})) != {"m", "f", "n"}: errors.append(f"{c['id']}: looks cần đủ m, f, n")
+    if c.get("love_style") not in {o["id"] for o in psy["love_styles"]["options"]}: errors.append(f"{c['id']}: love_style lạ")
+    if c.get("bond_limit") not in {o["id"] for o in psy["bond_limits"]["options"]}: errors.append(f"{c['id']}: bond_limit lạ")
     for v in c["values"]:
         if v not in VAL: errors.append(f"{c['id']}: giá trị lạ {v}")
     for h in c["hobbies"] + c["disliked_hobbies"]:

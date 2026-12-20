@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapportia · Biên tập nhân vật</title>
+<meta name="claude:search" content="Trang biên tập nhân vật cho trò chơi kể chuyện Rapportia: chọn hoặc thêm nhân vật, chỉnh 8 lớp (khẩu khí, Big Five, kiểu gắn bó, vết xước và cơ chế phòng vệ, động lực, yêu thương và sở thích, kiểu yêu, ngoại hình theo giới tính), xem trước chân dung trong bối cảnh và hồ sơ tâm lý, rồi xuất file characters.json. Giống một trình chỉnh sửa nhân vật của game nhập vai.">
+<style>
+  /* VOICE: bàn làm việc của người viết truyện, ấm và gọn
+     IDEA: một cuốn hồ sơ nhân vật có ảnh chân dung kẹp bên cạnh
+     PICTURE: chân dung SVG đứng trong bối cảnh, đổi ngay khi chỉnh
+     COLOUR/TYPE: giấy kem, hồng đất, xanh rêu; Georgia cho tên, sans cho giao diện
+     LAYOUT: danh sách nhân vật | biểu mẫu 8 lớp | xem trước dính bên phải */
+  :root { color-scheme: light; --ink:#302b2a; --muted:#7c736e; --paper:#f7f3ed; --card:#fffdfa; --line:#e5dbd0; --rose:#b66d5a; --rose-pale:#f4e4dd; --olive:#5f6f56; --olive-pale:#e9eee4; --night:#30343d; --warn:#a4542f; --shadow:0 14px 40px rgba(61,45,37,.08); }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<style>
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px max(3vw, 14px); background: rgba(255,253,250,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: .04em; }
+  .mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-pale); color: var(--rose); }
+  .brand small { font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .top .acts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 14px; cursor: pointer; min-height: 40px; font-size: 14px; }
+  .btn:hover, .btn:focus-visible { border-color: var(--rose); outline: none; }
+  .btn.primary { background: var(--rose); border-color: var(--rose); color: #fff; font-weight: 600; }
+  .btn.ghost { background: transparent; }
+  .saved { font-size: 12px; color: var(--muted); align-self: center; }
+</style>
+<header class="top">
+  <div class="brand"><span class="mark">✦</span><span>RAPPORTIA <small>· biên tập nhân vật</small></span></div>
+  <div class="acts"><span class="saved" id="saved"></span><button class="btn ghost" id="reset">Khôi phục bản gốc</button><button class="btn" id="openImport">Nhập JSON</button><button class="btn primary" id="openExport">Xuất characters.json</button></div>
+</header>
+
+<style>
+  .ed { display: grid; grid-template-columns: 230px minmax(0, 1fr) 360px; gap: 18px; padding: 18px max(3vw, 14px) 60px; align-items: start; }
+  /* danh sách */
+  .list { position: sticky; top: 76px; display: grid; gap: 8px; }
+  .list h2, .pv h2 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); font-weight: 800; }
+  .who { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 8px 10px; cursor: pointer; min-height: 56px; }
+  .who:hover { border-color: var(--rose); }
+  .who.on { border-color: var(--rose); background: #fff9f5; box-shadow: 0 0 0 3px var(--rose-pale); }
+  .who .av { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; background: linear-gradient(140deg, #f1e1d4, #e2c2b1); }
+  .who .av svg { width: 100%; height: 100%; transform: scale(1.9) translateY(14%); }
+  .who b { display: block; font: 500 17px Georgia, serif; }
+  .who small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .listacts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .listacts .btn { font-size: 13px; padding: 8px; }
+  .listacts .add { grid-column: 1 / -1; }
+  @media (max-width: 1180px) { .ed { grid-template-columns: 200px minmax(0, 1fr) 320px; } }
+</style>
+<main class="ed">
+  <aside class="list"><h2>Nhân vật</h2><div id="list" style="display:grid;gap:8px"></div>
+    <div class="listacts"><button class="btn add" id="add">+ Nhân vật mới</button><button class="btn" id="dup">Nhân bản</button><button class="btn" id="del">Xóa</button></div>
+  </aside>
+
+<style>
+  .form { display: grid; gap: 14px; }
+  .sec { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 20px; }
+  .sec h3 { margin: 0 0 2px; font: 500 21px Georgia, serif; }
+  .sec .lead { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .grp { margin: 4px 0 -4px; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--rose); font-weight: 800; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .f { display: grid; gap: 5px; margin-bottom: 12px; }
+  .f:last-child { margin-bottom: 0; }
+  .f > span { font-size: 12.5px; font-weight: 600; color: #5a524e; }
+  .f .hint { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  input[type=text], select, textarea { width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 11px; font-size: 16px; min-height: 42px; }
+  input[type=text]:focus, select:focus, textarea:focus { outline: 2px solid var(--rose-pale); border-color: var(--rose); }
+  .b5 { display: grid; gap: 2px; margin-bottom: 12px; }
+  .b5 .t { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+  .b5 .t output { color: var(--rose); font-weight: 800; }
+  .b5 input { width: 100%; accent-color: var(--rose); height: 28px; }
+  .b5 .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; color: var(--muted); }
+  .b5 .ends span:last-child { text-align: right; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 11px; cursor: pointer; font-size: 13px; min-height: 34px; }
+  .chip svg { width: 22px; height: 22px; }
+  .chip.on { border-color: var(--rose); background: var(--rose-pale); color: #8f4f3f; font-weight: 600; }
+  .chip.bad.on { border-color: #8a5a4a; background: #efe2dc; }
+  .box { background: #f6efe8; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #5a524e; display: grid; gap: 4px; }
+  .box b { color: var(--ink); }
+  .seg { display: flex; gap: 4px; padding: 3px; background: #f1ebe3; border-radius: 12px; }
+  .seg button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 13px; color: #6d6460; min-height: 36px; }
+  .seg button.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .colors label { display: grid; gap: 4px; font-size: 12px; color: #5a524e; }
+  .colors input[type=color] { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: #fff; cursor: pointer; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 40px; }
+  .check input { width: 20px; height: 20px; accent-color: var(--rose); }
+  .gtab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gcol { border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 8px; justify-items: center; background: #fff; }
+  .gcol .mini { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: linear-gradient(140deg, #f1e1d4, #e2c2b1); }
+  .gcol .mini svg { width: 100%; height: 100%; transform: scale(1.9) translateY(14%); }
+  .gcol b { font-size: 13px; }
+  .gcol select { font-size: 14px; }
+  .idline { font-size: 12px; color: var(--muted); }
+  .idline code { background: #f1ebe3; padding: 2px 6px; border-radius: 6px; }
+  @media (max-width: 700px) { .row2, .row3, .colors, .gtab { grid-template-columns: 1fr 1fr; } }
+</style>
+  <section class="form" id="form"></section>
+
+<style>
+  .pv { position: sticky; top: 76px; display: grid; gap: 12px; }
+  .stage { position: relative; aspect-ratio: 4 / 3.3; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #ddd5cb; }
+  .stage > .bg, .stage > .bg > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage .act { position: absolute; left: 50%; bottom: 0; height: 86%; aspect-ratio: 300 / 420; transform: translateX(-50%); filter: drop-shadow(0 10px 18px rgba(30,20,15,.25)); }
+  .stage .act svg { width: 100%; height: 100%; }
+  .stage .pill { position: absolute; top: 10px; left: 10px; background: rgba(255,250,242,.9); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: #5d544f; }
+  .pvctl { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 8px; }
+  .pvctl select { font-size: 14px; min-height: 38px; padding: 6px 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .card .nm { font: 500 26px Georgia, serif; line-height: 1.1; }
+  .card .tg { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .card p { margin: 0 0 8px; font-size: 13.5px; color: #4f4844; }
+  .bond { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--olive-pale); color: var(--olive); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+  .tags span { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #ebe6f6; color: #5a4a8a; }
+  table.tones { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  table.tones th, table.tones td { padding: 4px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  table.tones th:first-child, table.tones td:first-child { text-align: left; }
+  table.tones th { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+  .pos { color: var(--olive); font-weight: 700; } .neg { color: var(--warn); font-weight: 700; }
+  .warns { display: grid; gap: 6px; }
+  .warns div { font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: #fbeee6; color: var(--warn); }
+  .warns .ok { background: var(--olive-pale); color: var(--olive); }
+  @media (max-width: 1020px) {
+    .ed { grid-template-columns: minmax(0, 1fr); }
+    .list, .pv { position: static; }
+    #list { grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+    .listacts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .listacts .add { grid-column: auto; }
+    .pv { order: -1; } .list { order: -2; }
+    .stage { aspect-ratio: 16 / 10; }
+  }
+</style>
+  <aside class="pv">
+    <h2>Xem trước</h2>
+    <div class="stage"><div class="bg" id="pvBg"></div><div class="act" id="pvActor"></div><span class="pill" id="pvPlace"></span></div>
+    <div class="pvctl"><div class="seg" id="pvGender" role="radiogroup" aria-label="Xem trước theo giới tính"></div><select id="pvExpr" aria-label="Biểu cảm"></select></div>
+    <div class="card"><div class="nm" id="pvName"></div><div class="tg" id="pvTag"></div><span class="bond" id="pvBond"></span><p id="pvBio"></p><div class="tags" id="pvTags"></div>
+      <table class="tones" id="pvTones"></table></div>
+    <div class="warns" id="pvWarn"></div>
+  </aside>
+</main>
+
+<style>
+  dialog { border: 0; border-radius: 18px; padding: 0; width: min(720px, calc(100vw - 24px)); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(40,30,25,.4); }
+  .dlg { padding: 20px 22px 22px; display: grid; gap: 12px; }
+  .dlg h3 { margin: 0; font: 500 22px Georgia, serif; }
+  .dlg p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .dlg textarea { min-height: 320px; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .dlg .acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+  .dlg .msg { margin-right: auto; font-size: 13px; }
+  .dlg .msg.err { color: var(--warn); } .dlg .msg.ok { color: var(--olive); }
+</style>
+<dialog id="dlgExport"><div class="dlg">
+  <h3>Xuất characters.json</h3>
+  <p>Sao chép toàn bộ nội dung bên dưới rồi dán đè vào file <code>data/characters.json</code> trong repo Rapportia. Trang chơi sẽ dùng ngay các nhân vật này.</p>
+  <textarea id="exportText" readonly spellcheck="false"></textarea>
+  <div class="acts"><span class="msg" id="exportMsg"></span><button class="btn" id="closeExport">Đóng</button><button class="btn primary" id="copyExport">Sao chép</button></div>
+</div></dialog>
+<dialog id="dlgImport"><div class="dlg">
+  <h3>Nhập nhân vật từ JSON</h3>
+  <p>Dán nội dung một file characters.json, hoặc chọn file từ máy. Danh sách nhân vật hiện tại sẽ được thay bằng nội dung này.</p>
+  <input type="file" id="importFile" accept=".json,application/json">
+  <textarea id="importText" spellcheck="false" placeholder='{"characters": [ … ]}'></textarea>
+  <div class="acts"><span class="msg" id="importMsg"></span><button class="btn" id="closeImport">Hủy</button><button class="btn primary" id="doImport">Nhập</button></div>
+</div></dialog>
+
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script>
+{
+(async () => {
+  const FILES = { world: "world.json", voices: "voices.json", catalog: "catalog.json", wounds: "core_wounds.json", storylets: "storylets.json", psyche: "psyche.json", characters: "characters.json" };
+  let data = window.RAPPORTIA_DATA;
+  if (!data) { data = {}; for (const [k, f] of Object.entries(FILES)) data[k] = await (await fetch("data/" + f)).json(); }
+  const E = Rapportia.create(data), A = RapportiaArt;
+  const W = data.world, C = data.catalog, P = data.psyche;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const NOTE = data.characters._note;
+  const ORIGINAL = clone(data.characters.characters);
+  const KEY = "rapportia-editor-v1";
+
+  // ---------- trạng thái ----------
+  let chars = ORIGINAL;
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.characters) && s.characters.length) chars = s.characters; } catch (e) {}
+  chars = clone(chars);
+  let sel = 0, pvG = null, pvE = "soft";
+  const cur = () => chars[sel];
+  let saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify({ characters: chars })); $("saved").textContent = "Đã lưu nháp trên trình duyệt này"; } catch (e) { $("saved").textContent = ""; }
+    }, 300);
+  }
+
+  // ---------- danh mục lựa chọn ----------
+  const OPT = {
+    voice: data.voices.voices.map((v) => ({ id: v.id, label: v.name, desc: v.description })),
+    wound: data.wounds.core_wounds.map((w) => ({ id: w.id, label: w.label })),
+    attachment: P.attachment.options, defense: P.defenses.options, need: P.needs.options,
+    love: P.love_languages.options, chronotype: P.chronotypes.options, reward: P.rewards.options,
+    love_style: P.love_styles.options, bond_limit: P.bond_limits.options,
+    place: W.locations, gender: [{ id: "m", label: "Nam" }, { id: "f", label: "Nữ" }, { id: "n", label: "Phi nhị nguyên" }],
+    hair: [["short", "Tóc ngắn"], ["bob", "Tóc bob"], ["long", "Tóc dài"], ["ponytail", "Đuôi ngựa"], ["curly", "Tóc xoăn"]].map(([id, label]) => ({ id, label })),
+    accent: [["", "Không có"], ["headphones", "Tai nghe quàng cổ"], ["scarf", "Khăn quàng"], ["lanyard", "Dây đeo thẻ"]].map(([id, label]) => ({ id, label })),
+    expr: [["soft", "Mỉm cười"], ["neutral", "Bình thường"], ["happy", "Vui"], ["sad", "Buồn"], ["surprised", "Ngạc nhiên"], ["thinking", "Suy tư"]].map(([id, label]) => ({ id, label })),
+  };
+  const byId = (list, id) => list.find((o) => o.id === id) || {};
+  const timeOf = (c) => (c.chronotype === "CHR_NIGHT_OWL" ? "night" : c.chronotype === "CHR_LARK" ? "morning" : "afternoon");
+  const lookOf = (c, g) => ({ ...c.look, ...((c.looks || {})[g] || {}), gender: g });
+
+  // ---------- đọc/ghi theo đường dẫn ----------
+  const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+  function set(o, path, v) {
+    const ks = path.split("."); let a = o;
+    ks.slice(0, -1).forEach((k) => { if (a[k] == null) a[k] = /^\d+$/.test(k) ? [] : {}; a = a[k]; });
+    a[ks.at(-1)] = v;
+  }
+
+  // ---------- điều khiển ----------
+  const field = (label, inner, hint = "") => `<label class="f"><span>${label}</span>${inner}${hint ? `<span class="hint">${hint}</span>` : ""}</label>`;
+  const txt = (path, ph = "", max = 120) => `<input type="text" data-p="${path}" value="${esc(get(cur(), path) || "")}" placeholder="${esc(ph)}" maxlength="${max}">`;
+  const sel_ = (path, list) => `<select data-p="${path}">${list.map((o) => `<option value="${esc(o.id)}" ${String(get(cur(), path) ?? "") === o.id ? "selected" : ""}>${esc(o.label || o.name)}</option>`).join("")}</select>`;
+  const chips = (path, list, max, opts = {}) => `<div class="chips" data-multi="${path}" data-max="${max}">${list.map((o) => {
+    const on = (get(cur(), path) || []).includes(o.id);
+    return `<button type="button" class="chip ${opts.bad ? "bad" : ""} ${on ? "on" : ""}" data-id="${o.id}" aria-pressed="${on}">${opts.icon ? A.item(o.id) : ""}${esc(cap(o.label || o.name))}</button>`;
+  }).join("")}</div>`;
+  const descOf = (list, path) => esc(byId(list, get(cur(), path)).desc || "");
+
+  function renderForm() {
+    const c = cur(), w = E.WOUNDS[c.wound] || {};
+    $("form").innerHTML = `
+      <div class="sec">
+        <h3>Giới thiệu</h3><p class="lead">Những gì người chơi thấy đầu tiên ở màn chọn nhân vật. Chỉ ghi chi tiết quan sát được, không lộ vết xước.</p>
+        <div class="row2">${field("Tên (nên trung tính)", txt("name", "Ví dụ: Lam", 24))}${field("Mã nhân vật", txt("id", "C_LAM", 32), "Chữ in hoa, số và dấu gạch dưới. Không trùng nhau.")}</div>
+        ${field("Câu giới thiệu", txt("tagline", "Một câu, ví dụ: Đêm nào cũng lên sân thượng…", 90))}
+        ${field("Ba chi tiết quan sát được", [0, 1, 2].map((i) => txt(`observe.${i}`, ["Ví dụ: Đeo tai nghe quàng cổ…", "Ví dụ: Pha trò rất nhanh…", "Ví dụ: Thuộc tên các chòm sao."][i], 110)).join(""))}
+      </div>
+
+      <div class="grp">Cách nói chuyện</div>
+      <div class="sec"><h3>1 · Khẩu khí</h3><p class="lead">Quyết định toàn bộ câu thoại và cách xưng hô.</p>
+        ${field("Khẩu khí", sel_("voice", OPT.voice), descOf(OPT.voice, "voice"))}</div>
+
+      <div class="grp">Tâm lý bên trong</div>
+      <div class="sec"><h3>2 · Tính cách (Big Five)</h3><p class="lead">Thang 1–5, 3 là trung bình. Sinh ra tag tính cách và đổi điểm của từng Tone.</p>
+        ${P.big_five.dims.map((d) => `<div class="b5"><div class="t"><span>${esc(d.label)}</span><output id="o_${d.id}">${c.big5[d.id]}</output></div>
+          <input type="range" min="1" max="5" step="1" data-p="big5.${d.id}" data-num="1" value="${c.big5[d.id]}" aria-label="${esc(d.label)}">
+          <div class="ends"><span>${esc(d.low)}</span><span>${esc(d.high)}</span></div></div>`).join("")}</div>
+      <div class="sec"><h3>3 · Kiểu gắn bó</h3><p class="lead">Khi thân thiết với ai đó, nhân vật thường cảm thấy thế nào.</p>
+        ${field("Kiểu gắn bó", sel_("attachment", OPT.attachment), descOf(OPT.attachment, "attachment"))}</div>
+      <div class="sec"><h3>4 · Vết xước và cơ chế phòng vệ</h3><p class="lead">Mở chuỗi 4 cảnh và sổ tay "Điều … chưa kể".</p>
+        ${field("Vết xước", sel_("wound", OPT.wound))}
+        <div class="box"><span>${esc(w.summary)}</span><span><b>Niềm tin sai lệch:</b> “${esc(w.lie)}”</span><span><b>Nỗi sợ:</b> ${esc(w.fear)}</span><span><b>Điều chữa lành:</b> ${esc(w.heal)}</span></div>
+        <div style="height:12px"></div>
+        ${field("Cơ chế phòng vệ", sel_("defense", OPT.defense), (w.suggested_defenses || []).length ? "Hay đi kèm vết xước này: " + w.suggested_defenses.map((d) => byId(OPT.defense, d).label).join(", ") : "")}</div>
+      <div class="sec"><h3>5 · Động lực nội tại</h3><p class="lead">Nhu cầu đang thiếu nhất và hai giá trị sống đặt lên hàng đầu.</p>
+        ${field("Nhu cầu đang thiếu nhất", sel_("need", OPT.need), descOf(OPT.need, "need"))}
+        <div class="f"><span>Giá trị sống (chọn 2)</span>${chips("values", P.values.options, 2)}</div></div>
+      <div class="sec"><h3>6 · Yêu thương và sở thích</h3><p class="lead">Cách nhân vật cảm nhận sự quan tâm, và điều làm họ dễ chịu.</p>
+        ${field("Ngôn ngữ yêu thương", sel_("love", OPT.love), descOf(OPT.love, "love"))}
+        <div class="row3">${field("Nhịp sinh học", sel_("chronotype", OPT.chronotype))}${field("Nơi thấy bình yên", sel_("comfort_place", OPT.place))}${field("Cách tự thưởng", sel_("reward", OPT.reward))}</div>
+        <div class="f"><span>Sở thích (tối đa 3)</span>${chips("hobbies", C.hobbies, 3)}</div>
+        <div class="f"><span>Thứ họ chán ghét (tối đa 1)</span>${chips("disliked_hobbies", C.hobbies, 1, { bad: true })}</div>
+        <div class="f"><span>Món đồ làm họ vui nhất (tối đa 2)</span>${chips("loved_items", C.items, 2, { icon: true })}</div>
+        <div class="f"><span>Món đồ họ không chịu nổi (tối đa 1)</span>${chips("hated_items", C.items, 1, { icon: true, bad: true })}</div></div>
+
+      <div class="grp">Quan hệ với người chơi</div>
+      <div class="sec"><h3>7 · Kiểu yêu</h3><p class="lead">Theo sáu kiểu yêu của John Alan Lee. Quyết định quan hệ đi được tới đâu.</p>
+        <div class="row2">${field("Kiểu yêu", sel_("love_style", OPT.love_style), descOf(OPT.love_style, "love_style"))}${field("Quan hệ đi được tới", sel_("bond_limit", OPT.bond_limit), descOf(OPT.bond_limit, "bond_limit"))}</div></div>
+      <div class="sec"><h3>8 · Ngoại hình theo giới tính</h3><p class="lead">Màu da, màu tóc, trang phục và phụ kiện dùng chung; kiểu tóc riêng cho từng giới tính người chơi chọn.</p>
+        <div class="colors">${[["look.skin", "Màu da"], ["look.hair", "Màu tóc"], ["look.outfit", "Màu áo"], ["look.outfit2", "Màu cổ áo"]].map(([p, l]) => `<label>${l}<input type="color" data-p="${p}" value="${esc(get(c, p) || "#cccccc")}"></label>`).join("")}</div>
+        <div class="row2" style="margin-top:12px">${field("Phụ kiện", sel_("look.accent", OPT.accent))}<label class="check"><input type="checkbox" data-p="look.glasses" data-bool="1" ${c.look.glasses ? "checked" : ""}>Đeo kính</label></div>
+        <div class="gtab">${OPT.gender.map((g) => `<div class="gcol"><span class="mini" id="mini_${g.id}">${A.portrait(lookOf(c, g.id), "soft")}</span><b>${g.label}</b>${sel_(`looks.${g.id}.hairStyle`, OPT.hair)}</div>`).join("")}</div>
+        <div style="height:12px"></div>${field("Giới tính mặc định", sel_("gender", OPT.gender), "Dùng khi người chơi chưa chọn.")}</div>`;
+  }
+
+  // ---------- xem trước ----------
+  function renderPreview() {
+    const c = cur(), g = pvG || c.gender || "n";
+    $("pvBg").innerHTML = A.scene(c.comfort_place, timeOf(c), "sunny");
+    $("pvActor").innerHTML = A.portrait(lookOf(c, g), pvE);
+    $("pvPlace").textContent = byId(OPT.place, c.comfort_place).label || "";
+    $("pvGender").innerHTML = OPT.gender.map((o) => `<button type="button" role="radio" aria-checked="${o.id === g}" class="${o.id === g ? "on" : ""}" data-g="${o.id}">${o.label}</button>`).join("");
+    $("pvName").textContent = c.name || "Chưa có tên";
+    $("pvTag").textContent = c.tagline || "";
+    $("pvBond").textContent = byId(OPT.bond_limit, c.bond_limit).label || "";
+    let bio = "", pf = null;
+    try { bio = E.bio(c); pf = E.profile(c); } catch (e) {}
+    $("pvBio").textContent = bio;
+    const TR = Object.fromEntries(W.traits.map((t) => [t.id, t.label]));
+    $("pvTags").innerHTML = pf ? pf.tags.map((t) => `<span>${esc(TR[t] || t)}</span>`).join("") : "";
+    const sign = (n) => `<span class="${n > 0 ? "pos" : n < 0 ? "neg" : ""}">${n > 0 ? "+" : ""}${n}</span>`;
+    $("pvTones").innerHTML = pf ? `<tr><th>Người chơi nói kiểu…</th><th>Mới quen</th><th>Đã thân</th></tr>` +
+      W.tones.map((t) => `<tr><td>${esc(t.label)}</td><td>${sign(pf.tone[t.id].early)}</td><td>${sign(pf.tone[t.id].close)}</td></tr>`).join("") : "";
+    // cảnh báo
+    const w = [];
+    if (!c.name) w.push("Chưa có tên.");
+    if (!/^[A-Z0-9_]+$/.test(c.id || "")) w.push("Mã nhân vật chỉ gồm chữ in hoa, số và dấu gạch dưới.");
+    if (chars.filter((x) => x.id === c.id).length > 1) w.push(`Mã ${c.id} bị trùng với nhân vật khác.`);
+    if (!c.tagline) w.push("Chưa có câu giới thiệu.");
+    if ((c.observe || []).filter(Boolean).length < 3) w.push("Nên có đủ 3 chi tiết quan sát được.");
+    if ((c.values || []).length !== 2) w.push("Cần chọn đúng 2 giá trị sống.");
+    if (!(c.hobbies || []).length) w.push("Chưa có sở thích nào.");
+    if ((c.hobbies || []).some((h) => (c.disliked_hobbies || []).includes(h))) w.push("Một sở thích vừa được thích vừa bị ghét.");
+    if ((c.loved_items || []).some((i) => (c.hated_items || []).includes(i))) w.push("Một món đồ vừa được thích vừa bị ghét.");
+    $("pvWarn").innerHTML = w.length ? w.map((x) => `<div>${esc(x)}</div>`).join("") : `<div class="ok">Nhân vật đã đủ thông tin để đưa vào game.</div>`;
+  }
+
+  function renderList() {
+    $("list").innerHTML = chars.map((c, i) => `<button type="button" class="who ${i === sel ? "on" : ""}" data-i="${i}"><span class="av">${A.portrait(lookOf(c, c.gender || "n"), "soft")}</span><span><b>${esc(c.name || "Chưa có tên")}</b><small>${esc(byId(OPT.bond_limit, c.bond_limit).label || "")}</small></span></button>`).join("");
+    $("del").disabled = chars.length <= 1;
+  }
+  function refreshMinis() { const c = cur(); OPT.gender.forEach((g) => { const m = $("mini_" + g.id); if (m) m.innerHTML = A.portrait(lookOf(c, g.id), "soft"); }); }
+  const renderAll = () => { renderList(); renderForm(); renderPreview(); };
+
+  // ---------- sự kiện biểu mẫu ----------
+  $("form").addEventListener("input", (e) => {
+    const t = e.target, p = t.dataset.p; if (!p) return;
+    let v = t.dataset.bool ? t.checked : t.dataset.num ? +t.value : t.value;
+    if (p === "id") v = v.toUpperCase().replace(/[^A-Z0-9_]/g, "_");
+    if (p === "look.accent" && !v) { delete cur().look.accent; } else set(cur(), p, v);
+    if (p.startsWith("big5.")) $("o_" + p.slice(5)).textContent = v;
+    if (p.startsWith("observe.")) cur().observe = [0, 1, 2].map((i) => (cur().observe || [])[i] || "");
+    const structural = ["wound", "voice", "attachment", "need", "love", "love_style", "bond_limit"].includes(p);
+    if (structural) { renderForm(); }
+    if (p.startsWith("look") || p === "gender") refreshMinis();
+    renderPreview(); if (["name", "bond_limit", "gender"].includes(p) || p.startsWith("look")) renderList();
+    save();
+  });
+  $("form").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const box = b.closest("[data-multi]"), path = box.dataset.multi, max = +box.dataset.max;
+    const arr = [...(get(cur(), path) || [])], id = b.dataset.id;
+    if (arr.includes(id)) arr.splice(arr.indexOf(id), 1); else { arr.push(id); if (arr.length > max) arr.shift(); }
+    set(cur(), path, arr);
+    box.querySelectorAll(".chip").forEach((x) => { const on = arr.includes(x.dataset.id); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    renderPreview(); save();
+  });
+  $("list").onclick = (e) => { const b = e.target.closest(".who"); if (!b) return; sel = +b.dataset.i; pvG = null; renderAll(); };
+  $("pvGender").onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) { pvG = b.dataset.g; renderPreview(); } };
+  $("pvExpr").innerHTML = OPT.expr.map((o) => `<option value="${o.id}">${o.label}</option>`).join("");
+  $("pvExpr").onchange = (e) => { pvE = e.target.value; renderPreview(); };
+
+  // ---------- thêm / nhân bản / xóa ----------
+  function uniqueId(base) { let id = base, k = 2; while (chars.some((c) => c.id === id)) id = `${base}_${k++}`; return id; }
+  $("add").onclick = () => {
+    const blank = clone(ORIGINAL[0]);
+    Object.assign(blank, { id: uniqueId("C_MOI"), name: "", tagline: "", observe: ["", "", ""], values: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [],
+      big5: { O: 3, C: 3, E: 3, A: 3, N: 3 }, gender: "n" });
+    chars.push(blank); sel = chars.length - 1; pvG = null; renderAll(); save();
+    const n = document.querySelector('[data-p="name"]'); if (n) n.focus();
+  };
+  $("dup").onclick = () => { const c = clone(cur()); c.id = uniqueId(c.id + "_BAN_SAO"); c.name = (c.name || "") + " (bản sao)"; chars.splice(sel + 1, 0, c); sel += 1; renderAll(); save(); };
+  $("del").onclick = () => {
+    if (chars.length <= 1) return;
+    const btn = $("del");
+    if (btn.dataset.confirm !== "1") { btn.dataset.confirm = "1"; btn.textContent = "Bấm lần nữa để xóa"; setTimeout(() => { btn.dataset.confirm = ""; btn.textContent = "Xóa"; }, 3000); return; }
+    btn.dataset.confirm = ""; btn.textContent = "Xóa";
+    chars.splice(sel, 1); sel = Math.max(0, sel - 1); renderAll(); save();
+  };
+  $("reset").onclick = () => {
+    const b = $("reset");
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Bấm lần nữa: mất mọi chỉnh sửa"; setTimeout(() => { b.dataset.confirm = ""; b.textContent = "Khôi phục bản gốc"; }, 3000); return; }
+    b.dataset.confirm = ""; b.textContent = "Khôi phục bản gốc";
+    chars = clone(ORIGINAL); sel = 0; pvG = null; renderAll(); save();
+  };
+
+  // ---------- xuất / nhập ----------
+  const exportJSON = () => JSON.stringify({ _note: NOTE, characters: chars.map((c) => ({ ...c, observe: (c.observe || []).filter(Boolean) })) }, null, 2);
+  $("openExport").onclick = () => { $("exportText").value = exportJSON(); $("exportMsg").textContent = `${chars.length} nhân vật`; $("exportMsg").className = "msg"; $("dlgExport").showModal(); };
+  $("closeExport").onclick = () => $("dlgExport").close();
+  $("copyExport").onclick = async () => {
+    try { await navigator.clipboard.writeText($("exportText").value); $("exportMsg").textContent = "Đã sao chép."; $("exportMsg").className = "msg ok"; }
+    catch (e) { $("exportText").select(); $("exportMsg").textContent = "Không sao chép tự động được: đã bôi đen, bấm Ctrl/Cmd + C."; $("exportMsg").className = "msg err"; }
+  };
+  $("openImport").onclick = () => { $("importText").value = ""; $("importMsg").textContent = ""; $("dlgImport").showModal(); };
+  $("closeImport").onclick = () => $("dlgImport").close();
+  $("importFile").onchange = async (e) => { const f = e.target.files[0]; if (f) $("importText").value = await f.text(); };
+  $("doImport").onclick = () => {
+    try {
+      const j = JSON.parse($("importText").value);
+      const list = Array.isArray(j) ? j : j.characters;
+      if (!Array.isArray(list) || !list.length) throw new Error("Không thấy danh sách characters.");
+      const need = ["id", "name", "voice", "big5", "wound", "look"];
+      list.forEach((c, i) => need.forEach((k) => { if (c[k] == null) throw new Error(`Nhân vật thứ ${i + 1} thiếu trường ${k}.`); }));
+      chars = list.map((c) => ({ looks: { m: {}, f: {}, n: {} }, observe: [], values: [], hobbies: [], disliked_hobbies: [], loved_items: [], hated_items: [], ...c }));
+      sel = 0; pvG = null; renderAll(); save(); $("dlgImport").close();
+    } catch (err) { $("importMsg").textContent = "Không nhập được: " + err.message; $("importMsg").className = "msg err"; }
+  };
+
+  renderAll();
+})();
+}
+</script>
+</body>
+</html>

@@ -567,5 +567,50 @@
   },
   "comfort_place": {
     "_source": "Nơi nhân vật thấy bình yên nhất. Gặp ở đó: mọi phản ứng +1."
+  },
+  "love_styles": {
+    "_source": "Sáu kiểu yêu của John Alan Lee (Colours of Love, 1973). Rapportia dùng 4 kiểu, bỏ Mania (chiếm hữu) và để Storge đi kèm Agape.",
+    "options": [
+      {
+        "id": "LEE_AGAPE_STORGE",
+        "label": "Agape + Storge",
+        "desc": "Yêu vị tha, lớn lên từ sự quan tâm và tình bạn. Gần gũi rất nhanh, cho đi không tính toán."
+      },
+      {
+        "id": "LEE_EROS",
+        "label": "Eros",
+        "desc": "Yêu đam mê: bị cuốn hút mạnh từ sớm, muốn gần gũi trọn vẹn."
+      },
+      {
+        "id": "LEE_PRAGMA",
+        "label": "Pragma",
+        "desc": "Yêu có chọn lựa: cân nhắc kỹ người kia có hợp với cuộc sống của mình không rồi mới cam kết."
+      },
+      {
+        "id": "LEE_LUDUS",
+        "label": "Ludus",
+        "desc": "Yêu nhẹ nhàng như một trò chơi: vui, tự do, né cam kết."
+      }
+    ]
+  },
+  "bond_limits": {
+    "_source": "Quan hệ với người chơi đi được tới đâu khi chuỗi vết xước đã gỡ xong và đạt 5 trái tim.",
+    "options": [
+      {
+        "id": "BOND_SOULMATE",
+        "label": "Tri kỷ, có thể thành người yêu",
+        "desc": "Người chơi chọn dừng ở tri kỷ hay đi tiếp thành tình yêu."
+      },
+      {
+        "id": "BOND_LOVER",
+        "label": "Chỉ có thể là người yêu",
+        "desc": "Hoặc thành người yêu, hoặc dần trở thành người quen. Không có vùng giữa bền vững."
+      },
+      {
+        "id": "BOND_FRIEND",
+        "label": "Chỉ có thể là bạn",
+        "desc": "Dù người chơi cố thế nào cũng dừng ở tình bạn sâu sắc. Cảnh tỏ tình không bao giờ mở."
+      }
+    ]
   }
 }

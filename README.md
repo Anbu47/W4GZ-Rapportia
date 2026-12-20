@@ -7,10 +7,12 @@ Bộ nội dung MVP và engine thử cho hệ thống **Storylet theo điều ki
 - **Không cần cài gì:** mở `dist/rapportia-play.html` (trang chơi) hoặc `dist/rapportia-playtest.html` (bàn thiết kế) bằng trình duyệt.
 - **Bản đọc dữ liệu trực tiếp:** chạy `python3 -m http.server` ở thư mục gốc rồi mở `http://localhost:8000` (bàn thiết kế) hoặc `http://localhost:8000/play.html` (trang chơi). Sửa file JSON, tải lại trang là thấy ngay.
 
-## Hai trang
+## Ba trang
 
 - **`index.html` · Bàn thiết kế:** tạo một con người theo tâm lý học, chỉnh bối cảnh, xem điểm số và từng ổ khóa Storylet.
 - **`play.html` · Trang chơi:** trải nghiệm của người chơi, tách riêng khỏi bảng tạo nhân vật. Màn mở đầu có hai bước. Bước 1: người chơi nhập tên và trả lời "Bạn thích nam, nữ hay phi nhị nguyên?"; mọi nhân vật sẽ xuất hiện theo lựa chọn này. Bước 2: chọn một trong 4 nhân vật mẫu có tên trung tính (An, Minh, Thanh, Khánh, trong `data/characters.json`) chỉ dựa trên những gì quan sát được: một câu giới thiệu, ba chi tiết nhìn thấy được (`observe`), nơi hay gặp, giờ hay xuất hiện và sở thích; chân dung hiện theo giới tính đã chọn ở bước 1. Sau đó người chơi gặp họ ở 8 địa điểm. Lời thoại không gắn với giới tính (nhân vật xưng tớ/tôi/mình và được gọi bằng tên), nên giới tính chỉ đổi chân dung. Người chơi không thấy điểm số hay Tone, chỉ thấy tranh cảnh, nhân vật đổi biểu cảm, lời thoại, túi quà, 5 trái tim thân thiết và sổ tay *Điều … chưa kể* hé dần theo chuỗi vết xước. Sau mỗi lần tạm biệt, người chơi chọn nơi hẹn lần sau trên bản đồ; thời gian trôi và thời tiết đổi theo ngày.
+
+- **`editor.html` · Biên tập nhân vật:** chỉnh nhân vật mẫu hoặc thêm nhân vật mới qua đủ 8 lớp (giới thiệu và chi tiết quan sát được, khẩu khí, Big Five, kiểu gắn bó, vết xước và cơ chế phòng vệ, động lực, yêu thương và sở thích, kiểu yêu và quan hệ đi được tới đâu, ngoại hình theo giới tính). Bên phải xem trước chân dung trong bối cảnh, tiểu sử, tag và điểm Tone; có cảnh báo khi thiếu thông tin. Bản nháp tự lưu trên trình duyệt. Bấm **Xuất characters.json**, sao chép rồi dán đè vào `data/characters.json`; **Nhập JSON** để mở lại một file đã có.
 
 Toàn bộ hình ảnh nằm trong **`art.js`**, vẽ bằng SVG nên không cần tải ảnh ngoài: 8 bối cảnh đổi theo giờ (sáng, chiều, chạng vạng, đêm) và thời tiết (nắng, âm u, mưa có hạt rơi, gió lạnh), chân dung nhân vật với 5 kiểu tóc, phụ kiện và 6 biểu cảm (bình thường, mỉm cười, vui, buồn, ngạc nhiên, suy tư), và 18 biểu tượng vật phẩm. Khi có họa sĩ, có thể thay từng hàm vẽ bằng ảnh thật mà không phải sửa phần game.
 
